@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shyamali Priyanthi Classes — LMS</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(17, 24, 39, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Top Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .user-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .user-pill {
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .role-badge {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: #eff6ff;
+      color: var(--primary);
+    }
+
+    /* Buttons */
+    button, .btn {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      padding: 9px 15px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover:not(:disabled) { background: #047857; }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-outline:hover:not(:disabled) { background: var(--bg); }
+    .btn-danger-outline { background: var(--surface); color: var(--danger); border-color: #fecaca; }
+    .btn-danger-outline:hover:not(:disabled) { background: var(--danger-bg); }
+    .btn-sm { font-size: 13px; padding: 7px 12px; border-radius: 8px; }
+
+    /* Login Card */
+    .login-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .login-card {
+      background: var(--surface);
+      width: 100%;
+      max-width: 400px;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 32px 28px;
+    }
+    .login-head {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .login-head .brand-icon {
+      width: 48px;
+      height: 48px;
+      font-size: 20px;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+    }
+    .login-head h1 {
+      margin: 0 0 6px;
+      font-size: 21px;
+    }
+    .login-head p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .field {
+      margin-bottom: 16px;
+    }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .error-box {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .full-btn { width: 100%; padding: 11px; font-size: 15px; }
+
+    /* Main Container */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+    .page-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+    .page-sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 20px;
+    }
+
+    /* Stats Row */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .stat-num {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Tabs & Filters */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 8px 16px;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .filters {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background: #111827;
+      color: #fff;
+      border-color: #111827;
+    }
+
+    /* Cards List */
+    .list {
+      display: grid;
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: 0 2px 8px rgba(17, 24, 39, 0.03);
+    }
+    .rec-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .rec-info {
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+    .rec-title-input {
+      font-weight: 700;
+      font-size: 15px;
+      border: 1px solid transparent;
+      padding: 4px 6px;
+      margin: -4px -6px 4px;
+      border-radius: 6px;
+      width: 100%;
+      max-width: 420px;
+      background: transparent;
+    }
+    .rec-title-input:hover {
+      border-color: var(--border);
+      background: var(--bg);
+    }
+    .rec-title-input:focus {
+      background: #fff;
+      border-color: var(--primary);
+    }
+    .rec-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+    .rec-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .badge-draft { background: var(--warning-bg); color: var(--warning); }
+    .badge-published { background: var(--success-bg); color: var(--success); }
+    .badge-expired { background: #f3f4f6; color: #6b7280; }
+    .badge-class { background: #eff6ff; color: var(--primary); }
+    .badge-unassigned { background: var(--danger-bg); color: var(--danger); }
+
+    .rec-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rec-actions select {
+      width: auto;
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+
+    /* Students Table */
+    .student-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .student-info {
+      flex: 1 1 220px;
+    }
+    .student-name {
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .student-email {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .grade-checks {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .grade-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .grade-chip input { margin: 0; cursor: pointer; }
+    .grade-chip.checked {
+      background: #eff6ff;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .info-banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Video Player Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.72);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-box {
+      background: var(--surface);
+      width: 100%;
+      max-width: 900px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .player-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+    .player-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #111827;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      z-index: 200;
+    }
+    .toast.error { background: var(--danger); }
+
+    @media (max-width: 600px) {
+      .topbar-inner { padding: 12px 14px; }
+      .container { padding: 18px 14px 50px; }
+      .rec-actions { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loadingScreen" class="login-wrap">
+    <p style="color: var(--muted); font-size: 15px;">Loading…</p>
+  </div>
+
+  <!-- Login Screen -->
+  <div id="loginScreen" class="login-wrap hidden">
+    <div class="login-card">
+      <div class="login-head">
+        <div class="brand-icon">SP</div>
+        <h1>Shyamali Priyanthi Classes</h1>
+        <p>Sign in to watch your class recordings</p>
+      </div>
+      <div id="loginError" class="error-box hidden"></div>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" type="email" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" placeholder="Enter your password" required autocomplete="current-password" />
+        </div>
+        <button id="loginBtn" type="submit" class="btn-primary full-btn">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div id="appShell" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-icon">SP</div>
+          <div>
+            <div class="brand-title">Shyamali Priyanthi Classes</div>
+            <div class="brand-sub">Class Recordings Portal</div>
+          </div>
+        </div>
+        <div class="user-area">
+          <span id="roleBadge" class="role-badge hidden">Admin</span>
+          <span id="userEmailLabel" class="user-pill"></span>
+          <button id="logoutBtn" class="btn-outline btn-sm">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Student View -->
+    <main id="studentView" class="container hidden">
+      <h2 class="page-title">My Class Recordings</h2>
+      <p id="studentSubtitle" class="page-sub">Your published class recordings appear below.</p>
+      <div id="studentRecordingsList" class="list"></div>
+    </main>
+
+    <!-- Admin View (Mom) -->
+    <main id="adminView" class="container hidden">
+      <div class="stats">
+        <div class="stat-card">
+          <div id="statDrafts" class="stat-num">0</div>
+          <div class="stat-label">Drafts waiting</div>
+        </div>
+        <div class="stat-card">
+          <div id="statPublished" class="stat-num">0</div>
+          <div class="stat-label">Published videos</div>
+        </div>
+        <div class="stat-card">
+          <div id="statStudents" class="stat-num">0</div>
+          <div class="stat-label">Students</div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button id="tabRecordings" class="tab-btn active">Recordings</button>
+        <button id="tabStudents" class="tab-btn">Students</button>
+        <button id="refreshBtn" class="btn-outline btn-sm" style="margin-left: auto;">Refresh</button>
+      </div>
+
+      <!-- Admin Recordings Panel -->
+      <section id="adminRecordingsPanel">
+        <div class="filters">
+          <button class="filter-pill active" data-filter="all">All</button>
+          <button class="filter-pill" data-filter="draft">Drafts</button>
+          <button class="filter-pill" data-filter="published">Published</button>
+          <button class="filter-pill" data-filter="unassigned">Unassigned</button>
+        </div>
+        <div id="adminRecordingsList" class="list"></div>
+      </section>
+
+      <!-- Admin Students Panel -->
+      <section id="adminStudentsPanel" class="hidden">
+        <div class="info-banner">
+          <strong>Adding a new student:</strong> Create their email + password inside
+          <strong>Supabase → Authentication → Users → Add user</strong>. They will show up below automatically—just tick their grade!
+        </div>
+        <div id="adminStudentsList" class="list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Video Player Modal -->
+  <div id="playerModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div id="modalTitle" class="modal-title">Class Recording</div>
+        <button id="closeModalBtn" class="btn-outline btn-sm">Close</button>
+      </div>
+      <div class="player-wrap">
+        <iframe
+          id="bunnyPlayerFrame"
+          allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
+          allowfullscreen="true"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    // Public project configuration (safe for frontend; never put secret keys here)
+    const SUPABASE_URL = "https://pzjaaoomlfocsukmmlbm.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_-HlWM0FztPXAqkVdbhtD6w_k_F3VBpv";
+    const BUNNY_LIBRARY_ID = "845924";
+
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    // State
+    let currentUser = null;
+    let currentProfile = null;
+    let allClasses = [];
+    let allRecordings = [];
+    let allStudents = [];
+    let allEnrollments = [];
+    let currentFilter = "all";
+    let toastTimer = null;
+
+    // Helpers
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg, isError = false) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.className = isError ? "toast error" : "toast";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+    }
+
+    function formatDate(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      return d.toLocaleDateString(undefined, {
+        weekday: "short",
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+      });
+    }
+
+    function getClassName(classId) {
+      const cls = allClasses.find((c) => c.id === classId);
+      return cls ? cls.name : null;
+    }
+
+    function openPlayer(bunnyVideoId, title) {
+      if (!bunnyVideoId) {
+        showToast("No video attached to this recording yet.", true);
+        return;
+      }
+      $("modalTitle").textContent = title || "Class Recording";
+      $("bunnyPlayerFrame").src =
+        `https://iframe.mediadelivery.net/embed/${BUNNY_LIBRARY_ID}/${encodeURIComponent(bunnyVideoId)}?autoplay=false&loop=false&muted=false&preload=true&responsive=true`;
+      $("playerModal").classList.remove("hidden");
+    }
+
+    function closePlayer() {
+      $("playerModal").classList.add("hidden");
+      $("bunnyPlayerFrame").src = "";
+    }
+
+    // Screen Switching
+    function showScreen(name) {
+      $("loadingScreen").classList.toggle("hidden", name !== "loading");
+      $("loginScreen").classList.toggle("hidden", name !== "login");
+      $("appShell").classList.toggle("hidden", name !== "app");
+    }
+
+    // Boot / Session Check
+    async function init() {
+      const { data: { session } } = await db.auth.getSession();
+      if (session?.user) {
+        currentUser = session.user;
+        await loadApp();
+      } else {
+        showScreen("login");
+      }
+    }
+
+    async function loadApp() {
+      showScreen("loading");
+      const { data: profile, error } = await db
+        .from("students")
+        .select("*")
+        .eq("id", currentUser.id)
+        .maybeSingle();
+
+      if (error) {
+        showToast("Could not load profile: " + error.message, true);
+        showScreen("login");
+        return;
+      }
+
+      currentProfile = profile || { email: currentUser.email, role: "student" };
+      $("userEmailLabel").textContent = currentProfile.full_name || currentProfile.email || currentUser.email;
+
+      const isAdmin = currentProfile.role === "admin";
+      $("roleBadge").classList.toggle("hidden", !isAdmin);
+      $("adminView").classList.toggle("hidden", !isAdmin);
+      $("studentView").classList.toggle("hidden", isAdmin);
+
+      showScreen("app");
+
+      if (isAdmin) {
+        await loadAdminData();
+      } else {
+        await loadStudentData();
+      }
+    }
+
+    // ---------- STUDENT FLOW ----------
+    async function loadStudentData() {
+      const listEl = $("studentRecordingsList");
+      listEl.innerHTML = `<div class="empty-state">Loading recordings…</div>`;
+
+      const [{ data: classes }, { data: recordings, error }] = await Promise.all([
+        db.from("classes").select("*").order("name"),
+        db.from("recordings").select("*").order("recorded_at", { ascending: false }),
+      ]);
+
+      allClasses = classes || [];
+      if (error) {
+        listEl.innerHTML = `<div class="empty-state">Could not load recordings: ${escapeHtml(error.message)}</div>`;
+        return;
+      }
+
+      if (allClasses.length === 0) {
+        $("studentSubtitle").textContent = "You aren't assigned to a class yet.";
+        listEl.innerHTML = `<div class="empty-state">Please ask your teacher to assign your account to your grade.</div>`;
+        return;
+      }
+
+      $("studentSubtitle").textContent = `Showing recordings for: ${allClasses.map((c) => c.name).join(", ")}`;
+      allRecordings = recordings || [];
+
+      if (allRecordings.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">No published recordings yet. Check back after class!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = allRecordings
+        .map((rec) => {
+          const className = getClassName(rec.class_id) || "Class";
+          const expired = rec.status === "expired";
+          const duration = rec.duration_minutes ? ` • ${rec.duration_minutes} min` : "";
+          return `
+            <div class="card">
+              <div class="rec-row">
+                <div class="rec-info">
+                  <div class="rec-title">${escapeHtml(rec.title)}</div>
+                  <div class="rec-meta">
+                    <span class="badge badge-class">${escapeHtml(className)}</span>
+                    <span>${escapeHtml(formatDate(rec.recorded_at))}${escapeHtml(duration)}</span>
+                    ${expired ? `<span class="badge badge-expired">Expired</span>` : ""}
+                  </div>
+                </div>
+                <div class="rec-actions">
+                  ${
+                    expired
+                      ? `<button class="btn-outline btn-sm" disabled>Expired</button>`
+                      : `<button class="btn-primary btn-sm" data-watch="${escapeHtml(rec.bunny_video_id)}" data-title="${escapeHtml(rec.title)}">Watch Class</button>`
+                  }
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      listEl.querySelectorAll("[data-watch]").forEach((btn) => {
+        btn.addEventListener("click", () => openPlayer(btn.dataset.watch, btn.dataset.title));
+      });
+    }
+
+    // ---------- ADMIN FLOW ----------
+    async function loadAdminData() {
+      const [clsRes, recRes, stuRes, enrRes] = await Promise.all([
+        db.from("classes").select("*").order("name"),
+        db.from("recordings").select("*").order("recorded_at", { ascending: false }),
+        db.from("students").select("*").order("created_at", { ascending: false }),
+        db.from("enrollments").select("*"),
+      ]);
+
+      allClasses = clsRes.data || [];
+      allRecordings = recRes.data || [];
+      allStudents = stuRes.data || [];
+      allEnrollments = enrRes.data || [];
+
+      $("statDrafts").textContent = allRecordings.filter((r) => r.status === "draft").length;
+      $("statPublished").textContent = allRecordings.filter((r) => r.status === "published").length;
+      $("statStudents").textContent = allStudents.filter((s) => s.role !== "admin").length;
+
+      renderAdminRecordings();
+      renderAdminStudents();
+    }
+
+    function renderAdminRecordings() {
+      const listEl = $("adminRecordingsList");
+      let rows = [...allRecordings];
+
+      if (currentFilter === "draft") rows = rows.filter((r) => r.status === "draft");
+      if (currentFilter === "published") rows = rows.filter((r) => r.status === "published");
+      if (currentFilter === "unassigned") rows = rows.filter((r) => !r.class_id);
+
+      if (rows.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">No recordings match this filter yet.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = rows
+        .map((rec) => {
+          const isPublished = rec.status === "published";
+          const statusClass =
+            rec.status === "published" ? "badge-published" :
+            rec.status === "expired" ? "badge-expired" : "badge-draft";
+          const duration = rec.duration_minutes ? ` • ${rec.duration_minutes} min` : "";
+
+          const classOptions = [
+            `<option value="">Unassigned</option>`,
+            ...allClasses.map(
+              (c) => `<option value="${escapeHtml(c.id)}" ${rec.class_id === c.id ? "selected" : ""}>${escapeHtml(c.name)}</option>`
+            ),
+          ].join("");
+
+          return `
+            <div class="card">
+              <div class="rec-row">
+                <div class="rec-info">
+                  <input
+                    type="text"
+                    class="rec-title-input"
+                    value="${escapeHtml(rec.title)}"
+                    data-rename-id="${escapeHtml(rec.id)}"
+                    title="Click to rename"
+                  />
+                  <div class="rec-meta">
+                    <span class="badge ${statusClass}">${escapeHtml(rec.status)}</span>
+                    ${!rec.class_id ? `<span class="badge badge-unassigned">Unassigned</span>` : ""}
+                    <span>${escapeHtml(formatDate(rec.recorded_at))}${escapeHtml(duration)}</span>
+                  </div>
+                </div>
+                <div class="rec-actions">
+                  <select data-class-id="${escapeHtml(rec.id)}" title="Assign grade">
+                    ${classOptions}
+                  </select>
+                  <button class="btn-outline btn-sm" data-watch="${escapeHtml(rec.bunny_video_id)}" data-title="${escapeHtml(rec.title)}">Preview</button>
+                  <button
+                    class="${isPublished ? "btn-outline" : "btn-success"} btn-sm"
+                    data-toggle-id="${escapeHtml(rec.id)}"
+                    data-next-status="${isPublished ? "draft" : "published"}"
+                  >${isPublished ? "Unpublish" : "Publish"}</button>
+                  <button class="btn-danger-outline btn-sm" data-delete-id="${escapeHtml(rec.id)}">Delete</button>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      listEl.querySelectorAll("[data-watch]").forEach((btn) => {
+        btn.addEventListener("click", () => openPlayer(btn.dataset.watch, btn.dataset.title));
+      });
+
+      listEl.querySelectorAll("[data-rename-id]").forEach((input) => {
+        input.addEventListener("change", async () => {
+          const newTitle = input.value.trim();
+          if (!newTitle) return;
+          const { error } = await db.from("recordings").update({ title: newTitle }).eq("id", input.dataset.renameId);
+          if (error) return showToast(error.message, true);
+          const rec = allRecordings.find((r) => r.id === input.dataset.renameId);
+          if (rec) rec.title = newTitle;
+          showToast("Title updated");
+        });
+      });
+
+      listEl.querySelectorAll("[data-class-id]").forEach((select) => {
+        select.addEventListener("change", async () => {
+          const newClassId = select.value || null;
+          const { error } = await db.from("recordings").update({ class_id: newClassId }).eq("id", select.dataset.classId);
+          if (error) return showToast(error.message, true);
+          const rec = allRecordings.find((r) => r.id === select.dataset.classId);
+          if (rec) rec.class_id = newClassId;
+          renderAdminRecordings();
+          showToast("Class updated");
+        });
+      });
+
+      listEl.querySelectorAll("[data-toggle-id]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const nextStatus = btn.dataset.nextStatus;
+          const { error } = await db.from("recordings").update({ status: nextStatus }).eq("id", btn.dataset.toggleId);
+          if (error) return showToast(error.message, true);
+          const rec = allRecordings.find((r) => r.id === btn.dataset.toggleId);
+          if (rec) rec.status = nextStatus;
+          $("statDrafts").textContent = allRecordings.filter((r) => r.status === "draft").length;
+          $("statPublished").textContent = allRecordings.filter((r) => r.status === "published").length;
+          renderAdminRecordings();
+          showToast(nextStatus === "published" ? "Published to students!" : "Moved back to Draft");
+        });
+      });
+
+      listEl.querySelectorAll("[data-delete-id]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          if (!confirm("Remove this recording from the site list?")) return;
+          const { error } = await db.from("recordings").delete().eq("id", btn.dataset.deleteId);
+          if (error) return showToast(error.message, true);
+          allRecordings = allRecordings.filter((r) => r.id !== btn.dataset.deleteId);
+          $("statDrafts").textContent = allRecordings.filter((r) => r.status === "draft").length;
+          $("statPublished").textContent = allRecordings.filter((r) => r.status === "published").length;
+          renderAdminRecordings();
+          showToast("Recording removed");
+        });
+      });
+    }
+
+    function renderAdminStudents() {
+      const listEl = $("adminStudentsList");
+      const students = allStudents.filter((s) => s.role !== "admin");
+
+      if (students.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">No students added yet. Create a student account in Supabase → Authentication → Users.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = students
+        .map((stu) => {
+          const chips = allClasses
+            .map((cls) => {
+              const enrolled = allEnrollments.some((e) => e.student_id === stu.id && e.class_id === cls.id);
+              return `
+                <label class="grade-chip ${enrolled ? "checked" : ""}">
+                  <input
+                    type="checkbox"
+                    ${enrolled ? "checked" : ""}
+                    data-student-id="${escapeHtml(stu.id)}"
+                    data-class-id="${escapeHtml(cls.id)}"
+                  />
+                  ${escapeHtml(cls.name)}
+                </label>
+              `;
+            })
+            .join("");
+
+          return `
+            <div class="card">
+              <div class="student-row">
+                <div class="student-info">
+                  <div class="student-name">${escapeHtml(stu.full_name || "Student")}</div>
+                  <div class="student-email">${escapeHtml(stu.email)}</div>
+                </div>
+                <div class="grade-checks">${chips}</div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      listEl.querySelectorAll("input[type='checkbox']").forEach((checkbox) => {
+        checkbox.addEventListener("change", async () => {
+          const studentId = checkbox.dataset.studentId;
+          const classId = checkbox.dataset.classId;
+          const label = checkbox.closest(".grade-chip");
+
+          if (checkbox.checked) {
+            const { data, error } = await db
+              .from("enrollments")
+              .insert({ student_id: studentId, class_id: classId })
+              .select()
+              .single();
+            if (error) {
+              checkbox.checked = false;
+              return showToast(error.message, true);
+            }
+            allEnrollments.push(data);
+            label.classList.add("checked");
+            showToast("Student enrolled");
+          } else {
+            const { error } = await db
+              .from("enrollments")
+              .delete()
+              .eq("student_id", studentId)
+              .eq("class_id", classId);
+            if (error) {
+              checkbox.checked = true;
+              return showToast(error.message, true);
+            }
+            allEnrollments = allEnrollments.filter(
+              (e) => !(e.student_id === studentId && e.class_id === classId)
+            );
+            label.classList.remove("checked");
+            showToast("Student removed from class");
+          }
+        });
+      });
+    }
+
+    // Event Listeners
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("loginError").classList.add("hidden");
+      $("loginBtn").disabled = true;
+      $("loginBtn").textContent = "Signing in…";
+
+      const email = $("loginEmail").value.trim();
+      const password = $("loginPassword").value;
+
+      const { data, error } = await db.auth.signInWithPassword({ email, password });
+      $("loginBtn").disabled = false;
+      $("loginBtn").textContent = "Sign In";
+
+      if (error) {
+        $("loginError").textContent = error.message;
+        $("loginError").classList.remove("hidden");
+        return;
+      }
+
+      currentUser = data.user;
+      await loadApp();
+    });
+
+    $("logoutBtn").addEventListener("click", async () => {
+      await db.auth.signOut();
+      currentUser = null;
+      currentProfile = null;
+      $("loginPassword").value = "";
+      showScreen("login");
+    });
+
+    $("tabRecordings").addEventListener("click", () => {
+      $("tabRecordings").classList.add("active");
+      $("tabStudents").classList.remove("active");
+      $("adminRecordingsPanel").classList.remove("hidden");
+      $("adminStudentsPanel").classList.add("hidden");
+    });
+
+    $("tabStudents").addEventListener("click", () => {
+      $("tabStudents").classList.add("active");
+      $("tabRecordings").classList.remove("active");
+      $("adminStudentsPanel").classList.remove("hidden");
+      $("adminRecordingsPanel").classList.add("hidden");
+    });
+
+    $("refreshBtn").addEventListener("click", async () => {
+      await loadAdminData();
+      showToast("Refreshed");
+    });
+
+    document.querySelectorAll(".filter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        currentFilter = pill.dataset.filter;
+        renderAdminRecordings();
+      });
+    });
+
+    $("closeModalBtn").addEventListener("click", closePlayer);
+    $("playerModal").addEventListener("click", (e) => {
+      if (e.target === $("playerModal")) closePlayer();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !$("playerModal").classList.contains("hidden")) closePlayer();
+    });
+
+    init();
+  </script>
+</body>
+</html>
