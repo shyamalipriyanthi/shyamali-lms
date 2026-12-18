@@ -640,6 +640,261 @@ html.dark .site-footer{
   .wa-btn{padding:12px;border-radius:50%}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Teacher portrait */
+.teacher-hero-wrap{
+  display:inline-flex;align-items:center;gap:14px;
+  margin-bottom:14px;
+  padding:8px 18px 8px 8px;
+  background:var(--card);
+  border:2px solid var(--line);
+  border-radius:999px;
+  box-shadow:var(--shadow);
+}
+.teacher-hero-img{
+  width:72px;height:72px;border-radius:50%;
+  object-fit:cover;object-position:center top;
+  border:3px solid var(--sun);
+  box-shadow:0 4px 14px rgba(121,82,217,.22);
+  flex-shrink:0;
+}
+.teacher-hero-meta{text-align:left;line-height:1.25}
+.teacher-hero-meta b{display:block;font-size:15px;color:var(--ink)}
+.teacher-hero-meta small{font-size:12.5px;color:var(--purple);font-weight:700}
+.mark{overflow:hidden;position:relative}
+.mark img.mark-img{
+  width:100%;height:100%;
+  object-fit:cover;object-position:center top;
+  display:block;border-radius:50%;
+}
+.welcome-teacher{
+  width:78px;height:78px;border-radius:50%;
+  object-fit:cover;object-position:center top;
+  border:4px solid var(--sun);
+  box-shadow:0 8px 22px rgba(87,54,168,.18);
+  flex-shrink:0;
+}
+@media(max-width:860px){
+  .teacher-hero-wrap{margin:0 auto 14px}
+}
+
+
+/* Gold Sinhala calligraphy signature (screen blend removes pure black bg) */
+.sig-pill{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:#171128;
+  border:2px solid rgba(255,209,102,.35);
+  border-radius:16px;
+  padding:8px 18px;
+  box-shadow:0 8px 24px rgba(0,0,0,.22);
+}
+.sig-img{
+  height:52px;width:auto;max-width:100%;
+  object-fit:contain;
+  mix-blend-mode:screen;
+  display:block;
+}
+.footer-sig{
+  margin:8px 0 12px;
+  padding:6px 14px;
+  background:#171128;
+  border-radius:14px;
+  display:inline-block;
+  border:1.5px solid rgba(255,209,102,.32);
+}
+.footer-sig img{
+  height:42px;width:auto;display:block;
+  mix-blend-mode:screen;
+}
+
+/* Public Physical Classes page */
+.phys-btn{
+  background:var(--sun);color:#302747;
+  border-color:rgba(48,39,71,.08);
+  box-shadow:0 4px 12px rgba(255,209,102,.35);
+}
+.phys-btn:hover:not(:disabled){filter:brightness(.97)}
+.phys-view{
+  width:100%;max-width:980px;margin:0 auto;
+  padding:20px 16px 48px;
+}
+.phys-topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:10px;margin-bottom:18px;
+}
+.phys-hero{
+  background:linear-gradient(135deg,#241744 0%,#482B8C 60%,#1F2852 100%);
+  color:#fff;border-radius:26px;padding:28px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:22px;flex-wrap:wrap;
+  box-shadow:var(--shadow-lg);
+  margin-bottom:24px;
+  position:relative;overflow:hidden;
+}
+.phys-hero-left{flex:1;min-width:250px}
+.phys-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,209,102,.18);color:var(--sun);
+  border:1.5px solid rgba(255,209,102,.45);
+  border-radius:999px;padding:5px 14px;
+  font-size:13px;font-weight:700;margin-bottom:12px;
+}
+.phys-hero h2{font-size:clamp(22px,3.2vw,30px);color:#fff;margin-bottom:6px}
+.phys-hero p{margin:0 0 12px;color:rgba(255,255,255,.88);font-size:15px}
+.phys-sig{height:68px;width:auto;max-width:280px;object-fit:contain;mix-blend-mode:screen;display:block;margin-bottom:8px}
+.phys-teacher-card{
+  display:flex;align-items:center;gap:14px;
+  background:rgba(255,255,255,.10);
+  border:1.5px solid rgba(255,255,255,.22);
+  border-radius:20px;padding:12px 16px;
+}
+.phys-teacher-card img{
+  width:76px;height:76px;border-radius:50%;
+  object-fit:cover;object-position:center top;
+  border:3px solid var(--sun);flex-shrink:0;
+}
+.phys-teacher-card b{display:block;font-size:15.5px;color:#fff}
+.phys-teacher-card span{display:block;font-size:13px;color:var(--sun);font-weight:600}
+
+.phys-sec-title{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:10px;margin:0 0 14px;
+}
+.phys-sec-title h3{font-size:21px;color:var(--ink)}
+.start-pill{
+  background:var(--lavender);color:var(--purple);
+  font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;
+}
+.tt-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:16px;margin-bottom:26px;
+}
+.tt-card{
+  background:var(--card);
+  border:2px solid var(--line);
+  border-top:6px solid var(--tc,var(--purple));
+  border-radius:22px;padding:20px 18px;
+  box-shadow:var(--shadow);
+  transition:transform .18s;
+}
+.tt-card:hover{transform:translateY(-3px)}
+.tt-grade{
+  display:inline-block;
+  background:color-mix(in srgb,var(--tc,var(--purple)) 16%,transparent);
+  color:var(--tc,var(--purple));
+  font-weight:800;font-size:15px;
+  padding:5px 12px;border-radius:999px;margin-bottom:10px;
+}
+html.dark .tt-grade{color:#fff;background:color-mix(in srgb,var(--tc,var(--purple)) 55%,#171324)}
+.tt-day{font-size:19px;font-weight:800;color:var(--ink);margin-bottom:4px}
+.tt-time{font-size:15px;font-weight:600;color:var(--mut)}
+
+.inst-card{
+  background:var(--card);
+  border:2px solid var(--line);
+  border-radius:24px;overflow:hidden;
+  box-shadow:var(--shadow);
+  display:grid;grid-template-columns:1.05fr 1fr;
+}
+.inst-photo{position:relative;min-height:240px;background:var(--lavender)}
+.inst-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.inst-body{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.inst-head{display:flex;align-items:center;gap:12px}
+.inst-logo{
+  width:56px;height:56px;border-radius:14px;
+  object-fit:contain;background:#fff;padding:4px;
+  border:1.5px solid var(--line);flex-shrink:0;
+}
+.inst-head h3{font-size:21px;color:var(--ink)}
+.inst-rating{font-size:13.5px;color:#d98c00;font-weight:700}
+html.dark .inst-rating{color:var(--sun)}
+.inst-info{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14.5px;color:var(--ink)}
+.inst-info li{display:flex;gap:8px;align-items:flex-start}
+.inst-info a{text-decoration:none;font-weight:700;color:var(--purple)}
+html.dark .inst-info a{color:var(--sky)}
+.inst-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+@media(max-width:740px){
+  .inst-card{grid-template-columns:1fr}
+  .inst-photo{min-height:200px}
+}
+
+
+/* Sipsara Physical Class promo button under login box */
+.sipsara-cta{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  width:100%;margin-top:16px;padding:13px 18px;
+  background:#FFF5F5;
+  border:2.5px solid #F8B4B4;
+  border-radius:18px;
+  cursor:pointer;text-align:left;
+  box-shadow:0 8px 20px rgba(224,36,36,.10);
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+}
+.sipsara-cta:hover{
+  transform:translateY(-2px);
+  border-color:#E02424;
+  box-shadow:0 12px 26px rgba(224,36,36,.18);
+}
+html.dark .sipsara-cta{
+  background:#2E1822;
+  border-color:#7F2938;
+}
+.sipsara-cta-left{display:flex;flex-direction:column;line-height:1.15}
+.sipsara-label{
+  font-size:12.5px;font-weight:700;color:var(--mut);
+  text-transform:uppercase;letter-spacing:.4px;
+}
+.sipsara-big{
+  font-family:"Bricolage Grotesque","Noto Sans Sinhala",sans-serif;
+  font-size:24px;font-weight:800;color:#E02424;letter-spacing:.5px;
+}
+html.dark .sipsara-big{color:#FF5A5F}
+.sipsara-sub{font-size:12.5px;color:var(--mut);margin-top:2px}
+.sipsara-arrow{
+  width:38px;height:38px;border-radius:50%;
+  background:#E02424;color:#fff;
+  display:grid;place-items:center;font-size:18px;font-weight:800;
+  flex-shrink:0;
+}
+.sipsara-red{color:#E02424;font-weight:800}
+html.dark .sipsara-red{color:#FF6B6B}
+
+/* Full-screen centered gold calligraphy loading screen */
+#load.load-splash{
+  position:fixed;inset:0;z-index:999;
+  background:radial-gradient(circle at center,#2A1B52 0%,#140E24 68%,#0D0918 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:18px;padding:24px;text-align:center;color:#FFD166;
+}
+.load-sig{
+  width:min(340px,82vw);height:auto;
+  object-fit:contain;
+  mix-blend-mode:screen;
+  animation:sigPulse 1.9s ease-in-out infinite;
+}
+.load-dots{
+  display:inline-flex;gap:8px;align-items:center;
+}
+.load-dots span{
+  width:9px;height:9px;border-radius:50%;
+  background:#FFD166;opacity:.4;
+  animation:dotBounce 1.2s infinite ease-in-out;
+}
+.load-dots span:nth-child(2){animation-delay:.2s}
+.load-dots span:nth-child(3){animation-delay:.4s}
+.load-text{
+  font-size:14px;font-weight:600;color:rgba(255,209,102,.85);letter-spacing:.4px;
+}
+@keyframes sigPulse{
+  0%,100%{transform:scale(1);opacity:.92}
+  50%{transform:scale(1.03);opacity:1}
+}
+@keyframes dotBounce{
+  0%,80%,100%{transform:translateY(0);opacity:.35}
+  40%{transform:translateY(-7px);opacity:1}
+}
+
 </style>
 </head>
 <body>
@@ -652,11 +907,16 @@ html.dark .site-footer{
 </div>
 
 <!-- Loading -->
-<div id="load" class="center">Loading…</div>
+<div id="load" class="load-splash">
+  <img class="load-sig" src="shyamali-text.jpg" alt="ශ්‍යාමලී පියන්ති" onerror="this.remove()">
+  <div class="load-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="load-text">Loading…</div>
+</div>
 
 <!-- Auth Screen -->
 <div id="auth" class="auth hidden">
   <div class="auth-tools">
+    
     <div class="lang" role="group" aria-label="Language">
       <button data-lang="si">සිංහල</button>
       <button data-lang="en">English</button>
@@ -666,6 +926,13 @@ html.dark .site-footer{
 
   <div class="auth-grid">
     <div class="auth-hero">
+      <div class="teacher-hero-wrap">
+        <img class="teacher-hero-img" src="teacher.webp" alt="Shyamali Priyanthi Teacher" onerror="this.parentElement.style.display='none'">
+        <div class="teacher-hero-meta">
+          <b>Shyamali Priyanthi</b>
+          <small>⭐ Grade 3 • 4 • 5 Teacher</small>
+        </div>
+      </div>
       <div class="hero-pill">⭐ Grade 3 • 4 • 5 Online Classes</div>
       <h1>Learn happily with <span>Shyamali Teacher</span></h1>
       <p>Watch your missed classes, Maths Seminars, and Free Seminars anytime on your phone or laptop.</p>
@@ -740,6 +1007,15 @@ html.dark .site-footer{
         <p class="hint">You can watch Free Seminars right away. Grade and Maths Seminar recordings need approval.</p>
         <p class="swap">Already have an account? <button type="button" class="link" data-mode="in">Login</button></p>
       </form>
+
+      <button type="button" class="sipsara-cta" data-open-phys>
+        <div class="sipsara-cta-left">
+          <span class="sipsara-label">🏫 Physical Class</span>
+          <span class="sipsara-big">SIPSARA</span>
+          <span class="sipsara-sub">Location &amp; 2027 timetable →</span>
+        </div>
+        <div class="sipsara-arrow" aria-hidden="true">→</div>
+      </button>
     </div>
   </div>
 </div>
@@ -749,13 +1025,14 @@ html.dark .site-footer{
   <div class="bar-wrap">
     <header class="bar">
       <div class="brand">
-        <span class="mark">SP</span>
+        <span class="mark"><img class="mark-img" src="teacher.webp" alt="Shyamali Teacher" onerror="this.parentElement.textContent='SP'"></span>
         <div>
           <b>Shyamali Priyanthi Classes</b>
           <small>Class recordings</small>
         </div>
       </div>
       <div class="who">
+        <button type="button" class="btn phys-btn sm" data-open-phys>🏫 Physical • <span class="sipsara-red">SIPSARA</span></button>
         <div class="lang" role="group" aria-label="Language">
           <button data-lang="si">සිංහල</button>
           <button data-lang="en">English</button>
@@ -775,6 +1052,7 @@ html.dark .site-footer{
         <h2 id="hello">Welcome</h2>
         <p id="stuSub" class="sub"></p>
       </div>
+      <img class="welcome-teacher" src="teacher.webp" alt="Shyamali Teacher" onerror="this.remove()">
       <svg class="welcome-art" viewBox="0 0 180 110" fill="none" aria-hidden="true">
         <circle cx="135" cy="36" r="22" fill="#FFD166"/>
         <circle cx="135" cy="36" r="14" fill="#FF9955"/>
@@ -831,14 +1109,99 @@ html.dark .site-footer{
   </main>
 </div>
 
+
+<!-- Public Physical Classes View (No Login Required) -->
+<section id="physical" class="phys-view hidden" aria-label="Physical Classes">
+  <div class="phys-topbar">
+    <button type="button" id="physBack" class="btn ghost sm">← Back</button>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="si">සිංහල</button>
+        <button data-lang="en">English</button>
+      </div>
+      <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode" title="Dark mode">🌙</button>
+    </div>
+  </div>
+
+  <div class="phys-hero">
+    <div class="phys-hero-left">
+      <div class="phys-badge">🏫 Physical Classes • 2027 වර්ෂය</div>
+      <img class="phys-sig" src="shyamali-text.jpg" alt="ශ්‍යාමලී පියන්ති" onerror="this.remove()">
+      <h2>සිප්සර ආයතනයේ පන්ති කාලසටහන</h2>
+      <p>හෙට දවසට ශක්තිමත් අත්තිවාරමක් — ජයග්‍රහණය කරා විශ්වාසනීය මගපෙන්වීමක්!</p>
+    </div>
+    <div class="phys-teacher-card">
+      <img src="teacher.webp" alt="Shyamali Priyanthi Teacher" onerror="this.remove()">
+      <div>
+        <b>පාඨශාලාචාරිණී ශ්‍යාමලී පියන්ති</b>
+        <span>ශිෂ්‍යත්ව උත්තර පත්‍ර පරීක්ෂක</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="phys-sec-title">
+    <h3>🗓️ 2027 පන්ති කාලසටහන (Timetable)</h3>
+    <span class="start-pill">✨ ආරම්භය දෙසැම්බර් මුල සිට</span>
+  </div>
+
+  <div class="tt-grid">
+    <article class="tt-card" style="--tc:var(--g3)">
+      <span class="tt-grade">Grade 3</span>
+      <div class="tt-day">ඉරිදා (Sunday)</div>
+      <div class="tt-time">🕐 1.00 - 4.00 PM</div>
+    </article>
+    <article class="tt-card" style="--tc:var(--g4)">
+      <span class="tt-grade">Grade 4</span>
+      <div class="tt-day">සෙනසුරාදා (Saturday)</div>
+      <div class="tt-time">🕟 4.30 - 7.30 PM</div>
+    </article>
+    <article class="tt-card" style="--tc:var(--g5)">
+      <span class="tt-grade">Grade 5</span>
+      <div class="tt-day">ඉරිදා (Sunday)</div>
+      <div class="tt-time">🕓 4.00 - 7.30 PM</div>
+    </article>
+    <article class="tt-card" style="--tc:var(--maths)">
+      <span class="tt-grade">Grade 4/5 ගණිත ගැටලු</span>
+      <div class="tt-day">සෙනසුරාදා (Saturday)</div>
+      <div class="tt-time">🕒 3.00 - 4.30 PM</div>
+    </article>
+  </div>
+
+  <article class="inst-card">
+    <div class="inst-photo">
+      <img src="sipsaraR.jpg" alt="Sipsara Institute building on Galle Road" loading="lazy" onerror="this.parentElement.style.display='none'">
+    </div>
+    <div class="inst-body">
+      <div class="inst-head">
+        <img class="inst-logo" src="sipsara.jpg" alt="Sipsara Institute Logo" onerror="this.remove()">
+        <div>
+          <h3>Sipsara Institute</h3>
+          <div class="inst-rating">4.8 ★ (18 Google reviews)</div>
+        </div>
+      </div>
+      <ul class="inst-info">
+        <li><span>📍</span><span><strong>No. 336, A1 Galle Rd, Dehiwala-Mount Lavinia</strong> (Rathmalana)</span></li>
+        <li><span>📞</span><span>Institute Phone: <a href="tel:+94112735333">0112 735 333</a></span></li>
+        <li><span>📱</span><span>Teacher Office: <a href="tel:+94706392125">+94 70 639 2125</a></span></li>
+        <li><span>🕘</span><span>Open until 9:00 PM</span></li>
+      </ul>
+      <div class="inst-actions">
+        <a class="btn pri" href="https://www.google.com/maps/search/?api=1&query=Sipsara+Institute+336+Galle+Rd+Dehiwala-Mount+Lavinia" target="_blank" rel="noopener">📍 Google Maps Directions</a>
+        <a class="btn go" href="tel:+94112735333">📞 Call Institute</a>
+      </div>
+    </div>
+  </article>
+</section>
+
 <!-- Footer (Always shown on Auth & App) -->
 <footer class="site-footer">
   <div class="footer-inner">
     <div>
       <div class="f-brand">
-        <span class="mark">SP</span>
+        <span class="mark"><img class="mark-img" src="teacher.webp" alt="Shyamali Teacher" onerror="this.parentElement.textContent='SP'"></span>
         <div><b>Shyamali Priyanthi Classes</b></div>
       </div>
+      <div class="footer-sig"><img src="shyamali-text.jpg" alt="ශ්‍යාමලී පියන්ති" onerror="this.parentElement.style.display='none'"></div>
       <p class="f-about">
         A cheerful and safe online learning platform for Grade 3, Grade 4, and Grade 5 students—watch class recordings, Maths Seminars, and Free Seminars anytime, anywhere.
       </p>
@@ -970,7 +1333,7 @@ const SI={
 "Student approved!":"ශිෂ්‍යයා අනුමත කළා!","Approval removed":"අනුමැතිය ඉවත් කළා","Student added to grade":"ශිෂ්‍යයා ශ්‍රේණියට එකතු කළා",
 "Student removed from grade":"ශිෂ්‍යයා ශ්‍රේණියෙන් ඉවත් කළා","Remove this recording from the site list?":"මේ recording එක site list එකෙන් ඉවත් කරන්නද?",
 "⭐ Bookmarked":"⭐ සුරැකි පාඩම්","Save":"සුරකින්න","Start over":"මුල සිට","Save time (mm:ss):":"වේලාව සුරකින්න (mm:ss):",
-"WhatsApp Help":"WhatsApp උදව්","Follow us on social media":"සමාජ මාධ්‍ය ඔස්සේ අප හා එක්වන්න","Design & Development":"නිර්මාණය සහ සංවර්ධනය",
+"WhatsApp Help":"WhatsApp උදව්","🏫 Physical Class":"🏫 භෞතික පන්ති","Location & 2027 timetable →":"ස්ථානය සහ 2027 කාලසටහන →","🏫 Physical •":"🏫 භෞතික පන්ති •","← Back":"← ආපසු","Google Maps Directions":"Google Maps මගපෙන්වීම","Call Institute":"ආයතනයට අමතන්න","Follow us on social media":"සමාජ මාධ්‍ය ඔස්සේ අප හා එක්වන්න","Design & Development":"නිර්මාණය සහ සංවර්ධනය",
 "Position saved!":"වේලාව සුරැකුවා!","Added to bookmarks":"සුරැකි පාඩම් වලට එකතු කළා","Removed from bookmarks":"සුරැකි පාඩම් වලින් ඉවත් කළා",
 "Watch your missed classes, Maths Seminars, and Free Seminars anytime on your phone or laptop.":"මඟ හැරුණු පන්ති, ගණිත Seminar සහ Free Seminar ඕනෑම වෙලාවක ඔබේ දුරකථනයෙන් හෝ පරිගණකයෙන් නරඹන්න.",
 "A cheerful and safe online learning platform for Grade 3, Grade 4, and Grade 5 students—watch class recordings, Maths Seminars, and Free Seminars anytime, anywhere.":"3, 4 සහ 5 ශ්‍රේණිවල ශිෂ්‍යයන් සඳහා ආරක්ෂිත සහ සතුටුදායක Online ඉගෙනුම් අඩවිය—පන්ති recordings, ගණිත Seminar සහ Free Seminar ඕනෑම තැනක සිට නරඹන්න."
@@ -1003,7 +1366,11 @@ function setLang(l){
   if(typeof me!=="undefined"&&me&&!document.getElementById("app").classList.contains("hidden"))me.role==="admin"?renderAdmin():renderStudent();
 }
 new MutationObserver(ms=>{if(lang!=="si")return;for(const m of ms)for(const n of m.addedNodes)n.nodeType===3?doNode(n):n.nodeType===1&&texts(n).forEach(doNode)}).observe(document.body,{childList:true,subtree:true});
-document.addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(b)setLang(b.dataset.lang)});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-lang]");if(b)setLang(b.dataset.lang);
+  if(e.target.closest("[data-open-phys]")){show("physical");window.scrollTo({top:0,behavior:"smooth"});}
+  if(e.target.closest("#physBack")){show(user?"app":"auth");window.scrollTo({top:0,behavior:"smooth"});}
+});
 const _cf=window.confirm.bind(window);window.confirm=m=>_cf(lang==="si"?conv(m):m);
 setLang(lang);
 </script>
@@ -1019,7 +1386,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 let user=null,me=null,classes=[],recs=[],students=[],enrolls=[];
 let aF="all",sF="all",sTab="grade",searchQ="",onlyBm=false,activeVidId=null,tt;
 
-const show=n=>["load","auth","app"].forEach(k=>$(k).classList.toggle("hidden",k!==n));
+const show=n=>["load","auth","app","physical"].forEach(k=>$(k).classList.toggle("hidden",k!==n));
 const toast=(m,bad)=>{const e=$("toast");e.textContent=lang==="si"?conv(m):m;e.className="toast"+(bad?" bad":"");clearTimeout(tt);tt=setTimeout(()=>e.classList.add("hidden"),2800)};
 const tile=iso=>{if(!iso)return"<b>-</b>";const d=new Date(iso);return`<b>${d.getDate()}</b><span>${d.toLocaleString(LOC(),{month:"short"})}</span>`};
 const full=iso=>iso?new Date(iso).toLocaleDateString(LOC(),{weekday:"short",year:"numeric",month:"short",day:"numeric"}):"";
