@@ -968,6 +968,159 @@ html.dark .song-kicker{color:var(--sun)}
   .song-card{margin:18px auto 0}
 }
 
+
+/* Practical Simulation Lab CTA (Login + Recording Page) */
+.lab-cta{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  width:100%;margin-top:12px;padding:13px 16px;
+  background:linear-gradient(125deg,#0EA5E9 0%,#14B8A6 52%,#7952D9 100%);
+  border:0;border-radius:18px;
+  color:#fff;text-decoration:none;text-align:left;
+  cursor:pointer;position:relative;overflow:hidden;
+  box-shadow:0 10px 24px rgba(14,165,233,.28);
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+.lab-cta::before{
+  content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);
+  transform:skewX(-20deg);
+  animation:labSheen 4.2s ease-in-out infinite;
+  pointer-events:none;
+}
+.lab-cta:hover{
+  transform:translateY(-2px) scale(1.01);
+  box-shadow:0 14px 30px rgba(20,184,166,.38);
+  filter:brightness(1.04);
+}
+.lab-cta:active{transform:scale(.98)}
+.lab-cta-main{display:flex;align-items:center;gap:12px;min-width:0;position:relative;z-index:1}
+.lab-ico{
+  width:46px;height:46px;border-radius:14px;
+  background:rgba(255,255,255,.2);
+  border:1.5px solid rgba(255,255,255,.35);
+  display:grid;place-items:center;font-size:23px;flex-shrink:0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3);
+}
+.lab-cta-text{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.lab-top-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.lab-kicker{
+  font-size:11.5px;font-weight:800;letter-spacing:.45px;
+  text-transform:uppercase;color:rgba(255,255,255,.92);
+}
+.lab-new{
+  background:var(--sun);color:#3b2d00;
+  font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;
+  letter-spacing:.3px;line-height:1.2;
+}
+.lab-big{
+  font-family:"Bricolage Grotesque","Noto Sans Sinhala",sans-serif;
+  font-size:20px;font-weight:800;color:#fff;margin-top:2px;
+}
+.lab-sub{font-size:12.5px;color:rgba(255,255,255,.92);margin-top:2px}
+.lab-arrow{
+  width:38px;height:38px;border-radius:50%;
+  background:#fff;color:#0F766E;
+  display:grid;place-items:center;font-size:18px;font-weight:800;
+  flex-shrink:0;position:relative;z-index:1;
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
+  transition:transform .18s ease;
+}
+.lab-cta:hover .lab-arrow{transform:translateX(3px)}
+
+/* Navbar compact Practical Lab pill */
+.lab-nav-btn{
+  background:linear-gradient(125deg,#0EA5E9 0%,#14B8A6 55%,#7952D9 100%);
+  color:#fff;border:0;
+  box-shadow:0 4px 12px rgba(14,165,233,.28);
+  text-decoration:none;
+}
+.lab-nav-btn:hover:not(:disabled){
+  filter:brightness(1.06);
+  box-shadow:0 6px 16px rgba(20,184,166,.38);
+}
+
+/* Student Recording Page Practical Lab Banner */
+.lab-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  background:linear-gradient(120deg,#0EA5E9 0%,#14B8A6 48%,#7952D9 100%);
+  color:#fff;border-radius:24px;
+  padding:18px 22px;margin-bottom:20px;
+  text-decoration:none;position:relative;overflow:hidden;
+  box-shadow:0 12px 28px rgba(14,165,233,.24);
+  border:2px solid rgba(255,255,255,.28);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.lab-banner::before{
+  content:"";position:absolute;top:0;left:-120%;width:55%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);
+  transform:skewX(-20deg);
+  animation:labSheen 5s ease-in-out infinite;
+  pointer-events:none;
+}
+.lab-banner::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.2;
+  background-image:
+    radial-gradient(circle at 8% 30%,#fff 2px,transparent 3px),
+    radial-gradient(circle at 90% 25%,#FFD166 2.5px,transparent 3.5px),
+    radial-gradient(circle at 78% 78%,#fff 1.8px,transparent 2.8px),
+    radial-gradient(circle at 22% 82%,#FFD166 2px,transparent 3px);
+}
+.lab-banner:hover{
+  transform:translateY(-3px);
+  box-shadow:0 16px 34px rgba(20,184,166,.34);
+}
+.lab-banner-left{display:flex;align-items:center;gap:14px;flex:1;min-width:220px;position:relative;z-index:1}
+.lab-banner-ico{
+  width:56px;height:56px;border-radius:18px;
+  background:rgba(255,255,255,.22);
+  border:2px solid rgba(255,255,255,.38);
+  display:grid;place-items:center;font-size:28px;flex-shrink:0;
+}
+.lab-banner-copy{line-height:1.28}
+.lab-banner-copy h3{font-size:20px;color:#fff;margin:3px 0 3px}
+.lab-banner-copy p{margin:0;font-size:13.8px;color:rgba(255,255,255,.94)}
+.lab-banner-btn{
+  position:relative;z-index:1;
+  background:#FFD166;color:#2D2047;
+  font-family:"Bricolage Grotesque","Noto Sans Sinhala",sans-serif;
+  font-weight:800;font-size:14.5px;
+  padding:11px 20px;border-radius:999px;
+  white-space:nowrap;flex-shrink:0;
+  box-shadow:0 6px 16px rgba(0,0,0,.18);
+  transition:transform .16s ease,background .16s ease;
+}
+.lab-banner:hover .lab-banner-btn{transform:scale(1.04);background:#ffe08a}
+@keyframes labSheen{
+  0%,65%{left:-120%}
+  100%{left:140%}
+}
+@media(max-width:640px){
+  .lab-banner{padding:16px 16px}
+  .lab-banner-btn{width:100%;text-align:center}
+}
+
+
+/* Top-left big Practical Lab card box on Login page (anchored, not floating) */
+.auth-lab-top{
+  position:absolute;top:44px;left:48px;z-index:10;
+  width:min(370px,calc(100% - 260px));
+  min-width:290px;
+  margin-top:0;
+  padding:14px 16px;
+  border-radius:20px;
+  border:2px solid rgba(255,255,255,.32);
+  box-shadow:0 12px 28px rgba(14,165,233,.32);
+}
+.auth{padding-top:150px}
+@media(max-width:820px){
+  .auth{padding-top:74px;flex-direction:column;justify-content:flex-start}
+  .auth-lab-top{
+    position:relative;top:auto;left:auto;
+    width:100%;max-width:440px;min-width:0;
+    margin:0 auto 20px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -988,6 +1141,20 @@ html.dark .song-kicker{color:var(--sun)}
 
 <!-- Auth Screen -->
 <div id="auth" class="auth hidden">
+  <a class="lab-cta auth-lab-top" href="https://shyamalipriyanthi.github.io/pratical-lab/" target="_blank" rel="noopener">
+    <div class="lab-cta-main">
+      <div class="lab-ico" aria-hidden="true">🧪</div>
+      <div class="lab-cta-text">
+        <div class="lab-top-row">
+          <span class="lab-kicker">Interactive Lab</span>
+          <span class="lab-new">NEW</span>
+        </div>
+        <span class="lab-big">Practical Lab</span>
+        <span class="lab-sub">Grade 3, 4 &amp; 5 simulations</span>
+      </div>
+    </div>
+    <div class="lab-arrow" aria-hidden="true">→</div>
+  </a>
   <div class="auth-tools">
     
     <div class="lang" role="group" aria-label="Language">
@@ -1078,6 +1245,7 @@ html.dark .song-kicker{color:var(--sun)}
       </div>
       <div class="who">
         <button type="button" class="btn phys-btn sm" data-open-phys>🏫 Physical • <span class="sipsara-red">SIPSARA</span></button>
+        <a class="btn lab-nav-btn sm" href="https://shyamalipriyanthi.github.io/pratical-lab/" target="_blank" rel="noopener">🧪 Practical Lab</a>
         <div class="lang" role="group" aria-label="Language">
           <button data-lang="si">සිංහල</button>
           <button data-lang="en">English</button>
@@ -1107,6 +1275,21 @@ html.dark .song-kicker{color:var(--sun)}
         <text x="16" y="42" font-size="20">⭐</text>
       </svg>
     </div>
+
+    <a class="lab-banner" href="https://shyamalipriyanthi.github.io/pratical-lab/" target="_blank" rel="noopener">
+      <div class="lab-banner-left">
+        <div class="lab-banner-ico" aria-hidden="true">🧪</div>
+        <div class="lab-banner-copy">
+          <div class="lab-top-row">
+            <span class="lab-kicker">Grade 3 • 4 • 5 Practical Simulations</span>
+            <span class="lab-new">NEW</span>
+          </div>
+          <h3>Practical Lab</h3>
+          <p>Try fun experiments and interactive simulations right in your browser!</p>
+        </div>
+      </div>
+      <span class="lab-banner-btn">Open Practical Lab →</span>
+    </a>
 
     <div class="tabs" id="stuTabs">
       <button class="t on" data-stab="grade">📚 My Grade</button>
@@ -1378,6 +1561,11 @@ const SI={
 "Student removed from grade":"ශිෂ්‍යයා ශ්‍රේණියෙන් ඉවත් කළා","Remove this recording from the site list?":"මේ recording එක site list එකෙන් ඉවත් කරන්නද?",
 "⭐ Bookmarked":"⭐ සුරැකි පාඩම්","Save":"සුරකින්න","Start over":"මුල සිට","Save time (mm:ss):":"වේලාව සුරකින්න (mm:ss):",
 "WhatsApp Help":"WhatsApp උදව්","🏫 Physical Class":"🏫 භෞතික පන්ති","Location & 2027 timetable →":"ස්ථානය සහ 2027 කාලසටහන →","🏫 Physical •":"🏫 භෞතික පන්ති •","← Back":"← ආපසු","Lyrics by Shyamali Teacher":"පද රචනය: ශ්‍යාමලී ටීචර්","Samanala Renak Se Igilii":"සමනල රෑනක් සේ ඉගිළී","Performed by Marians":"ගායනය: Marians","▶ Listen":"▶ අහන්න","🏫 Physical Classes • 2027":"🏫 භෞතික පන්ති • 2027 වර්ෂය","Sipsara Institute Class Timetable":"සිප්සර ආයතනයේ පන්ති කාලසටහන","A strong foundation for tomorrow — trusted guidance toward success!":"හෙට දවසට ශක්තිමත් අත්තිවාරමක් — ජයග්‍රහණය කරා විශ්වාසනීය මගපෙන්වීමක්!","Teacher Shyamali Priyanthi":"පාඨශාලාචාරිණී ශ්‍යාමලී පියන්ති","Scholarship Exam Answer Script Examiner":"ශිෂ්‍යත්ව උත්තර පත්‍ර පරීක්ෂක","🗓️ 2027 Class Timetable":"🗓️ 2027 පන්ති කාලසටහන","✨ Starting from early December":"✨ ආරම්භය දෙසැම්බර් මුල සිට","Sunday":"ඉරිදා","Saturday":"සෙනසුරාදා","Grade 4/5 Maths Problems":"Grade 4/5 ගණිත ගැටලු","Institute Phone:":"ආයතනයේ දුරකථන:","Teacher Office:":"ටීචර්ගේ කාර්යාලය:","Open until 9:00 PM":"රාත්‍රී 9.00 දක්වා විවෘතයි","Google Maps Directions":"Google Maps මගපෙන්වීම","Call Institute":"ආයතනයට අමතන්න","Follow us on social media":"සමාජ මාධ්‍ය ඔස්සේ අප හා එක්වන්න","Design & Development":"නිර්මාණය සහ සංවර්ධනය",
+"Interactive Lab":"අන්තර්ක්‍රියාකාරී විද්‍යාගාරය","NEW":"අලුත්","Practical Lab":"ප්‍රායෝගික පරීක්ෂණාගාරය","🧪 Practical Lab":"🧪 ප්‍රායෝගික පරීක්ෂණාගාරය",
+"Grade 3, 4 & 5 simulations":"3, 4 සහ 5 ශ්‍රේණි ප්‍රායෝගික අත්හදාබැලීම්",
+"Grade 3 • 4 • 5 Practical Simulations":"3 • 4 • 5 ශ්‍රේණි ප්‍රායෝගික අත්හදාබැලීම්",
+"Try fun experiments and interactive simulations right in your browser!":"විනෝදජනක පරීක්ෂණ සහ අත්හදාබැලීම් දැන්ම ඔබේ බ්‍රව්සරයෙන්ම කරන්න!",
+"Open Practical Lab →":"පරීක්ෂණාගාරය විවෘත කරන්න →",
 "Position saved!":"වේලාව සුරැකුවා!","Added to bookmarks":"සුරැකි පාඩම් වලට එකතු කළා","Removed from bookmarks":"සුරැකි පාඩම් වලින් ඉවත් කළා",
 "Watch your missed classes, Maths Seminars, and Free Seminars anytime on your phone or laptop.":"මඟ හැරුණු පන්ති, ගණිත Seminar සහ Free Seminar ඕනෑම වෙලාවක ඔබේ දුරකථනයෙන් හෝ පරිගණකයෙන් නරඹන්න.",
 "A cheerful and safe online learning platform for Grade 3, Grade 4, and Grade 5 students—watch class recordings, Maths Seminars, and Free Seminars anytime, anywhere.":"3, 4 සහ 5 ශ්‍රේණිවල ශිෂ්‍යයන් සඳහා ආරක්ෂිත සහ සතුටුදායක Online ඉගෙනුම් අඩවිය—පන්ති recordings, ගණිත Seminar සහ Free Seminar ඕනෑම තැනක සිට නරඹන්න."
