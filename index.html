@@ -72,6 +72,8 @@ input[type=text],input[type=email],input[type=password],select{width:100%;paddin
 .tabs .t{border:0;background:none;padding:8px 14px;border-radius:99px;font-weight:600;color:var(--mut);cursor:pointer}.tabs .t.on{background:var(--ink);color:#fff}
 .note{background:#efe8fb;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:12px}
 .srow{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.srow.pending{border-left:5px solid #d97706;background:#fffdf7}
+.s-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .modal{position:fixed;inset:0;background:rgba(10,20,17,.72);display:grid;place-items:center;padding:16px;z-index:20}
 .mbox{background:#fff;border-radius:16px;width:100%;max-width:880px;overflow:hidden}
 .mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;font-weight:600}
@@ -98,10 +100,19 @@ input[type=text],input[type=email],input[type=password],select{width:100%;paddin
     </form>
     <form id="upForm" class="hidden">
       <div class="fld"><label for="upName">Student's full name</label><input id="upName" type="text" required autocomplete="name"></div>
+      <div class="fld">
+        <label for="upGrade">Grade</label>
+        <select id="upGrade" required>
+          <option value="">Select your grade…</option>
+          <option value="Grade 3">Grade 3</option>
+          <option value="Grade 4">Grade 4</option>
+          <option value="Grade 5">Grade 5</option>
+        </select>
+      </div>
       <div class="fld"><label for="upEmail">Email</label><input id="upEmail" type="email" required autocomplete="email"></div>
       <div class="fld"><label for="upPass">Password (6 or more characters)</label><input id="upPass" type="password" minlength="6" required autocomplete="new-password"></div>
       <button id="upBtn" class="btn pri wide">Create account</button>
-      <p class="hint" style="margin:12px 0 0">After you sign up, your teacher adds you to your grade. Then your recordings appear.</p>
+      <p class="hint" style="margin:12px 0 0">After you sign up, your teacher clicks Approve once and your class recordings will appear.</p>
       <p class="swap">Already have an account? <button type="button" class="link" data-mode="in">Login</button></p>
     </form>
   </div>
@@ -125,7 +136,7 @@ input[type=text],input[type=email],input[type=password],select{width:100%;paddin
       <div class="stat"><b id="nDraft">0</b><span>Drafts waiting</span></div>
       <div class="stat"><b id="nPub">0</b><span>Published</span></div>
       <div class="stat"><b id="nStu">0</b><span>Students</span></div>
-      <div id="needCard" class="stat"><b id="nNeed">0</b><span>Need a grade</span></div>
+      <div id="needCard" class="stat"><b id="nNeed">0</b><span>Waiting approval</span></div>
     </div>
     <div class="tabs">
       <button class="t on" data-tab="rec">Recordings</button>
@@ -137,7 +148,7 @@ input[type=text],input[type=email],input[type=password],select{width:100%;paddin
       <div id="recList" class="list"></div>
     </section>
     <section id="stuPanel" class="hidden">
-      <div class="note">Students create their own account on the login page. Tick their grade here to let them see recordings.</div>
+      <div class="note">Students pick their own grade when signing up. Just click <strong>Approve</strong> to unlock their recordings (or <strong>Remove approval</strong> anytime to lock access).</div>
       <div id="stuAdminList" class="list"></div>
     </section>
   </main>
@@ -181,17 +192,23 @@ $("inForm").onsubmit=e=>{e.preventDefault();busy($("inBtn"),"Logging in…",asyn
   if(error)return msg(fx(error.message));user=data.user;await load()})};
 $("upForm").onsubmit=e=>{e.preventDefault();busy($("upBtn"),"Creating account…",async()=>{msg("");
   const name=$("upName").value.trim();
-  const{data,error}=await db.auth.signUp({email:$("upEmail").value.trim(),password:$("upPass").value,options:{data:{full_name:name}}});
+  const grade=$("upGrade").value;
+  if(!grade)return msg("Please select your grade.");
+  const{data,error}=await db.auth.signUp({
+    email:$("upEmail").value.trim(),
+    password:$("upPass").value,
+    options:{data:{full_name:name,grade}}
+  });
   if(error)return msg(fx(error.message));
   if(data.user&&data.user.identities&&!data.user.identities.length)return msg("This email already has an account. Use Login.");
-  if(data.session){user=data.user;await db.from("students").update({full_name:name}).eq("id",user.id);return load()}
-  msg("Account created. Open the confirmation email, tap the link, then log in.",true)})};
+  if(data.session){user=data.user;return load()}
+  msg("Account created! Confirm your email link, then wait for your teacher to approve your access.",true)})};
 $("out").onclick=async()=>{await db.auth.signOut();user=null;me=null;$("inPass").value="";show("auth")};
 
 async function load(){show("load");
   const{data:p,error}=await db.from("students").select("*").eq("id",user.id).maybeSingle();
   if(error){toast("Could not load your profile: "+error.message,true);return show("auth")}
-  me=p||{email:user.email,role:"student"};
+  me=p||{email:user.email,role:"student",approved:false};
   $("who").textContent=me.full_name||me.email||user.email;
   const admin=me.role==="admin";
   $("teacherTag").classList.toggle("hidden",!admin);$("adminView").classList.toggle("hidden",!admin);$("studentView").classList.toggle("hidden",admin);
@@ -200,14 +217,26 @@ async function load(){show("load");
 /* student */
 async function loadStudent(){
   $("sList").innerHTML=`<div class="empty">Loading recordings…</div>`;
-  const[c,r]=await Promise.all([db.from("classes").select("*").order("name"),db.from("recordings").select("*").order("recorded_at",{ascending:false})]);
-  classes=c.data||[];sF="all";
-  const first=(me.full_name||"").split(" ")[0];$("hello").textContent=first?"Hi "+first:"Welcome";
-  if(r.error){$("sList").innerHTML=`<div class="empty">Could not load recordings: ${esc(r.error.message)}</div>`;return}
-  if(!classes.length){$("stuSub").textContent="Your account is ready.";$("sChips").innerHTML="";
-    $("sList").innerHTML=`<div class="empty"><h3>Waiting for your teacher</h3><p>Your teacher needs to add you to your grade. Once she does, your classes show up here.</p><button id="recheck" class="btn pri">Check again</button></div>`;return}
+  const first=(me.full_name||"").split(" ")[0];
+  $("hello").textContent=first?"Hi "+first:"Welcome";
+
+  const{data:c}=await db.from("classes").select("*").order("name");
+  classes=c||[];sF="all";
+
+  if(!me.approved){
+    const gradeText=classes.length?classes.map(x=>x.name).join(", "):"your class";
+    $("stuSub").textContent="Account registered for "+gradeText+".";
+    $("sChips").innerHTML="";
+    $("sList").innerHTML=`<div class="empty"><h3>Waiting for teacher approval</h3><p>Your account is ready for <strong>${esc(gradeText)}</strong>. Once your teacher approves your access, your class recordings will appear here.</p><button id="recheck" class="btn pri">Check again</button></div>`;
+    return;
+  }
+
+  const{data:r,error}=await db.from("recordings").select("*").order("recorded_at",{ascending:false});
+  if(error){$("sList").innerHTML=`<div class="empty">Could not load recordings: ${esc(error.message)}</div>`;return}
+  if(!classes.length){$("stuSub").textContent="Your account is approved.";$("sChips").innerHTML="";
+    $("sList").innerHTML=`<div class="empty"><h3>Waiting for your grade</h3><p>Please ask your teacher to assign your grade. Once she does, your classes show up here.</p><button id="recheck" class="btn pri">Check again</button></div>`;return}
   $("stuSub").textContent="Recordings for "+classes.map(c=>c.name).join(" and ");
-  recs=(r.data||[]).filter(x=>x.status!=="draft");renderStudent()}
+  recs=(r||[]).filter(x=>x.status!=="draft");renderStudent()}
 function renderStudent(){
   const list=recs.filter(x=>sF==="all"||x.class_id===sF);
   $("sChips").innerHTML=classes.length>1?[["all","All grades"],...classes.map(c=>[c.id,c.name])].map(([id,n])=>`<button class="chip ${sF===id?"on":""}" data-f="${esc(id)}">${esc(n)}</button>`).join(""):"";
@@ -220,21 +249,26 @@ async function loadAdmin(){
   const[c,r,s,n]=await Promise.all([db.from("classes").select("*").order("name"),db.from("recordings").select("*").order("recorded_at",{ascending:false}),db.from("students").select("*").order("created_at",{ascending:false}),db.from("enrollments").select("*")]);
   classes=c.data||[];recs=r.data||[];students=s.data||[];enrolls=n.data||[];renderAdmin()}
 function renderAdmin(){
-  const stu=students.filter(s=>s.role!=="admin"),need=stu.filter(s=>!enrolls.some(e=>e.student_id===s.id));
+  const stu=students.filter(s=>s.role!=="admin"),pending=stu.filter(s=>!s.approved);
   $("nDraft").textContent=recs.filter(r=>r.status==="draft").length;$("nPub").textContent=recs.filter(r=>r.status==="published").length;
-  $("nStu").textContent=stu.length;$("nNeed").textContent=need.length;$("needCard").classList.toggle("alert",need.length>0);
-  renderRecs();renderStus(stu,need)}
+  $("nStu").textContent=stu.length;$("nNeed").textContent=pending.length;$("needCard").classList.toggle("alert",pending.length>0);
+  renderRecs();renderStus(stu,pending)}
 function renderRecs(){
   $("aChips").innerHTML=[["all","All"],["draft","Drafts"],["published","Published"],["unassigned","Unassigned"]].map(([k,n])=>`<button class="chip ${aF===k?"on":""}" data-f="${k}">${n}</button>`).join("");
   const list=recs.filter(r=>aF==="all"||(aF==="unassigned"?!r.class_id:r.status===aF));
   $("recList").innerHTML=list.length?list.map(x=>{const pub=x.status==="published";
     const opts=`<option value="">Unassigned</option>`+classes.map(c=>`<option value="${esc(c.id)}" ${c.id===x.class_id?"selected":""}>${esc(c.name)}</option>`).join("");
     return`<article class="rec" style="--cc:${col(x.class_id)}"><div class="tile">${tile(x.recorded_at)}</div><div><input class="ttl" data-rename="${esc(x.id)}" value="${esc(x.title)}" aria-label="Recording title"><div class="meta"><span class="st ${esc(x.status)}">${esc(x.status)}</span>${x.class_id?"":`<span class="st none">Unassigned</span>`}<span>${esc(full(x.recorded_at))}</span></div></div><div class="acts"><select data-assign="${esc(x.id)}" aria-label="Grade">${opts}</select><button class="btn ghost sm" data-watch="${esc(x.bunny_video_id)}" data-t="${esc(x.title)}">Preview</button><button class="btn ${pub?"ghost":"go"} sm" data-toggle="${esc(x.id)}">${pub?"Unpublish":"Publish"}</button><button class="btn del sm" data-del="${esc(x.id)}">Delete</button></div></article>`}).join(""):`<div class="empty">Nothing here yet.</div>`}
-function renderStus(stu,need){
-  const sorted=[...need,...stu.filter(s=>!need.includes(s))];
-  $("stuAdminList").innerHTML=sorted.length?sorted.map(s=>{const mine=enrolls.filter(e=>e.student_id===s.id);
+function renderStus(stu,pending){
+  const sorted=[...pending,...stu.filter(s=>s.approved)];
+  $("stuAdminList").innerHTML=sorted.length?sorted.map(s=>{
+    const mine=enrolls.filter(e=>e.student_id===s.id);
     const chips=classes.map(c=>{const on=mine.some(e=>e.class_id===c.id);return`<label class="chip ${on?"on":""}"><input type="checkbox" data-sid="${esc(s.id)}" data-cid="${esc(c.id)}" ${on?"checked":""}>${esc(c.name)}</label>`}).join("");
-    return`<article class="srow"><div><b>${esc(s.full_name||"Unnamed student")}</b> ${mine.length?"":`<span class="st draft">Needs a grade</span>`}<div class="meta">${esc(s.email)}</div></div><div class="chips">${chips}</div></article>`}).join(""):`<div class="empty">No students yet. They can create their own account on the login page.</div>`}
+    const badge=s.approved?`<span class="st published">Approved</span>`:`<span class="st draft">Waiting approval</span>`;
+    const btn=s.approved
+      ?`<button class="btn ghost sm" data-approve="${esc(s.id)}" data-next="false">Remove approval</button>`
+      :`<button class="btn go sm" data-approve="${esc(s.id)}" data-next="true">Approve</button>`;
+    return`<article class="srow ${s.approved?"":"pending"}"><div><b>${esc(s.full_name||"Unnamed student")}</b> ${badge}<div class="meta">${esc(s.email)}</div></div><div class="s-actions"><div class="chips">${chips}</div>${btn}</div></article>`}).join(""):`<div class="empty">No students yet. They can create their own account on the login page.</div>`}
 const rec=id=>recs.find(r=>r.id===id);
 $("aChips").onclick=e=>{const b=e.target.closest("[data-f]");if(b){aF=b.dataset.f;renderRecs()}};
 $("recList").onclick=async e=>{
@@ -250,6 +284,13 @@ $("recList").onchange=async e=>{
   const n=e.target.dataset.rename,a=e.target.dataset.assign;
   if(n){const v=e.target.value.trim();if(!v)return;const{error}=await db.from("recordings").update({title:v}).eq("id",n);if(error)return toast(error.message,true);rec(n).title=v;toast("Title updated")}
   if(a){const v=e.target.value||null;const{error}=await db.from("recordings").update({class_id:v}).eq("id",a);if(error)return toast(error.message,true);rec(a).class_id=v;renderAdmin();toast("Grade updated")}};
+$("stuAdminList").onclick=async e=>{
+  const b=e.target.closest("[data-approve]");if(!b)return;
+  const sid=b.dataset.approve,next=b.dataset.next==="true";
+  const{error}=await db.from("students").update({approved:next}).eq("id",sid);
+  if(error)return toast(error.message,true);
+  const s=students.find(x=>x.id===sid);if(s)s.approved=next;
+  renderAdmin();toast(next?"Student approved!":"Approval removed")};
 $("stuAdminList").onchange=async e=>{const c=e.target;if(!c.dataset.sid)return;const sid=c.dataset.sid,cid=c.dataset.cid;
   if(c.checked){const{data,error}=await db.from("enrollments").insert({student_id:sid,class_id:cid}).select().single();
     if(error){c.checked=false;return toast(error.message,true)}enrolls.push(data);toast("Student added to grade")}
