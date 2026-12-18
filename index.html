@@ -82,9 +82,63 @@ input[type=text],input[type=email],input[type=password],select{width:100%;paddin
 .mbox iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;z-index:30;font-size:14px}.toast.bad{background:var(--bad)}
 @media(max-width:640px){.rec{grid-template-columns:auto 1fr}.acts{grid-column:1/-1}.acts>*{flex:1 1 auto}.wrap h2{font-size:26px}}
+/* festive layer */
+:root{--c0:#1e6fe0;--c1:#cf4500;--c2:#6b3fb8;--c3:#0b7a75;--c4:#be185d;--c5:#2e8b2e}
+body{background:linear-gradient(135deg,#cfdcff,#e6d3ff,#ffd6ec,#cdeeff,#d6f5df);background-size:400% 400%;animation:drift 24s ease infinite;min-height:100vh}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(50px);opacity:.55;pointer-events:none}
+body::before{width:46vmax;height:46vmax;left:-12vmax;top:-10vmax;background:#ffb3d9;animation:f1 18s ease-in-out infinite alternate}
+body::after{width:40vmax;height:40vmax;right:-10vmax;bottom:-12vmax;background:#9fd0ff;animation:f2 22s ease-in-out infinite alternate}
+@keyframes drift{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes f1{to{transform:translate(12vmax,10vmax) scale(1.15)}}
+@keyframes f2{to{transform:translate(-10vmax,-8vmax) scale(1.2)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(12px)}}
+@keyframes bob{50%{transform:translateY(-7px)}}
+@keyframes sway{50%{transform:rotate(2.5deg)}}
+@keyframes wig{0%,88%,100%{transform:rotate(0)}92%{transform:rotate(-14deg)}96%{transform:rotate(12deg)}}
+@keyframes twinkle{50%{opacity:.35}}
+.bar{background:linear-gradient(90deg,#4b2490,#7a3fd1,#c2185b);box-shadow:0 4px 16px rgba(75,36,144,.3)}
+.bar::after{content:"";display:block;height:12px;background:radial-gradient(circle at 10px 6px,#ff4d5e 4px,transparent 5px),radial-gradient(circle at 30px 6px,#ffd447 4px,transparent 5px),radial-gradient(circle at 50px 6px,#3ddc84 4px,transparent 5px),radial-gradient(circle at 70px 6px,#4da3ff 4px,transparent 5px);background-size:80px 12px;animation:twinkle 1.6s ease-in-out infinite}
+.mark{animation:wig 5s ease-in-out infinite}
+.panel{position:relative;z-index:2;animation:pop .6s cubic-bezier(.2,1.3,.4,1) both}
+.scene{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;align-items:flex-end;padding:0 3vw 14px;pointer-events:none;z-index:0}
+.art{width:clamp(54px,9vw,96px);aspect-ratio:5/7;height:auto;position:relative;z-index:1;transform-origin:50% 100%}
+.scene .man,.hero-art .man{animation:bob 3.2s ease-in-out infinite}
+.scene .tree,.hero-art .tree{animation:sway 4s ease-in-out infinite}.scene .t2{animation-delay:-2s}
+.ground{position:absolute;left:-5%;right:-5%;bottom:-30px;height:64px;background:#fff;border-radius:50% 50% 0 0/100% 100% 0 0;box-shadow:0 -4px 14px rgba(120,140,220,.25)}
+#studentView{position:relative}
+.hero-art{position:absolute;right:20px;top:14px;display:flex;gap:6px;align-items:flex-end}.hero-art .art{width:46px}
+#studentView h2,#studentView .sub{padding-right:110px}
+#hello{color:var(--board)}.sub{color:#4a3f66}
+.rec,.srow,.stat{transition:transform .2s,box-shadow .2s}
+.rec:hover,.srow:hover,.stat:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(75,36,144,.16)}
+.rec{border-left-width:8px}
+.tile{background:color-mix(in srgb,var(--cc,var(--mut)) 16%,#fff)}.tile b{color:var(--cc,var(--ink))}
+.rec .acts .pri[data-watch]{background:var(--cc,var(--board))}
+.rec .acts .pri[data-watch]::before{content:"▶ ";font-size:.85em}
+.btn{transition:transform .15s,filter .15s}.btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.1)}.btn:active:not(:disabled){transform:scale(.95)}
+.chip,.tabs .t{transition:transform .15s,background .2s}.chip:hover,.tabs .t:hover{transform:translateY(-2px)}
+.tabs .t.on{background:var(--board)}.stat b{color:var(--board)}
+.empty::before{content:"⛄";display:block;font-size:44px;animation:bob 3s ease-in-out infinite}
+.enter .list>*,.enter .stats>*{animation:rise .5s both}
+.enter .list>:nth-child(2),.enter .stats>:nth-child(2){animation-delay:0.07s}
+.enter .list>:nth-child(3),.enter .stats>:nth-child(3){animation-delay:0.14s}
+.enter .list>:nth-child(4),.enter .stats>:nth-child(4){animation-delay:0.21s}
+.enter .list>:nth-child(5),.enter .stats>:nth-child(5){animation-delay:0.28s}
+.enter .list>:nth-child(6),.enter .stats>:nth-child(6){animation-delay:0.35s}
+.enter .list>:nth-child(7),.enter .stats>:nth-child(7){animation-delay:0.42s}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
+.snowbtn{position:fixed;left:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#4da3ff;font-size:22px;cursor:pointer;box-shadow:0 4px 14px rgba(75,36,144,.25);z-index:25;transition:transform .2s}
+.snowbtn:hover{transform:rotate(30deg) scale(1.1)}.snowbtn.off{opacity:.55}
+@media(max-width:640px){#studentView h2,#studentView .sub{padding-right:90px}.hero-art .art{width:38px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="tree" viewBox="0 0 60 84"><rect x="26" y="68" width="8" height="14" fill="#8a5a2b"/><path d="M30 4 12 30h10L8 52h14L4 70h52L38 52h14L38 30h10z" fill="#1f9d55"/><path d="M12 30h10M8 52h14M38 52h14M38 30h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="4" r="4" fill="#ffd447"/><circle cx="22" cy="40" r="3" fill="#ff5d6c"/><circle cx="38" cy="58" r="3" fill="#ffd447"/><circle cx="24" cy="62" r="3" fill="#4da3ff"/></symbol>
+<symbol id="man" viewBox="0 0 60 84"><path d="M12 54 2 44M48 54l10-10" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="62" r="20" fill="#fff" stroke="#b9c6ee" stroke-width="2"/><circle cx="30" cy="34" r="14" fill="#fff" stroke="#b9c6ee" stroke-width="2"/><circle cx="25" cy="31" r="2" fill="#333"/><circle cx="35" cy="31" r="2" fill="#333"/><path d="M30 35l10 3-10 3z" fill="#ff8a3d"/><rect x="19" y="14" width="22" height="5" rx="2" fill="#2d2d4a"/><rect x="23" y="2" width="14" height="14" rx="2" fill="#2d2d4a"/><rect x="23" y="11" width="14" height="3" fill="#ff5d6c"/><circle cx="30" cy="56" r="2" fill="#333"/><circle cx="30" cy="66" r="2" fill="#333"/></symbol>
+</defs></svg>
 
 <div id="load" class="center">Loading…</div>
 
@@ -118,6 +172,7 @@ input[type=text],input[type=email],input[type=password],select{width:100%;paddin
       <p class="swap">Already have an account? <button type="button" class="link" data-mode="in">Login</button></p>
     </form>
   </div>
+  <div class="scene" aria-hidden="true"><svg class="art tree"><use href="#tree"/></svg><svg class="art man"><use href="#man"/></svg><svg class="art tree t2"><use href="#tree"/></svg><div class="ground"></div></div>
 </div>
 
 <div id="app" class="hidden">
@@ -127,6 +182,7 @@ input[type=text],input[type=email],input[type=password],select{width:100%;paddin
   </div></header>
 
   <main id="studentView" class="wrap hidden">
+    <div class="hero-art" aria-hidden="true"><svg class="art man"><use href="#man"/></svg><svg class="art tree"><use href="#tree"/></svg></div>
     <h2 id="hello">Welcome</h2>
     <p id="stuSub" class="sub"></p>
     <div class="tabs" id="stuTabs">
@@ -165,6 +221,7 @@ input[type=text],input[type=email],input[type=password],select{width:100%;paddin
   <div class="mhead"><span id="mTitle">Class recording</span><button id="mClose" class="btn ghost sm">Close</button></div>
   <iframe id="frame" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
 </div></div>
+<button id="snowBtn" class="snowbtn" aria-label="Turn snow on or off" aria-pressed="true">❄</button>
 <div id="toast" class="toast hidden" role="status"></div>
 
 <script>
@@ -179,7 +236,7 @@ const show=n=>["load","auth","app"].forEach(k=>$(k).classList.toggle("hidden",k!
 const toast=(m,bad)=>{const e=$("toast");e.textContent=m;e.className="toast"+(bad?" bad":"");clearTimeout(tt);tt=setTimeout(()=>e.classList.add("hidden"),2800)};
 const tile=iso=>{if(!iso)return"<b>-</b>";const d=new Date(iso);return`<b>${d.getDate()}</b><span>${d.toLocaleString(undefined,{month:"short"})}</span>`};
 const full=iso=>iso?new Date(iso).toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"}):"";
-const col=id=>{const i=classes.findIndex(c=>c.id===id);return i<0?"var(--mut)":`var(--c${i%5})`};
+const col=id=>{const c=clsOf(id);if(!c)return"var(--mut)";if(c.access_type==="free")return"var(--c5)";if(c.access_type==="approved_all")return"var(--c1)";const n=+((/\d+/.exec(c.name||""))||[0])[0];return"var(--c"+({3:0,4:4,5:3}[n]??2)+")"};
 const clsOf=id=>classes.find(c=>c.id===id)||null;
 const cname=id=>(clsOf(id)||{}).name||null;
 const fx=m=>/invalid login/i.test(m)?"Wrong email or password.":/not confirmed/i.test(m)?"Confirm your email first. Check your inbox for the link.":/already/i.test(m)?"This email already has an account. Use Login.":/at least/i.test(m)?"Password must be at least 6 characters.":m;
@@ -213,7 +270,7 @@ $("upForm").onsubmit=e=>{e.preventDefault();busy($("upBtn"),"Creating account…
   msg("Account created! Log in to watch Free Seminars or wait for teacher approval.",true)})};
 $("out").onclick=async()=>{await db.auth.signOut();user=null;me=null;$("inPass").value="";show("auth")};
 
-async function load(){show("load");
+async function load(){document.body.classList.add("enter");setTimeout(()=>document.body.classList.remove("enter"),2500);show("load");
   const{data:p,error}=await db.from("students").select("*").eq("id",user.id).maybeSingle();
   if(error){toast("Could not load your profile: "+error.message,true);return show("auth")}
   me=p||{email:user.email,role:"student",approved:false};
@@ -347,6 +404,22 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
 $("refresh").onclick=async()=>{await loadAdmin();toast("Refreshed")};
 
 (async()=>{const{data:{session}}=await db.auth.getSession();if(session&&session.user){user=session.user;load()}else show("auth")})();
+</script>
+<script>
+/* snow: runs Nov 25 to Jan 10, with an on/off button */
+(()=>{const d=new Date(),mo=d.getMonth(),dy=d.getDate(),btn=document.getElementById("snowBtn");
+if(!(mo===11||(mo===10&&dy>=25)||(mo===0&&dy<=10))||matchMedia("(prefers-reduced-motion: reduce)").matches){btn.remove();return}
+let on=true;try{on=localStorage.getItem("snow")!=="off"}catch(e){}
+const c=document.createElement("canvas");c.id="snow";document.body.appendChild(c);
+const x=c.getContext("2d");let w,h;const fit=()=>{w=c.width=innerWidth;h=c.height=innerHeight};fit();addEventListener("resize",fit);
+const f=[];for(let i=0;i<(innerWidth<640?42:85);i++)f.push({x:Math.random()*w,y:Math.random()*h,r:2+Math.random()*4,v:.5+Math.random()*1.2,p:Math.random()*6.28,g:Math.random()<.25});
+const paint=()=>{btn.setAttribute("aria-pressed",on);btn.classList.toggle("off",!on)};paint();
+btn.onclick=()=>{on=!on;paint();try{localStorage.setItem("snow",on?"on":"off")}catch(e){}};
+let t=0;(function tick(){x.clearRect(0,0,w,h);
+if(on){t+=.01;for(const s of f){s.y+=s.v;s.x+=Math.sin(t+s.p)*.6;if(s.y>h+8){s.y=-8;s.x=Math.random()*w}
+if(s.g){x.font=s.r*4+"px sans-serif";x.fillStyle="#8fb2ff";x.fillText("❄",s.x,s.y)}
+else{x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fillStyle="rgba(255,255,255,.95)";x.fill();x.strokeStyle="rgba(110,130,220,.45)";x.stroke()}}}
+requestAnimationFrame(tick)})()})();
 </script>
 </body>
 </html>
