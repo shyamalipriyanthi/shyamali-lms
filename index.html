@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--board:#5b2fa0;--sun:#d9c7ff;--ink:#1f1633;--mut:#675f7a;--page:#f5f2fa;--line:#e1daee;--ok:#1e7a4f;--bad:#c23b2e;--c0:#2f6fdb;--c1:#b4481a;--c2:#6b3fb8;--c3:#0f7468}
+:root{--board:#5b2fa0;--sun:#d9c7ff;--ink:#1f1633;--mut:#675f7a;--page:#f5f2fa;--line:#e1daee;--ok:#1e7a4f;--bad:#c23b2e;--c0:#2f6fdb;--c1:#b4481a;--c2:#6b3fb8;--c3:#0f7468;--c4:#be185d}
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.5 Figtree,system-ui,"Segoe UI",sans-serif;background:var(--page);color:var(--ink)}
 h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;margin:0;line-height:1.15}
@@ -68,8 +68,10 @@ input[type=text],input[type=email],input[type=password],select{width:100%;paddin
 .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .stat b{display:block;font:700 28px "Bricolage Grotesque",sans-serif}.stat span{font-size:13px;color:var(--mut)}
 .stat.alert{background:#fdf0d2;border-color:#f0d58f}
-.tabs{display:flex;gap:6px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
 .tabs .t{border:0;background:none;padding:8px 14px;border-radius:99px;font-weight:600;color:var(--mut);cursor:pointer}.tabs .t.on{background:var(--ink);color:#fff}
+.tabs .t .dot{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;padding:1px 6px;border-radius:99px;background:#dff2e7;color:#14603b}
+.tabs .t.on .dot{background:rgba(255,255,255,.2);color:#fff}
 .note{background:#efe8fb;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:12px}
 .srow{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .srow.pending{border-left:5px solid #d97706;background:#fffdf7}
@@ -112,7 +114,7 @@ input[type=text],input[type=email],input[type=password],select{width:100%;paddin
       <div class="fld"><label for="upEmail">Email</label><input id="upEmail" type="email" required autocomplete="email"></div>
       <div class="fld"><label for="upPass">Password (6 or more characters)</label><input id="upPass" type="password" minlength="6" required autocomplete="new-password"></div>
       <button id="upBtn" class="btn pri wide">Create account</button>
-      <p class="hint" style="margin:12px 0 0">After you sign up, your teacher clicks Approve once and your class recordings will appear.</p>
+      <p class="hint" style="margin:12px 0 0">You can watch Free Seminars right away. Your teacher approves access for Grade and Maths Seminar recordings.</p>
       <p class="swap">Already have an account? <button type="button" class="link" data-mode="in">Login</button></p>
     </form>
   </div>
@@ -127,6 +129,11 @@ input[type=text],input[type=email],input[type=password],select{width:100%;paddin
   <main id="studentView" class="wrap hidden">
     <h2 id="hello">Welcome</h2>
     <p id="stuSub" class="sub"></p>
+    <div class="tabs" id="stuTabs">
+      <button class="t on" data-stab="grade">My Grade</button>
+      <button class="t" data-stab="maths">Maths Seminar</button>
+      <button class="t" data-stab="free">Free Seminar <span class="dot">Free</span></button>
+    </div>
     <div id="sChips" class="chips"></div>
     <div id="sList" class="list"></div>
   </main>
@@ -148,7 +155,7 @@ input[type=text],input[type=email],input[type=password],select{width:100%;paddin
       <div id="recList" class="list"></div>
     </section>
     <section id="stuPanel" class="hidden">
-      <div class="note">Students pick their own grade when signing up. Just click <strong>Approve</strong> to unlock their recordings (or <strong>Remove approval</strong> anytime to lock access).</div>
+      <div class="note">Students pick their own grade when signing up. Click <strong>Approve</strong> to unlock their Grade recordings and <strong>Maths Seminar</strong>. Free Seminars are open to everyone automatically.</div>
       <div id="stuAdminList" class="list"></div>
     </section>
   </main>
@@ -167,13 +174,14 @@ const BUNNY_LIBRARY_ID="845924";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let user=null,me=null,classes=[],recs=[],students=[],enrolls=[],aF="all",sF="all",tt;
+let user=null,me=null,classes=[],recs=[],students=[],enrolls=[],aF="all",sF="all",sTab="grade",tt;
 const show=n=>["load","auth","app"].forEach(k=>$(k).classList.toggle("hidden",k!==n));
 const toast=(m,bad)=>{const e=$("toast");e.textContent=m;e.className="toast"+(bad?" bad":"");clearTimeout(tt);tt=setTimeout(()=>e.classList.add("hidden"),2800)};
 const tile=iso=>{if(!iso)return"<b>-</b>";const d=new Date(iso);return`<b>${d.getDate()}</b><span>${d.toLocaleString(undefined,{month:"short"})}</span>`};
 const full=iso=>iso?new Date(iso).toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"}):"";
-const col=id=>{const i=classes.findIndex(c=>c.id===id);return i<0?"var(--mut)":`var(--c${i%4})`};
-const cname=id=>(classes.find(c=>c.id===id)||{}).name||null;
+const col=id=>{const i=classes.findIndex(c=>c.id===id);return i<0?"var(--mut)":`var(--c${i%5})`};
+const clsOf=id=>classes.find(c=>c.id===id)||null;
+const cname=id=>(clsOf(id)||{}).name||null;
 const fx=m=>/invalid login/i.test(m)?"Wrong email or password.":/not confirmed/i.test(m)?"Confirm your email first. Check your inbox for the link.":/already/i.test(m)?"This email already has an account. Use Login.":/at least/i.test(m)?"Password must be at least 6 characters.":m;
 const msg=(t,good)=>{const e=$("authMsg");e.textContent=t;e.className="msg"+(good?" good":"");e.classList.toggle("hidden",!t)};
 async function busy(b,label,fn){const o=b.textContent;b.disabled=true;b.textContent=label;try{await fn()}finally{b.disabled=false;b.textContent=o}}
@@ -202,7 +210,7 @@ $("upForm").onsubmit=e=>{e.preventDefault();busy($("upBtn"),"Creating account…
   if(error)return msg(fx(error.message));
   if(data.user&&data.user.identities&&!data.user.identities.length)return msg("This email already has an account. Use Login.");
   if(data.session){user=data.user;return load()}
-  msg("Account created! Confirm your email link, then wait for your teacher to approve your access.",true)})};
+  msg("Account created! Log in to watch Free Seminars or wait for teacher approval.",true)})};
 $("out").onclick=async()=>{await db.auth.signOut();user=null;me=null;$("inPass").value="";show("auth")};
 
 async function load(){show("load");
@@ -220,27 +228,62 @@ async function loadStudent(){
   const first=(me.full_name||"").split(" ")[0];
   $("hello").textContent=first?"Hi "+first:"Welcome";
 
-  const{data:c}=await db.from("classes").select("*").order("name");
-  classes=c||[];sF="all";
+  const[c,r]=await Promise.all([
+    db.from("classes").select("*").order("name"),
+    db.from("recordings").select("*").order("recorded_at",{ascending:false})
+  ]);
+  classes=c.data||[];
+  recs=(r.data||[]).filter(x=>x.status!=="draft");
+  sF="all";
+  renderStudent()}
 
-  if(!me.approved){
-    const gradeText=classes.length?classes.map(x=>x.name).join(", "):"your class";
-    $("stuSub").textContent="Account registered for "+gradeText+".";
+function recCardsHtml(list){
+  return list.length?list.map(x=>{const ex=x.status==="expired";return`<article class="rec" style="--cc:${col(x.class_id)}"><div class="tile">${tile(x.recorded_at)}</div><div><h3>${esc(x.title)}</h3><div class="meta"><span class="tag">${esc(cname(x.class_id)||"Class")}</span><span>${esc(full(x.recorded_at))}${x.duration_minutes?", "+x.duration_minutes+" min":""}</span></div></div><div class="acts">${ex?`<button class="btn ghost" disabled>Expired</button>`:`<button class="btn pri" data-watch="${esc(x.bunny_video_id)}" data-t="${esc(x.title)}">Watch</button>`}</div></article>`}).join(""):`<div class="empty"><h3>No recordings yet</h3><p>New recordings appear here after your teacher publishes them.</p></div>`}
+
+function renderStudent(){
+  document.querySelectorAll("[data-stab]").forEach(b=>b.classList.toggle("on",b.dataset.stab===sTab));
+  const gradeClasses=classes.filter(c=>!c.access_type||c.access_type==="grade");
+  const mathsClasses=classes.filter(c=>c.access_type==="approved_all");
+  const freeClasses=classes.filter(c=>c.access_type==="free");
+
+  if(sTab==="free"){
+    $("stuSub").textContent="Free Seminars are open to all students.";
     $("sChips").innerHTML="";
-    $("sList").innerHTML=`<div class="empty"><h3>Waiting for teacher approval</h3><p>Your account is ready for <strong>${esc(gradeText)}</strong>. Once your teacher approves your access, your class recordings will appear here.</p><button id="recheck" class="btn pri">Check again</button></div>`;
+    const list=recs.filter(x=>freeClasses.some(c=>c.id===x.class_id));
+    $("sList").innerHTML=recCardsHtml(list);
     return;
   }
 
-  const{data:r,error}=await db.from("recordings").select("*").order("recorded_at",{ascending:false});
-  if(error){$("sList").innerHTML=`<div class="empty">Could not load recordings: ${esc(error.message)}</div>`;return}
-  if(!classes.length){$("stuSub").textContent="Your account is approved.";$("sChips").innerHTML="";
-    $("sList").innerHTML=`<div class="empty"><h3>Waiting for your grade</h3><p>Please ask your teacher to assign your grade. Once she does, your classes show up here.</p><button id="recheck" class="btn pri">Check again</button></div>`;return}
-  $("stuSub").textContent="Recordings for "+classes.map(c=>c.name).join(" and ");
-  recs=(r||[]).filter(x=>x.status!=="draft");renderStudent()}
-function renderStudent(){
-  const list=recs.filter(x=>sF==="all"||x.class_id===sF);
-  $("sChips").innerHTML=classes.length>1?[["all","All grades"],...classes.map(c=>[c.id,c.name])].map(([id,n])=>`<button class="chip ${sF===id?"on":""}" data-f="${esc(id)}">${esc(n)}</button>`).join(""):"";
-  $("sList").innerHTML=list.length?list.map(x=>{const ex=x.status==="expired";return`<article class="rec" style="--cc:${col(x.class_id)}"><div class="tile">${tile(x.recorded_at)}</div><div><h3>${esc(x.title)}</h3><div class="meta"><span class="tag">${esc(cname(x.class_id)||"Class")}</span><span>${esc(full(x.recorded_at))}${x.duration_minutes?", "+x.duration_minutes+" min":""}</span></div></div><div class="acts">${ex?`<button class="btn ghost" disabled>Expired</button>`:`<button class="btn pri" data-watch="${esc(x.bunny_video_id)}" data-t="${esc(x.title)}">Watch</button>`}</div></article>`}).join(""):`<div class="empty"><h3>No recordings yet</h3><p>New classes appear here after your teacher publishes them.</p></div>`}
+  if(!me.approved){
+    const label=sTab==="maths"?"Maths Seminar":(gradeClasses.length?gradeClasses.map(c=>c.name).join(", "):"your grade");
+    $("stuSub").textContent=sTab==="maths"?"Teacher approval is required for Maths Seminar.":"Teacher approval is required for grade recordings.";
+    $("sChips").innerHTML="";
+    $("sList").innerHTML=`<div class="empty"><h3>Waiting for teacher approval</h3><p>Once your teacher approves your account, recordings for <strong>${esc(label)}</strong> will appear here. Meanwhile, you can watch any videos in the <strong>Free Seminar</strong> tab!</p><button id="recheck" class="btn pri">Check again</button></div>`;
+    return;
+  }
+
+  if(sTab==="maths"){
+    $("stuSub").textContent="Recordings for Maths Seminar.";
+    $("sChips").innerHTML="";
+    const list=recs.filter(x=>mathsClasses.some(c=>c.id===x.class_id));
+    $("sList").innerHTML=recCardsHtml(list);
+    return;
+  }
+
+  if(!gradeClasses.length){
+    $("stuSub").textContent="Your account is approved.";
+    $("sChips").innerHTML="";
+    $("sList").innerHTML=`<div class="empty"><h3>No grade assigned yet</h3><p>Please ask your teacher to tick your grade. Once she does, your class recordings show up here.</p><button id="recheck" class="btn pri">Check again</button></div>`;
+    return;
+  }
+
+  $("stuSub").textContent="Recordings for "+gradeClasses.map(c=>c.name).join(" and ");
+  const gradeRecs=recs.filter(x=>gradeClasses.some(c=>c.id===x.class_id));
+  const list=gradeRecs.filter(x=>sF==="all"||x.class_id===sF);
+  $("sChips").innerHTML=gradeClasses.length>1?[["all","All grades"],...gradeClasses.map(c=>[c.id,c.name])].map(([id,n])=>`<button class="chip ${sF===id?"on":""}" data-f="${esc(id)}">${esc(n)}</button>`).join(""):"";
+  $("sList").innerHTML=recCardsHtml(list)}
+
+$("stuTabs").onclick=e=>{const b=e.target.closest("[data-stab]");if(b){sTab=b.dataset.stab;sF="all";renderStudent()}};
 $("sChips").onclick=e=>{const b=e.target.closest("[data-f]");if(b){sF=b.dataset.f;renderStudent()}};
 $("sList").onclick=e=>{const w=e.target.closest("[data-watch]");if(w)return play(w.dataset.watch,w.dataset.t);if(e.target.closest("#recheck"))load()};
 
@@ -258,12 +301,13 @@ function renderRecs(){
   const list=recs.filter(r=>aF==="all"||(aF==="unassigned"?!r.class_id:r.status===aF));
   $("recList").innerHTML=list.length?list.map(x=>{const pub=x.status==="published";
     const opts=`<option value="">Unassigned</option>`+classes.map(c=>`<option value="${esc(c.id)}" ${c.id===x.class_id?"selected":""}>${esc(c.name)}</option>`).join("");
-    return`<article class="rec" style="--cc:${col(x.class_id)}"><div class="tile">${tile(x.recorded_at)}</div><div><input class="ttl" data-rename="${esc(x.id)}" value="${esc(x.title)}" aria-label="Recording title"><div class="meta"><span class="st ${esc(x.status)}">${esc(x.status)}</span>${x.class_id?"":`<span class="st none">Unassigned</span>`}<span>${esc(full(x.recorded_at))}</span></div></div><div class="acts"><select data-assign="${esc(x.id)}" aria-label="Grade">${opts}</select><button class="btn ghost sm" data-watch="${esc(x.bunny_video_id)}" data-t="${esc(x.title)}">Preview</button><button class="btn ${pub?"ghost":"go"} sm" data-toggle="${esc(x.id)}">${pub?"Unpublish":"Publish"}</button><button class="btn del sm" data-del="${esc(x.id)}">Delete</button></div></article>`}).join(""):`<div class="empty">Nothing here yet.</div>`}
+    return`<article class="rec" style="--cc:${col(x.class_id)}"><div class="tile">${tile(x.recorded_at)}</div><div><input class="ttl" data-rename="${esc(x.id)}" value="${esc(x.title)}" aria-label="Recording title"><div class="meta"><span class="st ${esc(x.status)}">${esc(x.status)}</span>${x.class_id?"":`<span class="st none">Unassigned</span>`}<span>${esc(full(x.recorded_at))}</span></div></div><div class="acts"><select data-assign="${esc(x.id)}" aria-label="Grade or seminar">${opts}</select><button class="btn ghost sm" data-watch="${esc(x.bunny_video_id)}" data-t="${esc(x.title)}">Preview</button><button class="btn ${pub?"ghost":"go"} sm" data-toggle="${esc(x.id)}">${pub?"Unpublish":"Publish"}</button><button class="btn del sm" data-del="${esc(x.id)}">Delete</button></div></article>`}).join(""):`<div class="empty">Nothing here yet.</div>`}
 function renderStus(stu,pending){
+  const gradeClasses=classes.filter(c=>!c.access_type||c.access_type==="grade");
   const sorted=[...pending,...stu.filter(s=>s.approved)];
   $("stuAdminList").innerHTML=sorted.length?sorted.map(s=>{
     const mine=enrolls.filter(e=>e.student_id===s.id);
-    const chips=classes.map(c=>{const on=mine.some(e=>e.class_id===c.id);return`<label class="chip ${on?"on":""}"><input type="checkbox" data-sid="${esc(s.id)}" data-cid="${esc(c.id)}" ${on?"checked":""}>${esc(c.name)}</label>`}).join("");
+    const chips=gradeClasses.map(c=>{const on=mine.some(e=>e.class_id===c.id);return`<label class="chip ${on?"on":""}"><input type="checkbox" data-sid="${esc(s.id)}" data-cid="${esc(c.id)}" ${on?"checked":""}>${esc(c.name)}</label>`}).join("");
     const badge=s.approved?`<span class="st published">Approved</span>`:`<span class="st draft">Waiting approval</span>`;
     const btn=s.approved
       ?`<button class="btn ghost sm" data-approve="${esc(s.id)}" data-next="false">Remove approval</button>`
@@ -283,7 +327,7 @@ $("recList").onclick=async e=>{
 $("recList").onchange=async e=>{
   const n=e.target.dataset.rename,a=e.target.dataset.assign;
   if(n){const v=e.target.value.trim();if(!v)return;const{error}=await db.from("recordings").update({title:v}).eq("id",n);if(error)return toast(error.message,true);rec(n).title=v;toast("Title updated")}
-  if(a){const v=e.target.value||null;const{error}=await db.from("recordings").update({class_id:v}).eq("id",a);if(error)return toast(error.message,true);rec(a).class_id=v;renderAdmin();toast("Grade updated")}};
+  if(a){const v=e.target.value||null;const{error}=await db.from("recordings").update({class_id:v}).eq("id",a);if(error)return toast(error.message,true);rec(a).class_id=v;renderAdmin();toast("Updated")}};
 $("stuAdminList").onclick=async e=>{
   const b=e.target.closest("[data-approve]");if(!b)return;
   const sid=b.dataset.approve,next=b.dataset.next==="true";
