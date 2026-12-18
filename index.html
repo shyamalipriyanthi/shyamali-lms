@@ -933,6 +933,41 @@ html.dark .nav-sig-wrap{
   }
 }
 
+
+/* Teacher's famous song flex card on Login page */
+.song-card{
+  display:flex;align-items:center;gap:14px;
+  max-width:420px;margin:18px 0 0;padding:12px 16px;
+  background:var(--card);
+  border:2px solid var(--line);
+  border-left:5px solid var(--pink);
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  text-decoration:none;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.song-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.song-ico{
+  width:46px;height:46px;border-radius:14px;
+  background:linear-gradient(135deg,var(--pink),var(--orange));
+  color:#fff;font-size:20px;
+  display:grid;place-items:center;flex-shrink:0;
+}
+.song-meta{flex:1;min-width:0;text-align:left;line-height:1.25}
+.song-kicker{font-size:11.5px;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:.3px}
+html.dark .song-kicker{color:var(--sun)}
+.song-title{font-family:"Bricolage Grotesque","Noto Sans Sinhala",sans-serif;font-size:15.5px;font-weight:800;color:var(--ink)}
+.song-artist{font-size:12.5px;color:var(--mut)}
+.song-play{
+  background:#FF0000;color:#fff;
+  font-size:12.5px;font-weight:700;
+  padding:7px 12px;border-radius:999px;
+  white-space:nowrap;flex-shrink:0;
+}
+@media(max-width:860px){
+  .song-card{margin:18px auto 0}
+}
+
 </style>
 </head>
 <body>
@@ -973,6 +1008,15 @@ html.dark .nav-sig-wrap{
         <span class="gp g5">Grade 5</span>
       </div>
       <img class="hero-teacher-big" src="teacher.webp" alt="Shyamali Priyanthi Teacher" onerror="this.remove()">
+      <a class="song-card" href="https://www.youtube.com/watch?v=YEJk5BIJcQY" target="_blank" rel="noopener">
+        <div class="song-ico" aria-hidden="true">🎵</div>
+        <div class="song-meta">
+          <div class="song-kicker">Lyrics by Shyamali Teacher</div>
+          <div class="song-title">Samanala Renak Se Igilii</div>
+          <div class="song-artist">Performed by Marians</div>
+        </div>
+        <span class="song-play">▶ Listen</span>
+      </a>
     </div>
 
     <div class="panel">
@@ -1333,7 +1377,7 @@ const SI={
 "Student approved!":"ශිෂ්‍යයා අනුමත කළා!","Approval removed":"අනුමැතිය ඉවත් කළා","Student added to grade":"ශිෂ්‍යයා ශ්‍රේණියට එකතු කළා",
 "Student removed from grade":"ශිෂ්‍යයා ශ්‍රේණියෙන් ඉවත් කළා","Remove this recording from the site list?":"මේ recording එක site list එකෙන් ඉවත් කරන්නද?",
 "⭐ Bookmarked":"⭐ සුරැකි පාඩම්","Save":"සුරකින්න","Start over":"මුල සිට","Save time (mm:ss):":"වේලාව සුරකින්න (mm:ss):",
-"WhatsApp Help":"WhatsApp උදව්","🏫 Physical Class":"🏫 භෞතික පන්ති","Location & 2027 timetable →":"ස්ථානය සහ 2027 කාලසටහන →","🏫 Physical •":"🏫 භෞතික පන්ති •","← Back":"← ආපසු","🏫 Physical Classes • 2027":"🏫 භෞතික පන්ති • 2027 වර්ෂය","Sipsara Institute Class Timetable":"සිප්සර ආයතනයේ පන්ති කාලසටහන","A strong foundation for tomorrow — trusted guidance toward success!":"හෙට දවසට ශක්තිමත් අත්තිවාරමක් — ජයග්‍රහණය කරා විශ්වාසනීය මගපෙන්වීමක්!","Teacher Shyamali Priyanthi":"පාඨශාලාචාරිණී ශ්‍යාමලී පියන්ති","Scholarship Exam Answer Script Examiner":"ශිෂ්‍යත්ව උත්තර පත්‍ර පරීක්ෂක","🗓️ 2027 Class Timetable":"🗓️ 2027 පන්ති කාලසටහන","✨ Starting from early December":"✨ ආරම්භය දෙසැම්බර් මුල සිට","Sunday":"ඉරිදා","Saturday":"සෙනසුරාදා","Grade 4/5 Maths Problems":"Grade 4/5 ගණිත ගැටලු","Institute Phone:":"ආයතනයේ දුරකථන:","Teacher Office:":"ටීචර්ගේ කාර්යාලය:","Open until 9:00 PM":"රාත්‍රී 9.00 දක්වා විවෘතයි","Google Maps Directions":"Google Maps මගපෙන්වීම","Call Institute":"ආයතනයට අමතන්න","Follow us on social media":"සමාජ මාධ්‍ය ඔස්සේ අප හා එක්වන්න","Design & Development":"නිර්මාණය සහ සංවර්ධනය",
+"WhatsApp Help":"WhatsApp උදව්","🏫 Physical Class":"🏫 භෞතික පන්ති","Location & 2027 timetable →":"ස්ථානය සහ 2027 කාලසටහන →","🏫 Physical •":"🏫 භෞතික පන්ති •","← Back":"← ආපසු","Lyrics by Shyamali Teacher":"පද රචනය: ශ්‍යාමලී ටීචර්","Samanala Renak Se Igilii":"සමනල රෑනක් සේ ඉගිළී","Performed by Marians":"ගායනය: Marians","▶ Listen":"▶ අහන්න","🏫 Physical Classes • 2027":"🏫 භෞතික පන්ති • 2027 වර්ෂය","Sipsara Institute Class Timetable":"සිප්සර ආයතනයේ පන්ති කාලසටහන","A strong foundation for tomorrow — trusted guidance toward success!":"හෙට දවසට ශක්තිමත් අත්තිවාරමක් — ජයග්‍රහණය කරා විශ්වාසනීය මගපෙන්වීමක්!","Teacher Shyamali Priyanthi":"පාඨශාලාචාරිණී ශ්‍යාමලී පියන්ති","Scholarship Exam Answer Script Examiner":"ශිෂ්‍යත්ව උත්තර පත්‍ර පරීක්ෂක","🗓️ 2027 Class Timetable":"🗓️ 2027 පන්ති කාලසටහන","✨ Starting from early December":"✨ ආරම්භය දෙසැම්බර් මුල සිට","Sunday":"ඉරිදා","Saturday":"සෙනසුරාදා","Grade 4/5 Maths Problems":"Grade 4/5 ගණිත ගැටලු","Institute Phone:":"ආයතනයේ දුරකථන:","Teacher Office:":"ටීචර්ගේ කාර්යාලය:","Open until 9:00 PM":"රාත්‍රී 9.00 දක්වා විවෘතයි","Google Maps Directions":"Google Maps මගපෙන්වීම","Call Institute":"ආයතනයට අමතන්න","Follow us on social media":"සමාජ මාධ්‍ය ඔස්සේ අප හා එක්වන්න","Design & Development":"නිර්මාණය සහ සංවර්ධනය",
 "Position saved!":"වේලාව සුරැකුවා!","Added to bookmarks":"සුරැකි පාඩම් වලට එකතු කළා","Removed from bookmarks":"සුරැකි පාඩම් වලින් ඉවත් කළා",
 "Watch your missed classes, Maths Seminars, and Free Seminars anytime on your phone or laptop.":"මඟ හැරුණු පන්ති, ගණිත Seminar සහ Free Seminar ඕනෑම වෙලාවක ඔබේ දුරකථනයෙන් හෝ පරිගණකයෙන් නරඹන්න.",
 "A cheerful and safe online learning platform for Grade 3, Grade 4, and Grade 5 students—watch class recordings, Maths Seminars, and Free Seminars anytime, anywhere.":"3, 4 සහ 5 ශ්‍රේණිවල ශිෂ්‍යයන් සඳහා ආරක්ෂිත සහ සතුටුදායක Online ඉගෙනුම් අඩවිය—පන්ති recordings, ගණිත Seminar සහ Free Seminar ඕනෑම තැනක සිට නරඹන්න."
