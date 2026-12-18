@@ -652,7 +652,7 @@ html.dark .site-footer{
   box-shadow:var(--shadow);
 }
 .teacher-hero-img{
-  width:72px;height:72px;border-radius:50%;
+  width:120px;height:120px;border-radius:50%;
   object-fit:cover;object-position:center top;
   border:3px solid var(--sun);
   box-shadow:0 4px 14px rgba(121,82,217,.22);
@@ -749,7 +749,7 @@ html.dark .site-footer{
   border-radius:20px;padding:12px 16px;
 }
 .phys-teacher-card img{
-  width:76px;height:76px;border-radius:50%;
+  width:126px;height:126px;border-radius:50%;
   object-fit:cover;object-position:center top;
   border:3px solid var(--sun);flex-shrink:0;
 }
@@ -895,6 +895,24 @@ html.dark .sipsara-red{color:#FF6B6B}
   40%{transform:translateY(-7px);opacity:1}
 }
 
+
+.nav-sig-wrap{
+  display:inline-flex;align-items:center;
+  background:#1B1330;
+  border-radius:12px;
+  padding:3px 10px;
+}
+html.dark .nav-sig-wrap{
+  background:transparent;
+  padding:0;
+}
+.nav-sig{
+  height:42px;width:auto;max-width:165px;
+  object-fit:contain;
+  mix-blend-mode:screen;
+  display:block;
+}
+
 </style>
 </head>
 <body>
@@ -1027,7 +1045,7 @@ html.dark .sipsara-red{color:#FF6B6B}
       <div class="brand">
         <span class="mark"><img class="mark-img" src="teacher.webp" alt="Shyamali Teacher" onerror="this.parentElement.textContent='SP'"></span>
         <div>
-          <b>Shyamali Priyanthi Classes</b>
+          <span class="nav-sig-wrap"><img class="nav-sig" src="shyamali-text.jpg" alt="Shyamali Priyanthi" onerror="this.parentElement.outerHTML='<b>Shyamali Priyanthi Classes</b>'"></span>
           <small>Class recordings</small>
         </div>
       </div>
@@ -1052,7 +1070,6 @@ html.dark .sipsara-red{color:#FF6B6B}
         <h2 id="hello">Welcome</h2>
         <p id="stuSub" class="sub"></p>
       </div>
-      <img class="welcome-teacher" src="teacher.webp" alt="Shyamali Teacher" onerror="this.remove()">
       <svg class="welcome-art" viewBox="0 0 180 110" fill="none" aria-hidden="true">
         <circle cx="135" cy="36" r="22" fill="#FFD166"/>
         <circle cx="135" cy="36" r="14" fill="#FF9955"/>
@@ -1125,44 +1142,44 @@ html.dark .sipsara-red{color:#FF6B6B}
 
   <div class="phys-hero">
     <div class="phys-hero-left">
-      <div class="phys-badge">🏫 Physical Classes • 2027 වර්ෂය</div>
+      <div class="phys-badge">🏫 Physical Classes • 2027</div>
       <img class="phys-sig" src="shyamali-text.jpg" alt="ශ්‍යාමලී පියන්ති" onerror="this.remove()">
-      <h2>සිප්සර ආයතනයේ පන්ති කාලසටහන</h2>
-      <p>හෙට දවසට ශක්තිමත් අත්තිවාරමක් — ජයග්‍රහණය කරා විශ්වාසනීය මගපෙන්වීමක්!</p>
+      <h2>Sipsara Institute Class Timetable</h2>
+      <p>A strong foundation for tomorrow — trusted guidance toward success!</p>
     </div>
     <div class="phys-teacher-card">
       <img src="teacher.webp" alt="Shyamali Priyanthi Teacher" onerror="this.remove()">
       <div>
-        <b>පාඨශාලාචාරිණී ශ්‍යාමලී පියන්ති</b>
-        <span>ශිෂ්‍යත්ව උත්තර පත්‍ර පරීක්ෂක</span>
+        <b>Teacher Shyamali Priyanthi</b>
+        <span>Scholarship Exam Answer Script Examiner</span>
       </div>
     </div>
   </div>
 
   <div class="phys-sec-title">
-    <h3>🗓️ 2027 පන්ති කාලසටහන (Timetable)</h3>
-    <span class="start-pill">✨ ආරම්භය දෙසැම්බර් මුල සිට</span>
+    <h3>🗓️ 2027 Class Timetable</h3>
+    <span class="start-pill">✨ Starting from early December</span>
   </div>
 
   <div class="tt-grid">
     <article class="tt-card" style="--tc:var(--g3)">
       <span class="tt-grade">Grade 3</span>
-      <div class="tt-day">ඉරිදා (Sunday)</div>
+      <div class="tt-day">Sunday</div>
       <div class="tt-time">🕐 1.00 - 4.00 PM</div>
     </article>
     <article class="tt-card" style="--tc:var(--g4)">
       <span class="tt-grade">Grade 4</span>
-      <div class="tt-day">සෙනසුරාදා (Saturday)</div>
+      <div class="tt-day">Saturday</div>
       <div class="tt-time">🕟 4.30 - 7.30 PM</div>
     </article>
     <article class="tt-card" style="--tc:var(--g5)">
       <span class="tt-grade">Grade 5</span>
-      <div class="tt-day">ඉරිදා (Sunday)</div>
+      <div class="tt-day">Sunday</div>
       <div class="tt-time">🕓 4.00 - 7.30 PM</div>
     </article>
     <article class="tt-card" style="--tc:var(--maths)">
-      <span class="tt-grade">Grade 4/5 ගණිත ගැටලු</span>
-      <div class="tt-day">සෙනසුරාදා (Saturday)</div>
+      <span class="tt-grade">Grade 4/5 Maths Problems</span>
+      <div class="tt-day">Saturday</div>
       <div class="tt-time">🕒 3.00 - 4.30 PM</div>
     </article>
   </div>
@@ -1333,7 +1350,7 @@ const SI={
 "Student approved!":"ශිෂ්‍යයා අනුමත කළා!","Approval removed":"අනුමැතිය ඉවත් කළා","Student added to grade":"ශිෂ්‍යයා ශ්‍රේණියට එකතු කළා",
 "Student removed from grade":"ශිෂ්‍යයා ශ්‍රේණියෙන් ඉවත් කළා","Remove this recording from the site list?":"මේ recording එක site list එකෙන් ඉවත් කරන්නද?",
 "⭐ Bookmarked":"⭐ සුරැකි පාඩම්","Save":"සුරකින්න","Start over":"මුල සිට","Save time (mm:ss):":"වේලාව සුරකින්න (mm:ss):",
-"WhatsApp Help":"WhatsApp උදව්","🏫 Physical Class":"🏫 භෞතික පන්ති","Location & 2027 timetable →":"ස්ථානය සහ 2027 කාලසටහන →","🏫 Physical •":"🏫 භෞතික පන්ති •","← Back":"← ආපසු","Google Maps Directions":"Google Maps මගපෙන්වීම","Call Institute":"ආයතනයට අමතන්න","Follow us on social media":"සමාජ මාධ්‍ය ඔස්සේ අප හා එක්වන්න","Design & Development":"නිර්මාණය සහ සංවර්ධනය",
+"WhatsApp Help":"WhatsApp උදව්","🏫 Physical Class":"🏫 භෞතික පන්ති","Location & 2027 timetable →":"ස්ථානය සහ 2027 කාලසටහන →","🏫 Physical •":"🏫 භෞතික පන්ති •","← Back":"← ආපසු","🏫 Physical Classes • 2027":"🏫 භෞතික පන්ති • 2027 වර්ෂය","Sipsara Institute Class Timetable":"සිප්සර ආයතනයේ පන්ති කාලසටහන","A strong foundation for tomorrow — trusted guidance toward success!":"හෙට දවසට ශක්තිමත් අත්තිවාරමක් — ජයග්‍රහණය කරා විශ්වාසනීය මගපෙන්වීමක්!","Teacher Shyamali Priyanthi":"පාඨශාලාචාරිණී ශ්‍යාමලී පියන්ති","Scholarship Exam Answer Script Examiner":"ශිෂ්‍යත්ව උත්තර පත්‍ර පරීක්ෂක","🗓️ 2027 Class Timetable":"🗓️ 2027 පන්ති කාලසටහන","✨ Starting from early December":"✨ ආරම්භය දෙසැම්බර් මුල සිට","Sunday":"ඉරිදා","Saturday":"සෙනසුරාදා","Grade 4/5 Maths Problems":"Grade 4/5 ගණිත ගැටලු","Institute Phone:":"ආයතනයේ දුරකථන:","Teacher Office:":"ටීචර්ගේ කාර්යාලය:","Open until 9:00 PM":"රාත්‍රී 9.00 දක්වා විවෘතයි","Google Maps Directions":"Google Maps මගපෙන්වීම","Call Institute":"ආයතනයට අමතන්න","Follow us on social media":"සමාජ මාධ්‍ය ඔස්සේ අප හා එක්වන්න","Design & Development":"නිර්මාණය සහ සංවර්ධනය",
 "Position saved!":"වේලාව සුරැකුවා!","Added to bookmarks":"සුරැකි පාඩම් වලට එකතු කළා","Removed from bookmarks":"සුරැකි පාඩම් වලින් ඉවත් කළා",
 "Watch your missed classes, Maths Seminars, and Free Seminars anytime on your phone or laptop.":"මඟ හැරුණු පන්ති, ගණිත Seminar සහ Free Seminar ඕනෑම වෙලාවක ඔබේ දුරකථනයෙන් හෝ පරිගණකයෙන් නරඹන්න.",
 "A cheerful and safe online learning platform for Grade 3, Grade 4, and Grade 5 students—watch class recordings, Maths Seminars, and Free Seminars anytime, anywhere.":"3, 4 සහ 5 ශ්‍රේණිවල ශිෂ්‍යයන් සඳහා ආරක්ෂිත සහ සතුටුදායක Online ඉගෙනුම් අඩවිය—පන්ති recordings, ගණිත Seminar සහ Free Seminar ඕනෑම තැනක සිට නරඹන්න."
