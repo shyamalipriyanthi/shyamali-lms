@@ -356,22 +356,36 @@ html.dark .welcome-text h2{color:var(--sun)}
 .lcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
 .lthumb{
   position:relative;
-  aspect-ratio:16/8.6;
+  aspect-ratio:16/9;
   background:linear-gradient(135deg,color-mix(in srgb,var(--cc) 92%,#fff),color-mix(in srgb,var(--cc) 68%,#302747));
   display:grid;place-items:center;
   padding:14px;
   cursor:pointer;
+  overflow:hidden;
 }
+.lthumb-img{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:transform .3s ease;
+}
+.lcard:hover .lthumb-img{transform:scale(1.04)}
 .lthumb .play-circle{
+  position:relative;z-index:2;
   width:56px;height:56px;border-radius:50%;
   background:rgba(255,255,255,.94);
   color:var(--cc);
   display:grid;place-items:center;
   font-size:22px;padding-left:4px;
   box-shadow:0 8px 20px rgba(0,0,0,.18);
-  transition:transform .18s;
+  transition:transform .18s,background .18s;
+}
+.lthumb.has-img .play-circle{
+  position:absolute;bottom:10px;right:10px;
+  width:42px;height:42px;font-size:16px;padding-left:3px;
 }
 .lcard:hover .play-circle{transform:scale(1.1)}
+.thumb-badge,.bm-btn{z-index:3}
 .thumb-badge{
   position:absolute;top:10px;left:10px;
   background:rgba(255,255,255,.94);
@@ -1019,6 +1033,12 @@ const col=id=>{
   const n=+((/\d+/.exec(c.name||""))||[0])[0];
   return n===3?"var(--g3)":n===4?"var(--g4)":n===5?"var(--g5)":"var(--purple)";
 };
+const thumbOf=id=>{
+  const c=clsOf(id);
+  if(!c||(c.access_type&&c.access_type!=="grade"))return null;
+  const n=+((/\d+/.exec(c.name||""))||[0])[0];
+  return n===3?"grade-3.jpeg":n===4?"grade-4.jpeg":n===5?"grade-5.jpeg":null;
+};
 
 /* Bookmarks (per user, localStorage) */
 const bmKey=()=>`lms_bm_${user?user.id:"anon"}`;
@@ -1180,10 +1200,12 @@ function lessonCardsHtml(list){
     const saved=bms.includes(x.id);
     const pos=getPos(x.bunny_video_id);
     const cName=cname(x.class_id)||"Class";
+    const thumb=thumbOf(x.class_id);
     const btnLabel=ex?"Expired":(pos>10?`Resume`:`Watch`);
     return`
       <article class="lcard" style="--cc:${col(x.class_id)}">
-        <div class="lthumb" ${ex?"":`data-watch="${esc(x.bunny_video_id)}" data-t="${esc(x.title)}"`}>
+        <div class="lthumb ${thumb?"has-img":""}" ${ex?"":`data-watch="${esc(x.bunny_video_id)}" data-t="${esc(x.title)}"`}>
+          ${thumb?`<img class="lthumb-img" src="${thumb}" alt="${esc(cName)}" loading="lazy" onerror="this.remove();this.parentElement.classList.remove('has-img')">`:""}
           <span class="thumb-badge">${esc(cName)}</span>
           <button type="button" class="bm-btn ${saved?"saved":""}" data-bm="${esc(x.id)}" aria-label="Bookmark">${saved?"★":"☆"}</button>
           <div class="play-circle">${ex?"⏳":"▶"}</div>
