@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--board:#5b2fa0;--sun:#d9c7ff;--ink:#1f1633;--mut:#675f7a;--page:#f5f2fa;--line:#e1daee;--ok:#1e7a4f;--bad:#c23b2e;--c0:#2f6fdb;--c1:#b4481a;--c2:#6b3fb8;--c3:#0f7468;--c4:#be185d}
@@ -132,6 +132,14 @@ body::after{width:40vmax;height:40vmax;right:-10vmax;bottom:-12vmax;background:#
 .snowbtn:hover{transform:rotate(30deg) scale(1.1)}.snowbtn.off{opacity:.55}
 @media(max-width:640px){#studentView h2,#studentView .sub{padding-right:90px}.hero-art .art{width:38px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.lang{display:inline-flex;background:#fff;border-radius:99px;padding:3px;box-shadow:0 3px 12px rgba(75,36,144,.2)}
+.lang button{border:0;background:none;border-radius:99px;padding:6px 13px;font-weight:700;font-size:14px;cursor:pointer;color:var(--mut)}
+.lang button.on{background:var(--board);color:#fff}
+.auth>.lang{position:fixed;top:14px;right:14px;z-index:3}
+.bar .lang{box-shadow:none;background:rgba(255,255,255,.18)}.bar .lang button{color:#fff}.bar .lang button.on{background:#fff;color:var(--board)}
+body{font-family:Figtree,"Noto Sans Sinhala","Iskoola Pota","Nirmala UI",system-ui,sans-serif}
+h1,h2,h3,.brand b{font-family:"Bricolage Grotesque","Noto Sans Sinhala","Iskoola Pota","Nirmala UI",sans-serif}
+html[lang=si] body{line-height:1.7}html[lang=si] h2,html[lang=si] h3{line-height:1.4}
 </style>
 </head>
 <body>
@@ -143,6 +151,7 @@ body::after{width:40vmax;height:40vmax;right:-10vmax;bottom:-12vmax;background:#
 <div id="load" class="center">Loading…</div>
 
 <div id="auth" class="auth hidden">
+  <div class="lang" role="group" aria-label="Language"><button data-lang="si">සිංහල</button><button data-lang="en">English</button></div>
   <div class="panel">
     <div class="mark">SP</div>
     <h2>Shyamali Priyanthi Classes</h2>
@@ -178,7 +187,7 @@ body::after{width:40vmax;height:40vmax;right:-10vmax;bottom:-12vmax;background:#
 <div id="app" class="hidden">
   <header class="bar"><div class="bar-in">
     <div class="brand"><span class="mark">SP</span><div><b>Shyamali Priyanthi Classes</b><small>Class recordings</small></div></div>
-    <div class="who"><span id="teacherTag" class="st published hidden">Teacher</span><span id="who"></span><button id="out" class="btn gw sm">Log out</button></div>
+    <div class="who"><div class="lang" role="group" aria-label="Language"><button data-lang="si">සිංහල</button><button data-lang="en">English</button></div><span id="teacherTag" class="st published hidden">Teacher</span><span id="who"></span><button id="out" class="btn gw sm">Log out</button></div>
   </div></header>
 
   <main id="studentView" class="wrap hidden">
@@ -225,6 +234,63 @@ body::after{width:40vmax;height:40vmax;right:-10vmax;bottom:-12vmax;background:#
 <div id="toast" class="toast hidden" role="status"></div>
 
 <script>
+/* language: Sinhala (default) / English. Words not listed here stay in English. */
+var lang="si";try{lang=localStorage.getItem("lang")==="en"?"en":"si"}catch(e){}
+const LOC=()=>lang==="si"?"si-LK":undefined;
+const SI={
+"Loading…":"ටිකක් ඉන්න…","Class recordings":"පන්ති recordings","Login to watch class recordings":"පන්ති recordings නරඹන්න ඇතුල් වන්න",
+"Create your student account":"ඔබේ ශිෂ්‍ය ගිණුම හදන්න","Email":"ඊමේල්","Password":"මුරපදය","Login":"ඇතුල් වන්න","Log out":"ඉවත් වන්න",
+"Don't have an account?":"ගිණුමක් නැද්ද?","Create account":"ගිණුමක් හදන්න","Already have an account?":"දැනටමත් ගිණුමක් තියෙනවාද?",
+"Student's full name":"ශිෂ්‍යයාගේ සම්පූර්ණ නම","Grade":"ශ්‍රේණිය","Select your grade…":"ඔබේ ශ්‍රේණිය තෝරන්න…","your grade":"ඔබේ ශ්‍රේණිය",
+"Password (6 or more characters)":"මුරපදය (අකුරු 6ක් හෝ ඊට වැඩි)",
+"You can watch Free Seminars right away. Your teacher approves access for Grade and Maths Seminar recordings.":"Free Seminar වහාම නරඹන්න පුළුවන්. ශ්‍රේණි සහ ගණිත Seminar recordings සඳහා ටීචර්ගේ අනුමැතිය අවශ්‍යයි.",
+"Logging in…":"ඇතුල් වෙමින්…","Creating account…":"ගිණුම හදමින්…","Wrong email or password.":"ඊමේල් එක හෝ මුරපදය වැරදියි.",
+"Confirm your email first. Check your inbox for the link.":"මුලින්ම ඊමේල් එක confirm කරන්න. inbox එකේ link එක බලන්න.",
+"This email already has an account. Use Login.":"මේ ඊමේල් එකට දැනටමත් ගිණුමක් තියෙනවා. ඇතුල් වන්න.",
+"Password must be at least 6 characters.":"මුරපදයේ අකුරු 6ක් වත් තියෙන්න ඕනේ.","Please select your grade.":"කරුණාකර ඔබේ ශ්‍රේණිය තෝරන්න.",
+"Account created! Log in to watch Free Seminars or wait for teacher approval.":"ගිණුම හැදුවා! Free Seminar නරඹන්න ඇතුල් වෙන්න, නැත්නම් ටීචර්ගේ අනුමැතිය එනකම් ඉන්න.",
+"Welcome":"සාදරයෙන් පිළිගනිමු","My Grade":"මගේ ශ්‍රේණිය","Maths Seminar":"ගණිත Seminar","Free Seminar":"නොමිලේ Seminar","Free":"නොමිලේ",
+"Free Seminars are open to all students.":"Free Seminar සියලුම ශිෂ්‍යයන්ට විවෘතයි.",
+"Teacher approval is required for Maths Seminar.":"ගණිත Seminar සඳහා ටීචර්ගේ අනුමැතිය අවශ්‍යයි.",
+"Teacher approval is required for grade recordings.":"ශ්‍රේණි recordings සඳහා ටීචර්ගේ අනුමැතිය අවශ්‍යයි.",
+"Waiting for teacher approval":"ටීචර්ගේ අනුමැතිය එනතුරු ඉන්න",
+"Once your teacher approves your account, recordings for":"ටීචර් ඔබේ ගිණුම අනුමත කළාම,",
+"will appear here. Meanwhile, you can watch any videos in the":"recordings මෙතන පෙනෙයි. ඒ අතරේ",
+"tab!":"tab එකේ ඕනෑම video එකක් නරඹන්න පුළුවන්!","Check again":"නැවත බලන්න",
+"No grade assigned yet":"ශ්‍රේණියක් තවම නැහැ","Your account is approved.":"ඔබේ ගිණුම අනුමත කරලා.",
+"Please ask your teacher to tick your grade. Once she does, your class recordings show up here.":"ඔබේ ශ්‍රේණිය tick කරන්න කියලා ටීචර්ට කියන්න. ඉන්පසු ඔබේ පන්ති recordings මෙතන පෙනෙයි.",
+"Recordings for Maths Seminar.":"ගණිත Seminar recordings.","All grades":"සියලු ශ්‍රේණි","Loading recordings…":"Recordings load වෙමින්…",
+"No recordings yet":"Recordings තවම නැහැ","New recordings appear here after your teacher publishes them.":"ටීචර් publish කළාම අලුත් recordings මෙතන පෙනෙයි.",
+"Watch":"නරඹන්න","Expired":"කල් ඉකුත් වුණා","expired":"කල් ඉකුත්","Class":"පන්තිය","Close":"වසන්න","Class recording":"පන්ති recording",
+"No video attached yet.":"video එකක් තවම අමුණලා නැහැ.","Teacher":"ටීචර්",
+"Drafts waiting":"බලා සිටින Drafts","Published":"Publish කළ","published":"publish කළා","Students":"ශිෂ්‍යයන්","Waiting approval":"අනුමැතිය බලා සිටින",
+"Refresh":"Refresh කරන්න","Refreshed":"Refresh වුණා","All":"සියල්ල","Unassigned":"තෝරා නැත","Unnamed student":"නමක් නැති ශිෂ්‍යයා",
+"Publish":"Publish කරන්න","Unpublish":"Unpublish කරන්න","Delete":"මකන්න","Approve":"අනුමත කරන්න","Approved":"අනුමත","Remove approval":"අනුමැතිය ඉවත් කරන්න",
+"Students pick their own grade when signing up. Click":"ශිෂ්‍යයන් ගිණුම හදද්දී තමන්ගේ ශ්‍රේණිය තෝරනවා.",
+"to unlock their Grade recordings and":"බොත්තම ඔබන්න, එවිට ඔවුන්ට ශ්‍රේණි recordings සහ",
+". Free Seminars are open to everyone automatically.":" නරඹන්න පුළුවන්. Free Seminar සෑම කෙනෙකුටම ඉබේම විවෘතයි.",
+"Nothing here yet.":"මෙතන තවම කිසිවක් නැහැ.","No students yet. They can create their own account on the login page.":"ශිෂ්‍යයන් තවම නැහැ. ඔවුන්ට login පිටුවෙන් තමන්ගේ ගිණුම හදාගන්න පුළුවන්.",
+"Moved back to drafts":"Drafts වෙත ආපසු දැම්මා","Recording removed":"Recording එක ඉවත් කළා","Title updated":"මාතෘකාව යාවත්කාලීන කළා","Updated":"යාවත්කාලීන කළා",
+"Student approved!":"ශිෂ්‍යයා අනුමත කළා!","Approval removed":"අනුමැතිය ඉවත් කළා","Student added to grade":"ශිෂ්‍යයා ශ්‍රේණියට එකතු කළා",
+"Student removed from grade":"ශිෂ්‍යයා ශ්‍රේණියෙන් ඉවත් කළා","Remove this recording from the site list?":"මේ recording එක site list එකෙන් ඉවත් කරන්නද?"};
+const PAT=[[/^Hi (.+)$/,(m,n)=>"ආයුබෝවන් "+n],[/^Recordings for (.+)$/,(m,c)=>c.split(/ and |, /).map(conv).join(" සහ ")+" recordings"],[/^Grade (\d+)$/,(m,n)=>n+" ශ්‍රේණිය"]];
+function conv(v){const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(v),k=m[2];if(!k)return v;let o=SI[k];
+  if(o===undefined){o=k;for(const[r,f]of PAT)if(r.test(k)){o=k.replace(r,f);break}}
+  return m[1]+o.replace(/, (\d+) min$/,", විනාඩි $1")+m[3]}
+const O=new WeakMap();
+function doNode(n){if(O.has(n))return;const v=n.nodeValue,t=conv(v);if(t!==v){O.set(n,v);n.nodeValue=t}}
+function texts(r){const w=document.createTreeWalker(r,4),a=[];let n;while(n=w.nextNode())a.push(n);return a}
+function setLang(l){lang=l;try{localStorage.setItem("lang",l)}catch(e){}
+  document.documentElement.lang=l;
+  document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));
+  texts(document.body).forEach(n=>{if(l==="si")doNode(n);else if(O.has(n)){n.nodeValue=O.get(n);O.delete(n)}});
+  if(typeof me!=="undefined"&&me&&!document.getElementById("app").classList.contains("hidden"))me.role==="admin"?renderAdmin():renderStudent()}
+new MutationObserver(ms=>{if(lang!=="si")return;for(const m of ms)for(const n of m.addedNodes)n.nodeType===3?doNode(n):n.nodeType===1&&texts(n).forEach(doNode)}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(b)setLang(b.dataset.lang)});
+const _cf=window.confirm.bind(window);window.confirm=m=>_cf(lang==="si"?conv(m):m);
+setLang(lang);
+</script>
+<script>
 const SUPABASE_URL="https://pzjaaoomlfocsukmmlbm.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_-HlWM0FztPXAqkVdbhtD6w_k_F3VBpv";
 const BUNNY_LIBRARY_ID="845924";
@@ -234,8 +300,8 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 let user=null,me=null,classes=[],recs=[],students=[],enrolls=[],aF="all",sF="all",sTab="grade",tt;
 const show=n=>["load","auth","app"].forEach(k=>$(k).classList.toggle("hidden",k!==n));
 const toast=(m,bad)=>{const e=$("toast");e.textContent=m;e.className="toast"+(bad?" bad":"");clearTimeout(tt);tt=setTimeout(()=>e.classList.add("hidden"),2800)};
-const tile=iso=>{if(!iso)return"<b>-</b>";const d=new Date(iso);return`<b>${d.getDate()}</b><span>${d.toLocaleString(undefined,{month:"short"})}</span>`};
-const full=iso=>iso?new Date(iso).toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"}):"";
+const tile=iso=>{if(!iso)return"<b>-</b>";const d=new Date(iso);return`<b>${d.getDate()}</b><span>${d.toLocaleString(LOC(),{month:"short"})}</span>`};
+const full=iso=>iso?new Date(iso).toLocaleDateString(LOC(),{weekday:"long",year:"numeric",month:"long",day:"numeric"}):"";
 const col=id=>{const c=clsOf(id);if(!c)return"var(--mut)";if(c.access_type==="free")return"var(--c5)";if(c.access_type==="approved_all")return"var(--c1)";const n=+((/\d+/.exec(c.name||""))||[0])[0];return"var(--c"+({3:0,4:4,5:3}[n]??2)+")"};
 const clsOf=id=>classes.find(c=>c.id===id)||null;
 const cname=id=>(clsOf(id)||{}).name||null;
