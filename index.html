@@ -1138,6 +1138,20 @@ html.dark .song-kicker{color:var(--sun)}
   .hero-lab-cta{margin:0 auto 18px}
 }
 
+
+/* Admin Short Recordings (< 5 min) */
+.st.short{background:#ffe6e6;color:#a02626}
+html.dark .st.short{background:#3a1d24;color:#ffb4b4}
+.chip.warn.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.short-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:#fff4f4;border:2px solid #fecaca;border-radius:16px;
+  padding:11px 16px;margin-bottom:12px;font-size:13.5px;color:#7f1d1d;font-weight:600;
+}
+html.dark .short-bar{background:#331a20;border-color:#69303c;color:#ffd0d0}
+.stat.short-alert{background:#fff0f0;border-color:#fca5a5}
+html.dark .stat.short-alert{background:#361c22;border-color:#7f2938}
+
 </style>
 </head>
 <body>
@@ -1336,6 +1350,7 @@ html.dark .song-kicker{color:var(--sun)}
       <div class="stat" style="--sc:var(--teal)"><b id="nPub">0</b><span>Published</span></div>
       <div class="stat" style="--sc:var(--sky)"><b id="nStu">0</b><span>Students</span></div>
       <div id="needCard" class="stat" style="--sc:var(--pink)"><b id="nNeed">0</b><span>Waiting approval</span></div>
+      <div id="shortCard" class="stat" style="--sc:var(--bad);cursor:pointer" title="Click to review short recordings"><b id="nShort">0</b><span>Short (&lt; 5 min)</span></div>
     </div>
 
     <div class="tabs">
@@ -1346,6 +1361,7 @@ html.dark .song-kicker{color:var(--sun)}
 
     <section id="recPanel">
       <div id="aChips" class="chips" style="margin-bottom:14px"></div>
+      <div id="shortBar" class="short-bar hidden"></div>
       <div id="recList" class="list"></div>
     </section>
 
@@ -1586,6 +1602,7 @@ const SI={
 "Grade 3 • 4 • 5 Practical Simulations":"3 • 4 • 5 ශ්‍රේණි ප්‍රායෝගික අත්හදාබැලීම්",
 "Try fun experiments and interactive simulations right in your browser!":"විනෝදජනක පරීක්ෂණ සහ අත්හදාබැලීම් දැන්ම ඔබේ බ්‍රව්සරයෙන්ම කරන්න!",
 "Open Practical Lab →":"පරීක්ෂණාගාරය විවෘත කරන්න →",
+"Short (< 5 min)":"කෙටි (< විනාඩි 5)","Short recordings removed":"කෙටි recordings ඉවත් කළා","⚠️ These recordings are shorter than 5 minutes. Preview them first before deleting.":"⚠️ මේ recordings විනාඩි 5ට වඩා කෙටියි. මකන්න කලින් Preview කරලා බලන්න.",
 "Position saved!":"වේලාව සුරැකුවා!","Added to bookmarks":"සුරැකි පාඩම් වලට එකතු කළා","Removed from bookmarks":"සුරැකි පාඩම් වලින් ඉවත් කළා",
 "Watch your missed classes, Maths Seminars, and Free Seminars anytime on your phone or laptop.":"මඟ හැරුණු පන්ති, ගණිත Seminar සහ Free Seminar ඕනෑම වෙලාවක ඔබේ දුරකථනයෙන් හෝ පරිගණකයෙන් නරඹන්න.",
 "A cheerful and safe online learning platform for Grade 3, Grade 4, and Grade 5 students—watch class recordings, Maths Seminars, and Free Seminars anytime, anywhere.":"3, 4 සහ 5 ශ්‍රේණිවල ශිෂ්‍යයන් සඳහා ආරක්ෂිත සහ සතුටුදායක Online ඉගෙනුම් අඩවිය—පන්ති recordings, ගණිත Seminar සහ Free Seminar ඕනෑම තැනක සිට නරඹන්න."
@@ -1928,22 +1945,43 @@ async function loadAdmin(){
   classes=c.data||[];recs=r.data||[];students=s.data||[];enrolls=n.data||[];
   renderAdmin();
 }
+const isShort=r=>r.duration_minutes!=null&&Number(r.duration_minutes)<5;
 function renderAdmin(){
   const stu=students.filter(s=>s.role!=="admin"),pending=stu.filter(s=>!s.approved);
+  const shortRecs=recs.filter(isShort);
   $("nDraft").textContent=recs.filter(r=>r.status==="draft").length;
   $("nPub").textContent=recs.filter(r=>r.status==="published").length;
   $("nStu").textContent=stu.length;
   $("nNeed").textContent=pending.length;
   $("needCard").classList.toggle("alert",pending.length>0);
+  $("nShort").textContent=shortRecs.length;
+  $("shortCard").classList.toggle("short-alert",shortRecs.length>0);
   renderRecs();renderStus(stu,pending);
 }
 function renderRecs(){
-  $("aChips").innerHTML=[["all","All"],["draft","Drafts"],["published","Published"],["unassigned","Unassigned"]]
-    .map(([k,n])=>`<button class="chip ${aF===k?"on":""}" data-f="${k}">${n}</button>`).join("");
-  const list=recs.filter(r=>aF==="all"||(aF==="unassigned"?!r.class_id:r.status===aF));
+  const shortCount=recs.filter(isShort).length;
+  $("aChips").innerHTML=[
+    ["all","All"],
+    ["draft","Drafts"],
+    ["published","Published"],
+    ["unassigned","Unassigned"],
+    ["short",shortCount?`Short (< 5 min) (${shortCount})`:"Short (< 5 min)"]
+  ].map(([k,n])=>`<button class="chip ${k==="short"?"warn":""} ${aF===k?"on":""}" data-f="${k}">${n}</button>`).join("");
+  const list=recs.filter(r=>aF==="all"||(aF==="unassigned"?!r.class_id:aF==="short"?isShort(r):r.status===aF));
+  const sb=$("shortBar");
+  if(aF==="short"&&list.length){
+    sb.classList.remove("hidden");
+    sb.innerHTML=`<span>⚠️ These recordings are shorter than 5 minutes. Preview them first before deleting.</span><button type="button" id="delAllShort" class="btn del sm">Delete all short (${list.length})</button>`;
+  }else{
+    sb.classList.add("hidden");
+    sb.innerHTML="";
+  }
   $("recList").innerHTML=list.length?list.map(x=>{
     const pub=x.status==="published";
     const opts=`<option value="">Unassigned</option>`+classes.map(c=>`<option value="${esc(c.id)}" ${c.id===x.class_id?"selected":""}>${esc(c.name)}</option>`).join("");
+    const durBadge=x.duration_minutes!=null
+      ?(isShort(x)?`<span class="st short">⏱ Short: ${x.duration_minutes} min</span>`:`<span>⏱ ${x.duration_minutes} min</span>`)
+      :"";
     return`<article class="rec" style="--cc:${col(x.class_id)}">
       <div class="tile">${tile(x.recorded_at)}</div>
       <div>
@@ -1951,6 +1989,7 @@ function renderRecs(){
         <div class="meta">
           <span class="st ${esc(x.status)}">${esc(x.status)}</span>
           ${x.class_id?"":`<span class="st none">Unassigned</span>`}
+          ${durBadge}
           ${expiryBadge(x)}
           <span>${esc(full(x.recorded_at))}</span>
         </div>
@@ -2023,6 +2062,21 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
   $("stuPanel").classList.toggle("hidden",b.dataset.tab!=="stu");
 });
 $("refresh").onclick=async()=>{await loadAdmin();toast("Refreshed")};
+$("shortCard").onclick=()=>{
+  document.querySelector('[data-tab="rec"]').click();
+  aF="short";renderRecs();
+};
+$("shortBar").onclick=async e=>{
+  if(!e.target.closest("#delAllShort"))return;
+  const targets=recs.filter(isShort);
+  if(!targets.length)return;
+  if(!confirm(`Remove all ${targets.length} short recordings from the site list?`))return;
+  const ids=targets.map(r=>r.id);
+  const{error}=await db.from("recordings").delete().in("id",ids);
+  if(error)return toast(error.message,true);
+  recs=recs.filter(r=>!ids.includes(r.id));
+  renderAdmin();toast("Short recordings removed");
+};
 
 (async()=>{const{data:{session}}=await db.auth.getSession();if(session&&session.user){user=session.user;load()}else show("auth")})();
 </script>
