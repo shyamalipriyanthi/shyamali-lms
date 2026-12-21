@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -569,4 +568,2226 @@ html.dark .site-footer{
 }
 .f-item:hover{transform:translateX(3px);opacity:.9}
 .f-ico{
-  width:34px;height:34px;border-radius:5
+  width:34px;height:34px;border-radius:50%;
+  background:#fff;color:#1E74B8;
+  display:grid;place-items:center;flex:none;
+  box-shadow:0 4px 10px rgba(0,0,0,.12);
+}
+.f-ico.yt{color:#FF0000}
+.f-ico.fb{color:#1877F2}
+.f-ico.ph{color:#1E8E5A}
+.f-ico.em{color:#7952D9}
+.f-copy{
+  position:relative;z-index:1;
+  max-width:1040px;margin:26px auto 0;
+  padding-top:14px;border-top:1px solid rgba(255,255,255,.22);
+  font-size:12.5px;opacity:.85;text-align:center;
+}
+
+/* Floating WhatsApp Help Button */
+.wa-btn{
+  position:fixed;right:18px;bottom:18px;z-index:40;
+  background:#25D366;color:#fff;
+  text-decoration:none;
+  font-weight:800;font-size:14px;
+  padding:11px 18px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 8px 22px rgba(37,211,102,.38);
+  transition:transform .18s,box-shadow .18s;
+}
+.wa-btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 26px rgba(37,211,102,.48)}
+
+/* Snow toggle */
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
+.snowbtn{
+  position:fixed;left:16px;bottom:18px;z-index:40;
+  width:42px;height:42px;border-radius:50%;
+  border:2px solid var(--line);background:var(--card);color:var(--sky);
+  font-size:20px;cursor:pointer;
+  box-shadow:var(--shadow);transition:transform .2s;
+}
+.snowbtn:hover{transform:rotate(25deg) scale(1.08)}
+.snowbtn.off{opacity:.5}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%);
+  background:var(--ink);color:var(--cream);
+  padding:10px 18px;border-radius:999px;z-index:80;
+  font-size:14px;font-weight:700;
+  box-shadow:0 10px 24px rgba(0,0,0,.25);
+}
+.toast.bad{background:var(--bad);color:#fff}
+
+/* Responsive */
+@media(max-width:820px){
+  .auth-grid{grid-template-columns:1fr;max-width:440px}
+  .auth-hero{text-align:center;padding:0}
+  .auth-hero p{margin:0 auto 16px}
+  .grade-pills{justify-content:center}
+  .hero-illu{margin:0 auto;max-width:230px}
+  .footer-inner{grid-template-columns:1fr;gap:24px}
+}
+@media(max-width:640px){
+  .bar{border-radius:22px;padding:10px 12px}
+  .welcome-banner{flex-direction:column;text-align:center;padding:20px 18px}
+  .welcome-text{padding-left:0}
+  .welcome-art{width:110px}
+  .rec{grid-template-columns:auto 1fr}
+  .acts{grid-column:1/-1}
+  .acts>*{flex:1 1 auto}
+  .wa-btn span{display:none}
+  .wa-btn{padding:12px;border-radius:50%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Teacher portrait */
+.teacher-hero-wrap{
+  display:inline-flex;align-items:center;gap:14px;
+  margin-bottom:14px;
+  padding:8px 18px 8px 8px;
+  background:var(--card);
+  border:2px solid var(--line);
+  border-radius:999px;
+  box-shadow:var(--shadow);
+}
+.teacher-hero-img{
+  width:120px;height:120px;border-radius:50%;
+  object-fit:cover;object-position:center top;
+  border:3px solid var(--sun);
+  box-shadow:0 4px 14px rgba(121,82,217,.22);
+  flex-shrink:0;
+}
+.teacher-hero-meta{text-align:left;line-height:1.25}
+.teacher-hero-meta b{display:block;font-size:15px;color:var(--ink)}
+.teacher-hero-meta small{font-size:12.5px;color:var(--purple);font-weight:700}
+.mark{overflow:hidden;position:relative}
+.mark img.mark-img{
+  width:100%;height:100%;
+  object-fit:cover;object-position:center top;
+  display:block;border-radius:50%;
+}
+.welcome-teacher{
+  width:78px;height:78px;border-radius:50%;
+  object-fit:cover;object-position:center top;
+  border:4px solid var(--sun);
+  box-shadow:0 8px 22px rgba(87,54,168,.18);
+  flex-shrink:0;
+}
+@media(max-width:860px){
+  .teacher-hero-wrap{margin:0 auto 14px}
+}
+
+
+/* Gold Sinhala calligraphy signature (screen blend removes pure black bg) */
+.sig-pill{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:#171128;
+  border:2px solid rgba(255,209,102,.35);
+  border-radius:16px;
+  padding:8px 18px;
+  box-shadow:0 8px 24px rgba(0,0,0,.22);
+}
+.sig-img{
+  height:52px;width:auto;max-width:100%;
+  object-fit:contain;
+  mix-blend-mode:screen;
+  display:block;
+}
+.footer-sig{
+  margin:8px 0 12px;
+  padding:6px 14px;
+  background:#171128;
+  border-radius:14px;
+  display:inline-block;
+  border:1.5px solid rgba(255,209,102,.32);
+}
+.footer-sig img{
+  height:42px;width:auto;display:block;
+  mix-blend-mode:screen;
+}
+
+/* Public Physical Classes page */
+.phys-btn{
+  background:var(--sun);color:#302747;
+  border-color:rgba(48,39,71,.08);
+  box-shadow:0 4px 12px rgba(255,209,102,.35);
+}
+.phys-btn:hover:not(:disabled){filter:brightness(.97)}
+.phys-view{
+  width:100%;max-width:980px;margin:0 auto;
+  padding:20px 16px 48px;
+}
+.phys-topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:10px;margin-bottom:18px;
+}
+.phys-hero{
+  background:linear-gradient(135deg,#241744 0%,#482B8C 60%,#1F2852 100%);
+  color:#fff;border-radius:26px;padding:28px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:22px;flex-wrap:wrap;
+  box-shadow:var(--shadow-lg);
+  margin-bottom:24px;
+  position:relative;overflow:hidden;
+}
+.phys-hero-left{flex:1;min-width:250px}
+.phys-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,209,102,.18);color:var(--sun);
+  border:1.5px solid rgba(255,209,102,.45);
+  border-radius:999px;padding:5px 14px;
+  font-size:13px;font-weight:700;margin-bottom:12px;
+}
+.phys-hero h2{font-size:clamp(22px,3.2vw,30px);color:#fff;margin-bottom:6px}
+.phys-hero p{margin:0 0 12px;color:rgba(255,255,255,.88);font-size:15px}
+.phys-sig{height:110px;width:auto;max-width:none;margin:-18px 0 -18px -28px;object-fit:contain;mix-blend-mode:screen;display:block}
+.phys-teacher-card{
+  display:flex;align-items:center;gap:14px;
+  background:rgba(255,255,255,.10);
+  border:1.5px solid rgba(255,255,255,.22);
+  border-radius:20px;padding:12px 16px;
+}
+.phys-teacher-card img{
+  width:126px;height:126px;border-radius:50%;
+  object-fit:cover;object-position:center top;
+  border:3px solid var(--sun);flex-shrink:0;
+}
+.phys-teacher-card b{display:block;font-size:15.5px;color:#fff}
+.phys-teacher-card span{display:block;font-size:13px;color:var(--sun);font-weight:600}
+
+.phys-sec-title{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:10px;margin:0 0 14px;
+}
+.phys-sec-title h3{font-size:21px;color:var(--ink)}
+.start-pill{
+  background:var(--lavender);color:var(--purple);
+  font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;
+}
+.tt-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:16px;margin-bottom:26px;
+}
+.tt-card{
+  background:var(--card);
+  border:2px solid var(--line);
+  border-top:6px solid var(--tc,var(--purple));
+  border-radius:22px;padding:20px 18px;
+  box-shadow:var(--shadow);
+  transition:transform .18s;
+}
+.tt-card:hover{transform:translateY(-3px)}
+.tt-grade{
+  display:inline-block;
+  background:color-mix(in srgb,var(--tc,var(--purple)) 16%,transparent);
+  color:var(--tc,var(--purple));
+  font-weight:800;font-size:15px;
+  padding:5px 12px;border-radius:999px;margin-bottom:10px;
+}
+html.dark .tt-grade{color:#fff;background:color-mix(in srgb,var(--tc,var(--purple)) 55%,#171324)}
+.tt-day{font-size:19px;font-weight:800;color:var(--ink);margin-bottom:4px}
+.tt-time{font-size:15px;font-weight:600;color:var(--mut)}
+
+.inst-card{
+  background:var(--card);
+  border:2px solid var(--line);
+  border-radius:24px;overflow:hidden;
+  box-shadow:var(--shadow);
+  display:grid;grid-template-columns:1.05fr 1fr;
+}
+.inst-photo{position:relative;min-height:240px;background:var(--lavender)}
+.inst-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.inst-body{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.inst-head{display:flex;align-items:center;gap:12px}
+.inst-logo{
+  width:56px;height:56px;border-radius:14px;
+  object-fit:contain;background:#fff;padding:4px;
+  border:1.5px solid var(--line);flex-shrink:0;
+}
+.inst-head h3{font-size:21px;color:var(--ink)}
+.inst-rating{font-size:13.5px;color:#d98c00;font-weight:700}
+html.dark .inst-rating{color:var(--sun)}
+.inst-info{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14.5px;color:var(--ink)}
+.inst-info li{display:flex;gap:8px;align-items:flex-start}
+.inst-info a{text-decoration:none;font-weight:700;color:var(--purple)}
+html.dark .inst-info a{color:var(--sky)}
+.inst-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+@media(max-width:740px){
+  .inst-card{grid-template-columns:1fr}
+  .inst-photo{min-height:200px}
+}
+
+
+/* Sipsara Physical Class promo button under login box */
+.sipsara-cta{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  width:100%;margin-top:16px;padding:13px 18px;
+  background:#FFF5F5;
+  border:2.5px solid #F8B4B4;
+  border-radius:18px;
+  cursor:pointer;text-align:left;
+  box-shadow:0 8px 20px rgba(224,36,36,.10);
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+}
+.sipsara-cta:hover{
+  transform:translateY(-2px);
+  border-color:#E02424;
+  box-shadow:0 12px 26px rgba(224,36,36,.18);
+}
+html.dark .sipsara-cta{
+  background:#2E1822;
+  border-color:#7F2938;
+}
+.sipsara-cta-left{display:flex;flex-direction:column;line-height:1.15}
+.sipsara-label{
+  font-size:12.5px;font-weight:700;color:var(--mut);
+  text-transform:uppercase;letter-spacing:.4px;
+}
+.sipsara-big{
+  font-family:"Bricolage Grotesque","Noto Sans Sinhala",sans-serif;
+  font-size:24px;font-weight:800;color:#E02424;letter-spacing:.5px;
+}
+html.dark .sipsara-big{color:#FF5A5F}
+.sipsara-sub{font-size:12.5px;color:var(--mut);margin-top:2px}
+.sipsara-arrow{
+  width:38px;height:38px;border-radius:50%;
+  background:#E02424;color:#fff;
+  display:grid;place-items:center;font-size:18px;font-weight:800;
+  flex-shrink:0;
+}
+.sipsara-red{color:#E02424;font-weight:800}
+html.dark .sipsara-red{color:#FF6B6B}
+
+/* Full-screen centered gold calligraphy loading screen */
+#load.load-splash{
+  position:fixed;inset:0;z-index:999;
+  background:radial-gradient(circle at center,#2A1B52 0%,#140E24 68%,#0D0918 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:18px;padding:24px;text-align:center;color:#FFD166;
+}
+.load-sig{
+  width:min(340px,82vw);height:auto;
+  object-fit:contain;
+  mix-blend-mode:screen;
+  animation:sigPulse 1.9s ease-in-out infinite;
+}
+.load-dots{
+  display:inline-flex;gap:8px;align-items:center;
+}
+.load-dots span{
+  width:9px;height:9px;border-radius:50%;
+  background:#FFD166;opacity:.4;
+  animation:dotBounce 1.2s infinite ease-in-out;
+}
+.load-dots span:nth-child(2){animation-delay:.2s}
+.load-dots span:nth-child(3){animation-delay:.4s}
+.load-text{
+  font-size:14px;font-weight:600;color:rgba(255,209,102,.85);letter-spacing:.4px;
+}
+@keyframes sigPulse{
+  0%,100%{transform:scale(1);opacity:.92}
+  50%{transform:scale(1.03);opacity:1}
+}
+@keyframes dotBounce{
+  0%,80%,100%{transform:translateY(0);opacity:.35}
+  40%{transform:translateY(-7px);opacity:1}
+}
+
+
+.nav-sig-wrap{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:#1B1330;
+  border-radius:12px;
+  height:52px;
+  padding:0 12px;
+  overflow:hidden;
+}
+html.dark .nav-sig-wrap{
+  background:transparent;
+  padding:0;
+}
+.nav-sig{
+  height:118px;width:auto;max-width:none;
+  margin:0 -34px;
+  object-fit:contain;
+  mix-blend-mode:screen;
+  display:block;
+}
+
+
+.hero-teacher-big{
+  display:block;
+  width:255px;height:255px;
+  border-radius:50%;
+  object-fit:cover;object-position:center top;
+  border:none;outline:none;
+  box-shadow:0 18px 42px rgba(0,0,0,.22);
+  margin:20px 0 6px;
+}
+@media(max-width:860px){
+  .hero-teacher-big{
+    width:200px;height:200px;
+    margin:18px auto 6px;
+  }
+}
+
+
+/* Teacher's famous song flex card on Login page */
+.song-card{
+  display:flex;align-items:center;gap:14px;
+  max-width:420px;margin:18px 0 0;padding:12px 16px;
+  background:var(--card);
+  border:2px solid var(--line);
+  border-left:5px solid var(--pink);
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  text-decoration:none;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.song-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.song-ico{
+  width:46px;height:46px;border-radius:14px;
+  background:linear-gradient(135deg,var(--pink),var(--orange));
+  color:#fff;font-size:20px;
+  display:grid;place-items:center;flex-shrink:0;
+}
+.song-meta{flex:1;min-width:0;text-align:left;line-height:1.25}
+.song-kicker{font-size:11.5px;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:.3px}
+html.dark .song-kicker{color:var(--sun)}
+.song-title{font-family:"Bricolage Grotesque","Noto Sans Sinhala",sans-serif;font-size:15.5px;font-weight:800;color:var(--ink)}
+.song-artist{font-size:12.5px;color:var(--mut)}
+.song-play{
+  background:#FF0000;color:#fff;
+  font-size:12.5px;font-weight:700;
+  padding:7px 12px;border-radius:999px;
+  white-space:nowrap;flex-shrink:0;
+}
+@media(max-width:860px){
+  .song-card{margin:18px auto 0}
+}
+
+
+/* Practical Simulation Lab CTA (Login + Recording Page) */
+.lab-cta{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  width:100%;margin-top:12px;padding:13px 16px;
+  background:linear-gradient(125deg,#0EA5E9 0%,#14B8A6 52%,#7952D9 100%);
+  border:0;border-radius:18px;
+  color:#fff;text-decoration:none;text-align:left;
+  cursor:pointer;position:relative;overflow:hidden;
+  box-shadow:0 10px 24px rgba(14,165,233,.28);
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+.lab-cta::before{
+  content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);
+  transform:skewX(-20deg);
+  animation:labSheen 4.2s ease-in-out infinite;
+  pointer-events:none;
+}
+.lab-cta:hover{
+  transform:translateY(-2px) scale(1.01);
+  box-shadow:0 14px 30px rgba(20,184,166,.38);
+  filter:brightness(1.04);
+}
+.lab-cta:active{transform:scale(.98)}
+.lab-cta-main{display:flex;align-items:center;gap:12px;min-width:0;position:relative;z-index:1}
+.lab-ico{
+  width:46px;height:46px;border-radius:14px;
+  background:rgba(255,255,255,.2);
+  border:1.5px solid rgba(255,255,255,.35);
+  display:grid;place-items:center;font-size:23px;flex-shrink:0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3);
+}
+.lab-cta-text{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.lab-top-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.lab-kicker{
+  font-size:11.5px;font-weight:800;letter-spacing:.45px;
+  text-transform:uppercase;color:rgba(255,255,255,.92);
+}
+.lab-new{
+  background:var(--sun);color:#3b2d00;
+  font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;
+  letter-spacing:.3px;line-height:1.2;
+}
+.lab-big{
+  font-family:"Bricolage Grotesque","Noto Sans Sinhala",sans-serif;
+  font-size:20px;font-weight:800;color:#fff;margin-top:2px;
+}
+.lab-sub{font-size:12.5px;color:rgba(255,255,255,.92);margin-top:2px}
+.lab-arrow{
+  width:38px;height:38px;border-radius:50%;
+  background:#fff;color:#0F766E;
+  display:grid;place-items:center;font-size:18px;font-weight:800;
+  flex-shrink:0;position:relative;z-index:1;
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
+  transition:transform .18s ease;
+}
+.lab-cta:hover .lab-arrow{transform:translateX(3px)}
+
+/* Navbar compact Practical Lab pill */
+.lab-nav-btn{
+  background:linear-gradient(125deg,#0EA5E9 0%,#14B8A6 55%,#7952D9 100%);
+  color:#fff;border:0;
+  box-shadow:0 4px 12px rgba(14,165,233,.28);
+  text-decoration:none;
+}
+.lab-nav-btn:hover:not(:disabled){
+  filter:brightness(1.06);
+  box-shadow:0 6px 16px rgba(20,184,166,.38);
+}
+
+/* Student Recording Page Practical Lab Banner */
+.lab-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  background:linear-gradient(120deg,#0EA5E9 0%,#14B8A6 48%,#7952D9 100%);
+  color:#fff;border-radius:24px;
+  padding:18px 22px;margin-bottom:20px;
+  text-decoration:none;position:relative;overflow:hidden;
+  box-shadow:0 12px 28px rgba(14,165,233,.24);
+  border:2px solid rgba(255,255,255,.28);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.lab-banner::before{
+  content:"";position:absolute;top:0;left:-120%;width:55%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);
+  transform:skewX(-20deg);
+  animation:labSheen 5s ease-in-out infinite;
+  pointer-events:none;
+}
+.lab-banner::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.2;
+  background-image:
+    radial-gradient(circle at 8% 30%,#fff 2px,transparent 3px),
+    radial-gradient(circle at 90% 25%,#FFD166 2.5px,transparent 3.5px),
+    radial-gradient(circle at 78% 78%,#fff 1.8px,transparent 2.8px),
+    radial-gradient(circle at 22% 82%,#FFD166 2px,transparent 3px);
+}
+.lab-banner:hover{
+  transform:translateY(-3px);
+  box-shadow:0 16px 34px rgba(20,184,166,.34);
+}
+.lab-banner-left{display:flex;align-items:center;gap:14px;flex:1;min-width:220px;position:relative;z-index:1}
+.lab-banner-ico{
+  width:56px;height:56px;border-radius:18px;
+  background:rgba(255,255,255,.22);
+  border:2px solid rgba(255,255,255,.38);
+  display:grid;place-items:center;font-size:28px;flex-shrink:0;
+}
+.lab-banner-copy{line-height:1.28}
+.lab-banner-copy h3{font-size:20px;color:#fff;margin:3px 0 3px}
+.lab-banner-copy p{margin:0;font-size:13.8px;color:rgba(255,255,255,.94)}
+.lab-banner-btn{
+  position:relative;z-index:1;
+  background:#FFD166;color:#2D2047;
+  font-family:"Bricolage Grotesque","Noto Sans Sinhala",sans-serif;
+  font-weight:800;font-size:14.5px;
+  padding:11px 20px;border-radius:999px;
+  white-space:nowrap;flex-shrink:0;
+  box-shadow:0 6px 16px rgba(0,0,0,.18);
+  transition:transform .16s ease,background .16s ease;
+}
+.lab-banner:hover .lab-banner-btn{transform:scale(1.04);background:#ffe08a}
+@keyframes labSheen{
+  0%,65%{left:-120%}
+  100%{left:140%}
+}
+@media(max-width:640px){
+  .lab-banner{padding:16px 16px}
+  .lab-banner-btn{width:100%;text-align:center}
+}
+
+
+/* Centered top headline + inline hero Practical Lab box on Login page */
+.auth{
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:66px 20px 44px;
+}
+.auth-headline{
+  width:100%;max-width:760px;
+  text-align:center;
+  margin:0 auto 28px;
+}
+.auth-headline h1{
+  font-size:clamp(30px,4vw,44px);
+  color:var(--ink);
+  margin-bottom:10px;
+}
+.auth-headline h1 span{color:var(--purple)}
+.auth-headline p{
+  color:var(--mut);
+  font-size:16.5px;
+  margin:0 auto;
+  max-width:560px;
+}
+.hero-lab-cta{
+  max-width:420px;
+  margin:0 0 18px;
+  padding:16px 18px;
+  border-radius:20px;
+  border:2px solid rgba(255,255,255,.32);
+  box-shadow:0 12px 28px rgba(14,165,233,.3);
+}
+@media(max-width:820px){
+  .auth{padding-top:74px}
+  .auth-headline{margin-bottom:20px}
+  .hero-lab-cta{margin:0 auto 18px}
+}
+
+
+/* --- Updated Mobile-First Parent-Friendly Navigation & Admin --- */
+.stu-tabs-wrap{
+  margin-bottom:14px;
+}
+.stu-tabs-label{
+  display:none;
+  font-size:12.5px;
+  font-weight:800;
+  color:var(--mut);
+  text-transform:uppercase;
+  letter-spacing:.4px;
+  margin:0 0 8px 6px;
+}
+.tabs .t .t-end{
+  margin-left:auto;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.tabs .t .t-check{
+  display:none;
+  font-size:13px;
+  opacity:.95;
+}
+.tabs .t.on .t-check{
+  display:inline;
+}
+
+/* Admin checkbox distinct accent for Math Paper Discussion */
+.chip.maths-chip{
+  border-color:color-mix(in srgb,var(--maths) 45%,var(--line));
+}
+.chip.maths-chip.on{
+  background:var(--maths);
+  border-color:var(--maths);
+  color:#fff;
+}
+.chip.maths-chip input{
+  accent-color:var(--maths);
+}
+
+/* Mobile-first polish for parents on phones */
+@media(max-width:640px){
+  body{font-size:15px}
+  .wrap{padding:14px 12px 104px}
+  .bar-wrap{padding:8px 10px 2px}
+  .bar{
+    border-radius:20px;
+    padding:8px 10px;
+    gap:8px;
+  }
+  .brand{gap:8px}
+  .brand .mark{width:36px;height:36px;border-radius:12px}
+  .nav-sig-wrap{height:40px;padding:0 8px}
+  .nav-sig{height:92px;margin:0 -26px}
+  .brand small{font-size:11px}
+  .who{
+    width:100%;
+    justify-content:space-between;
+    gap:6px;
+    padding-top:6px;
+    border-top:1px solid var(--line);
+  }
+  .who .phys-btn,.who .lab-nav-btn{
+    flex:1 1 auto;
+    padding:7px 10px;
+    font-size:12.5px;
+    white-space:nowrap;
+  }
+  .who-name{display:none}
+  .who #out{padding:6px 12px;font-size:12.5px}
+  .who .lang button{padding:4px 9px;font-size:12px}
+  .who .icon-btn{width:34px;height:34px;font-size:15px}
+
+  .welcome-banner{
+    padding:16px 14px;
+    border-radius:20px;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .welcome-banner::before{width:6px}
+  .welcome-text h2{font-size:22px}
+  .welcome-text .sub{font-size:14px}
+  .welcome-art{display:none}
+
+  .lab-banner{
+    padding:14px 14px;
+    border-radius:20px;
+    gap:12px;
+    margin-bottom:16px;
+  }
+  .lab-banner-ico{width:46px;height:46px;font-size:23px;border-radius:14px}
+  .lab-banner-copy h3{font-size:18px}
+  .lab-banner-copy p{font-size:13px}
+  .lab-banner-btn{width:100%;text-align:center;padding:10px 16px;font-size:14px}
+
+  /* Clear, big, full-width class selector buttons for parents */
+  .stu-tabs-wrap{
+    background:var(--card);
+    border:2px solid var(--line);
+    border-radius:22px;
+    padding:12px;
+    box-shadow:var(--shadow);
+    margin-bottom:14px;
+  }
+  .stu-tabs-label{display:block}
+  #stuTabs{
+    flex-direction:column;
+    align-items:stretch;
+    gap:8px;
+    margin-bottom:0;
+  }
+  #stuTabs .t{
+    width:100%;
+    min-height:50px;
+    padding:11px 16px;
+    border-radius:15px;
+    font-size:15.5px;
+    justify-content:flex-start;
+    text-align:left;
+    gap:10px;
+  }
+  #stuTabs .t:hover{transform:none}
+  #stuTabs .t.on{
+    transform:none;
+    box-shadow:0 4px 14px rgba(121,82,217,.22);
+  }
+  #stuTabs .dot{
+    font-size:11.5px;
+    padding:3px 9px;
+  }
+
+  /* Clean stacked search + bookmark bar */
+  .toolbar{
+    flex-direction:column;
+    align-items:stretch;
+    gap:9px;
+    margin-bottom:14px;
+  }
+  .search-box{
+    flex:none;
+    width:100%;
+  }
+  .search-box input{
+    font-size:16px;
+    min-height:48px;
+    padding:11px 14px 11px 42px;
+    border-radius:15px;
+  }
+  .search-box span{left:14px;font-size:16px}
+  #bmFilterBtn{
+    width:100%;
+    min-height:46px;
+    justify-content:center;
+    font-size:15px;
+    border-radius:15px;
+  }
+  #sChips{
+    width:100%;
+    justify-content:stretch;
+  }
+  #sChips .chip{
+    flex:1 1 auto;
+    justify-content:center;
+    min-height:42px;
+  }
+
+  /* Bigger, easier-to-tap lesson cards */
+  .lesson-grid{
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+  .lcard{border-radius:20px}
+  .lbody{padding:14px 14px 15px}
+  .lbody h3{font-size:17px;line-height:1.35}
+  .lfoot .btn{min-height:48px;font-size:15.5px}
+  .bm-btn{width:40px;height:40px;font-size:20px}
+
+  /* Admin student checkboxes neatly arranged in 2x2 grid on phones */
+  .srow{padding:14px}
+  .s-actions{width:100%;flex-direction:column;align-items:stretch;gap:10px}
+  .s-actions .chips{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    width:100%;
+  }
+  .s-actions .chips .chip{
+    justify-content:flex-start;
+    padding:9px 11px;
+    font-size:13px;
+    border-radius:12px;
+  }
+  .s-actions .btn{width:100%;min-height:44px}
+
+  /* Keep floating buttons tidy and out of the way */
+  .wa-btn{right:14px;bottom:14px;width:52px;height:52px;padding:0;justify-content:center}
+  .snowbtn{left:14px;bottom:14px;width:44px;height:44px}
+
+  /* Video modal comfortable on phones */
+  .modal{padding:10px}
+  .mhead{padding:11px 13px;font-size:14.5px}
+  .mfoot{padding:10px 12px;gap:8px}
+  .mfoot-group{width:100%;justify-content:space-between}
+}
+
+
+/* --- Compact Dropdown Menus (Navbar Menu + Mobile Class Selector) --- */
+.nav-menu-btn{display:none}
+.stu-tabs-toggle{display:none}
+
+@media(max-width:640px){
+  /* Slim 1-row navbar with toggleable dropdown menu */
+  .bar{
+    flex-wrap:wrap;
+    border-radius:18px;
+    padding:8px 10px;
+    gap:8px;
+  }
+  .bar-top-row{display:contents}
+  .nav-menu-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:7px 12px;
+    font-size:13.5px;
+    font-weight:800;
+    border-radius:999px;
+    flex:none;
+    background:var(--lavender);
+    border-color:var(--line);
+    color:var(--ink);
+  }
+  .nav-menu-btn[aria-expanded="true"]{
+    background:var(--purple);
+    border-color:var(--purple);
+    color:#fff;
+  }
+  .who{
+    display:none;
+    width:100%;
+    flex-direction:column;
+    align-items:stretch;
+    gap:8px;
+    padding-top:10px;
+    margin-top:2px;
+    border-top:1.5px solid var(--line);
+  }
+  .who.open{display:flex}
+  .who .phys-btn,.who .lab-nav-btn{
+    width:100%;
+    min-height:44px;
+    justify-content:center;
+    font-size:14px;
+    padding:9px 14px;
+  }
+  .who .lang{
+    width:100%;
+    justify-content:center;
+    padding:4px;
+  }
+  .who .lang button{
+    flex:1;
+    padding:7px 10px;
+    font-size:13.5px;
+  }
+  .who .icon-btn{
+    width:100%;
+    height:42px;
+    border-radius:999px;
+    font-size:16px;
+  }
+  .who #out{
+    width:100%;
+    min-height:42px;
+    font-size:14px;
+  }
+  .who-name{
+    display:block;
+    max-width:none;
+    text-align:center;
+    font-size:13px;
+    color:var(--mut);
+    padding:2px 0;
+  }
+
+  /* Collapsible mobile class selector dropdown */
+  .stu-tabs-wrap{
+    padding:8px;
+    border-radius:18px;
+    margin-bottom:14px;
+  }
+  .stu-tabs-label{display:none!important}
+  .stu-tabs-toggle{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    width:100%;
+    min-height:48px;
+    padding:10px 14px;
+    border:0;
+    border-radius:13px;
+    background:var(--purple);
+    color:#fff;
+    font-weight:800;
+    font-size:15.5px;
+    cursor:pointer;
+    text-align:left;
+    box-shadow:0 4px 12px rgba(121,82,217,.22);
+  }
+  .stu-tabs-toggle[data-active="maths"]{
+    background:var(--orange);
+    box-shadow:0 4px 12px rgba(255,153,85,.3);
+  }
+  .stu-tabs-toggle[data-active="free"]{
+    background:var(--teal);
+    box-shadow:0 4px 12px rgba(54,201,176,.3);
+  }
+  .stt-left{display:flex;align-items:center;gap:8px;min-width:0}
+  .stt-chev{
+    font-size:18px;
+    line-height:1;
+    transition:transform .18s ease;
+    flex:none;
+  }
+  .stu-tabs-wrap.open .stt-chev{transform:rotate(180deg)}
+  #stuTabs{
+    display:none;
+    margin-top:8px;
+    padding-top:8px;
+    border-top:1.5px solid var(--line);
+  }
+  .stu-tabs-wrap.open #stuTabs{
+    display:flex;
+  }
+}
+
+
+/* --- Round 2 Mobile Polish: Merged Header, Star Toggle, Font Size, iOS Spring Dropdown --- */
+
+/* Adjustable Font Size presets */
+html.fs-sm{font-size:14px}
+html.fs-md{font-size:16px}
+html.fs-lg{font-size:18px}
+html.fs-xl{font-size:20px}
+html.fs-sm body{font-size:14px}
+html.fs-md body{font-size:15.5px}
+html.fs-lg body{font-size:17.5px}
+html.fs-xl body{font-size:19.5px}
+
+.fs-ctrl{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--lavender);
+  border:1.5px solid var(--line);
+  border-radius:999px;
+  padding:3px 6px 3px 10px;
+}
+.fs-lbl{
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--mut);
+  white-space:nowrap;
+}
+.fs-btns{
+  display:inline-flex;
+  gap:2px;
+}
+.fs-btns button{
+  border:0;
+  background:none;
+  border-radius:999px;
+  padding:4px 8px;
+  font-weight:800;
+  font-size:12px;
+  color:var(--mut);
+  cursor:pointer;
+  transition:background .15s,color .15s,transform .12s;
+}
+.fs-btns button:hover{color:var(--ink)}
+.fs-btns button.on{
+  background:var(--purple);
+  color:#fff;
+  box-shadow:0 2px 6px rgba(121,82,217,.28);
+}
+
+/* Desktop keeps .bar-main-row transparent to flex layout */
+.bar-main-row{display:contents}
+.mob-greet{display:none}
+.stu-tabs-anim{display:contents}
+.stu-tabs-inner{display:contents}
+
+/* Search row + animated bookmark toggle button */
+.search-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex:1 1 280px;
+  min-width:0;
+}
+.search-row .search-box{
+  flex:1 1 auto;
+  min-width:0;
+}
+.chip.bm{
+  flex:none;
+  position:relative;
+  overflow:hidden;
+  transition:background .22s ease,border-color .22s ease,color .22s ease,transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .22s ease;
+}
+.chip.bm .bm-star{
+  font-size:18px;
+  line-height:1;
+  display:inline-block;
+  color:#B45309;
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1),color .2s ease;
+}
+html.dark .chip.bm .bm-star{color:#FCD34D}
+.chip.bm.on{
+  background:linear-gradient(135deg,#F59E0B 0%,#EC4899 100%);
+  border-color:#F59E0B;
+  color:#fff;
+  box-shadow:0 6px 18px rgba(245,158,11,.42),0 0 0 3px rgba(245,158,11,.22);
+  animation:bmBtnBounce .38s cubic-bezier(.34,1.56,.64,1);
+}
+.chip.bm.on .bm-star{
+  color:#FFFBEB;
+  transform:scale(1.22) rotate(18deg);
+  animation:bmStarPop .45s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes bmBtnBounce{
+  0%{transform:scale(1)}
+  40%{transform:scale(1.09)}
+  75%{transform:scale(.96)}
+  100%{transform:scale(1)}
+}
+@keyframes bmStarPop{
+  0%{transform:scale(.7) rotate(-20deg)}
+  55%{transform:scale(1.38) rotate(22deg)}
+  100%{transform:scale(1.22) rotate(18deg)}
+}
+
+/* Clear active pill when Bookmarked filter is ON */
+.bm-active-bar{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:8px 14px;
+  border-radius:14px;
+  border:2px solid #F59E0B;
+  background:linear-gradient(90deg,#FFFBEB,#FDF2F8);
+  color:#92400E;
+  font-weight:800;
+  font-size:13px;
+  cursor:pointer;
+  animation:iosFadeDown .24s cubic-bezier(.22,1,.36,1);
+}
+html.dark .bm-active-bar{
+  background:linear-gradient(90deg,#3B2A0C,#3B1830);
+  border-color:#D97706;
+  color:#FDE68A;
+}
+.bm-clear{
+  background:#F59E0B;
+  color:#fff;
+  padding:3px 10px;
+  border-radius:999px;
+  font-size:12px;
+  white-space:nowrap;
+}
+
+@keyframes iosFadeDown{
+  from{opacity:0;transform:translateY(-8px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@media(max-width:640px){
+  /* Merge Navbar + Welcome Greeting into ONE compact card */
+  .bar-wrap{padding:8px 10px 0}
+  .bar{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    padding:9px 11px 10px;
+    border-radius:18px;
+  }
+  .bar-main-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    width:100%;
+    flex-wrap:nowrap;
+  }
+  .brand{
+    min-width:0;
+    flex:1 1 auto;
+    gap:8px;
+  }
+  .brand-copy{
+    min-width:0;
+    overflow:hidden;
+  }
+  .brand b{
+    font-size:14.5px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .brand small{font-size:10.5px;line-height:1.2}
+  .nav-sig-wrap{height:34px;padding:0 6px}
+  .nav-sig{height:76px;margin:0 -22px}
+  .nav-menu-btn{
+    padding:6px 11px;
+    font-size:12.5px;
+    white-space:nowrap;
+    flex:none;
+  }
+
+  /* Compact integrated greeting inside the single top card */
+  .mob-greet{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:8px;
+    padding-top:7px;
+    border-top:1px solid var(--line);
+    line-height:1.25;
+  }
+  .mob-greet b{
+    font-family:"Bricolage Grotesque","Noto Sans Sinhala",sans-serif;
+    font-size:15.5px;
+    color:var(--deep);
+  }
+  html.dark .mob-greet b{color:var(--sun)}
+  .mob-greet span{
+    font-size:12px;
+    font-weight:600;
+    color:var(--mut);
+  }
+
+  /* Hide separate big Welcome card on mobile since it's merged above */
+  #studentView .welcome-banner{display:none!important}
+  .wrap{padding:10px 12px 100px}
+
+  /* Font size row full width inside mobile Menu dropdown */
+  .fs-ctrl{
+    width:100%;
+    justify-content:space-between;
+    padding:6px 8px 6px 12px;
+    border-radius:14px;
+  }
+  .fs-btns button{padding:6px 11px;font-size:13px}
+
+  /* Smooth slide animation for mobile Menu dropdown */
+  .who.open{
+    animation:iosFadeDown .26s cubic-bezier(.22,1,.36,1);
+  }
+
+  /* Side-by-side Search bar + compact Star button on mobile */
+  .search-row{
+    width:100%;
+    flex:none;
+    gap:8px;
+  }
+  .search-row .search-box input{
+    min-height:46px;
+    height:46px;
+    font-size:16px;
+    padding:10px 12px 10px 40px;
+    border-radius:14px;
+  }
+  #bmFilterBtn{
+    width:46px!important;
+    min-width:46px;
+    height:46px;
+    min-height:46px!important;
+    padding:0!important;
+    border-radius:14px!important;
+    justify-content:center;
+    align-items:center;
+  }
+  #bmFilterBtn .bm-label{display:none}
+  #bmFilterBtn .bm-star{font-size:22px}
+
+  /* iPhone-style spring dropdown animation for Class Selector */
+  .stu-tabs-anim{
+    display:grid;
+    grid-template-rows:0fr;
+    opacity:0;
+    transform:translateY(-8px) scale(.97);
+    transform-origin:top center;
+    transition:grid-template-rows .36s cubic-bezier(.22,1,.36,1),opacity .26s ease,transform .36s cubic-bezier(.22,1,.36,1);
+    pointer-events:none;
+  }
+  .stu-tabs-inner{
+    display:block;
+    overflow:hidden;
+  }
+  .stu-tabs-wrap.open .stu-tabs-anim{
+    grid-template-rows:1fr;
+    opacity:1;
+    transform:translateY(0) scale(1);
+    pointer-events:auto;
+  }
+  /* Override earlier display:none/flex rule so transition plays smoothly */
+  #stuTabs{
+    display:flex!important;
+    margin-top:8px;
+    padding-top:8px;
+    border-top:1.5px solid var(--line);
+  }
+  .stu-tabs-wrap #stuTabs .t{
+    opacity:0;
+    transform:translateY(-8px);
+    transition:opacity .22s ease,transform .32s cubic-bezier(.22,1,.36,1),background .16s ease,border-color .16s ease;
+  }
+  .stu-tabs-wrap.open #stuTabs .t{
+    opacity:1;
+    transform:translateY(0);
+  }
+  .stu-tabs-wrap.open #stuTabs .t:nth-child(1){transition-delay:25ms}
+  .stu-tabs-wrap.open #stuTabs .t:nth-child(2){transition-delay:65ms}
+  .stu-tabs-wrap.open #stuTabs .t:nth-child(3){transition-delay:105ms}
+  .stu-tabs-toggle .stt-chev{
+    transition:transform .32s cubic-bezier(.34,1.56,.64,1);
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div class="bg-deco" aria-hidden="true">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="blob b4"></div>
+</div>
+
+<!-- Loading -->
+<div id="load" class="load-splash">
+  <img class="load-sig" src="shyamali-text.png" alt="ශ්‍යාමලී පියන්ති" onerror="this.remove()">
+  <div class="load-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="load-text">Loading…</div>
+</div>
+
+<!-- Auth Screen -->
+<div id="auth" class="auth hidden">
+  <div class="auth-tools">
+    
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="si">සිංහල</button>
+      <button data-lang="en">English</button>
+    </div>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode" title="Dark mode">🌙</button>
+  </div>
+
+  <div class="auth-headline">
+    <h1>Learn happily with <span>Shyamali Teacher</span></h1>
+    <p>Watch your missed classes, Math Paper Discussion, and Free Seminars anytime on your phone or laptop.</p>
+  </div>
+
+  <div class="auth-grid">
+    <div class="auth-hero">
+      <div class="hero-pill">⭐ Grade 3 • 4 • 5 Online Classes</div>
+      <a class="lab-cta hero-lab-cta" href="https://shyamalipriyanthi.github.io/pratical-lab/" target="_blank" rel="noopener">
+        <div class="lab-cta-main">
+          <div class="lab-ico" aria-hidden="true">🧪</div>
+          <div class="lab-cta-text">
+            <div class="lab-top-row">
+              <span class="lab-kicker">Interactive Lab</span>
+              <span class="lab-new">NEW</span>
+            </div>
+            <span class="lab-big">Practical Lab</span>
+            <span class="lab-sub">Grade 3, 4 &amp; 5 simulations</span>
+          </div>
+        </div>
+        <div class="lab-arrow" aria-hidden="true">→</div>
+      </a>
+      <div class="grade-pills">
+        <span class="gp g3">Grade 3</span>
+        <span class="gp g4">Grade 4</span>
+        <span class="gp g5">Grade 5</span>
+      </div>
+      <img class="hero-teacher-big" src="teacher.webp" alt="Shyamali Priyanthi Teacher" onerror="this.remove()">
+      <a class="song-card" href="https://www.youtube.com/watch?v=YEJk5BIJcQY" target="_blank" rel="noopener">
+        <div class="song-ico" aria-hidden="true">🎵</div>
+        <div class="song-meta">
+          <div class="song-kicker">Lyrics by Shyamali Teacher</div>
+          <div class="song-title">Samanala Renak Se Igilii</div>
+          <div class="song-artist">Performed by Marians</div>
+        </div>
+        <span class="song-play">▶ Listen</span>
+      </a>
+    </div>
+
+    <div class="panel">
+      <div class="panel-top">
+        <div class="mark">SP</div>
+        <h2>Shyamali Priyanthi Classes</h2>
+        <p id="authLead" class="lead">Login to watch class recordings</p>
+      </div>
+      <div id="authMsg" class="msg hidden" role="alert"></div>
+
+      <form id="inForm">
+        <div class="fld"><label for="inEmail">Email</label><input id="inEmail" type="email" required autocomplete="email"></div>
+        <div class="fld"><label for="inPass">Password</label><input id="inPass" type="password" required autocomplete="current-password"></div>
+        <button id="inBtn" class="btn pri wide">Login</button>
+        <p class="swap">Don't have an account? <button type="button" class="link" data-mode="up">Create account</button></p>
+      </form>
+
+      <form id="upForm" class="hidden">
+        <div class="fld"><label for="upName">Student's full name</label><input id="upName" type="text" required autocomplete="name"></div>
+        <div class="fld">
+          <label for="upGrade">Grade</label>
+          <select id="upGrade" required>
+            <option value="">Select your grade…</option>
+            <option value="Grade 3">Grade 3</option>
+            <option value="Grade 4">Grade 4</option>
+            <option value="Grade 5">Grade 5</option>
+          </select>
+        </div>
+        <div class="fld"><label for="upPhone">Mobile number (WhatsApp)</label><input id="upPhone" type="tel" required placeholder="07X XXX XXXX" autocomplete="tel"></div>
+        <div class="fld"><label for="upEmail">Email</label><input id="upEmail" type="email" required autocomplete="email"></div>
+        <div class="fld"><label for="upPass">Password (6 or more characters)</label><input id="upPass" type="password" minlength="6" required autocomplete="new-password"></div>
+        <button id="upBtn" class="btn pri wide">Create account</button>
+        <p class="hint">You can watch Free Seminars right away. Grade and Math Paper Discussion recordings need approval.</p>
+        <p class="swap">Already have an account? <button type="button" class="link" data-mode="in">Login</button></p>
+      </form>
+
+      <button type="button" class="sipsara-cta" data-open-phys>
+        <div class="sipsara-cta-left">
+          <span class="sipsara-label">🏫 Physical Class</span>
+          <span class="sipsara-big">SIPSARA</span>
+          <span class="sipsara-sub">Location &amp; 2027 timetable →</span>
+        </div>
+        <div class="sipsara-arrow" aria-hidden="true">→</div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- App Shell -->
+<div id="app" class="app-shell hidden">
+  <div class="bar-wrap">
+    <header class="bar">
+      <div class="bar-main-row">
+        <div class="brand">
+          <span class="mark"><img class="mark-img" src="teacher.webp" alt="Shyamali Teacher" onerror="this.parentElement.textContent='SP'"></span>
+          <div class="brand-copy">
+            <span class="nav-sig-wrap"><img class="nav-sig" src="shyamali-text.png" alt="Shyamali Priyanthi" onerror="this.parentElement.outerHTML='<b>Shyamali Priyanthi Classes</b>'"></span>
+            <small>Class recordings</small>
+          </div>
+        </div>
+        <button type="button" id="navMenuBtn" class="btn ghost sm nav-menu-btn" aria-expanded="false" aria-controls="navWho" aria-label="Menu">☰ <span>Menu</span></button>
+      </div>
+      <div id="mobGreet" class="mob-greet hidden">
+        <b id="mobHello">Welcome</b>
+        <span id="mobSub"></span>
+      </div>
+      <div class="who" id="navWho">
+        <button type="button" class="btn phys-btn sm" data-open-phys>🏫 Physical • <span class="sipsara-red">SIPSARA</span></button>
+        <a class="btn lab-nav-btn sm" href="https://shyamalipriyanthi.github.io/pratical-lab/" target="_blank" rel="noopener">🧪 Practical Lab</a>
+        <div class="lang" role="group" aria-label="Language">
+          <button data-lang="si">සිංහල</button>
+          <button data-lang="en">English</button>
+        </div>
+        <div class="fs-ctrl" role="group" aria-label="Font size">
+          <span class="fs-lbl">Font size</span>
+          <div class="fs-btns">
+            <button type="button" data-fs="sm" title="Small">A-</button>
+            <button type="button" data-fs="md" title="Normal">A</button>
+            <button type="button" data-fs="lg" title="Large">A+</button>
+            <button type="button" data-fs="xl" title="Extra large">A++</button>
+          </div>
+        </div>
+        <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode" title="Dark mode">🌙</button>
+        <span id="teacherTag" class="st published hidden">Teacher</span>
+        <span id="who" class="who-name"></span>
+        <button id="out" class="btn ghost sm">Log out</button>
+      </div>
+    </header>
+  </div>
+
+  <!-- Student View -->
+  <main id="studentView" class="wrap hidden">
+    <div class="welcome-banner">
+      <div class="welcome-text">
+        <h2 id="hello">Welcome</h2>
+        <p id="stuSub" class="sub"></p>
+      </div>
+      <svg class="welcome-art" viewBox="0 0 180 110" fill="none" aria-hidden="true">
+        <circle cx="135" cy="36" r="22" fill="#FFD166"/>
+        <circle cx="135" cy="36" r="14" fill="#FF9955"/>
+        <rect x="26" y="64" width="66" height="16" rx="6" fill="#54B8F5"/>
+        <rect x="34" y="48" width="58" height="16" rx="6" fill="#FF6B9D"/>
+        <rect x="44" y="32" width="46" height="16" rx="6" fill="#36C9B0"/>
+        <text x="98" y="88" font-size="26">🎓</text>
+        <text x="16" y="42" font-size="20">⭐</text>
+      </svg>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-row">
+        <div class="search-box">
+          <span>🔍</span>
+          <input id="stuSearch" type="search" placeholder="Search by lesson title, subject or date…">
+        </div>
+        <button id="bmFilterBtn" class="chip bm" type="button" aria-pressed="false" title="Show bookmarked lessons">
+          <span class="bm-star" aria-hidden="true">☆</span>
+          <span class="bm-label">Bookmarked</span>
+        </button>
+      </div>
+      <button id="bmActiveBar" class="bm-active-bar hidden" type="button">
+        <span>⭐ Showing bookmarked lessons only</span>
+        <span class="bm-clear">Show all ✕</span>
+      </button>
+      <div id="sChips" class="chips"></div>
+    </div>
+
+    <div class="stu-tabs-wrap" id="stuTabsWrap">
+      <button type="button" id="stuTabsToggle" class="stu-tabs-toggle" aria-expanded="false" aria-controls="stuTabs">
+        <span class="stt-left" id="stuTabsCurrent">📚 My Grade</span>
+        <span class="stt-chev" aria-hidden="true">▾</span>
+      </button>
+      <div class="stu-tabs-anim" id="stuTabsAnim">
+        <div class="stu-tabs-inner">
+          <div class="tabs" id="stuTabs">
+            <button class="t on" data-stab="grade"><span>📚</span><span>My Grade</span><span class="t-end"><span class="t-check">✓</span></span></button>
+            <button class="t" data-stab="maths"><span>🧮</span><span>Math Paper Discussion</span><span class="t-end"><span class="t-check">✓</span></span></button>
+            <button class="t" data-stab="free"><span>🎁</span><span>Free Seminar</span><span class="t-end"><span class="dot">Free</span><span class="t-check">✓</span></span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sList" class="lesson-grid"></div>
+  </main>
+
+  <!-- Admin View (Mom) -->
+  <main id="adminView" class="wrap hidden">
+    <div class="stats">
+      <div class="stat" style="--sc:var(--orange)"><b id="nDraft">0</b><span>Drafts waiting</span></div>
+      <div class="stat" style="--sc:var(--teal)"><b id="nPub">0</b><span>Published</span></div>
+      <div class="stat" style="--sc:var(--sky)"><b id="nStu">0</b><span>Students</span></div>
+      <div id="needCard" class="stat" style="--sc:var(--pink)"><b id="nNeed">0</b><span>Waiting approval</span></div>
+    </div>
+
+    <div class="tabs">
+      <button class="t on" data-tab="rec">🎥 Recordings</button>
+      <button class="t" data-tab="stu">👨‍🎓 Students</button>
+      <button id="refresh" class="btn ghost sm" style="margin-left:auto">Refresh</button>
+    </div>
+
+    <section id="recPanel">
+      <div id="aChips" class="chips" style="margin-bottom:14px"></div>
+      <div id="recList" class="list"></div>
+    </section>
+
+    <section id="stuPanel" class="hidden">
+      <div class="note">Students pick their own grade when signing up. Click <strong>Approve</strong> to let them in, then tick their <strong>Grade</strong> and/or <strong>Math Paper Discussion</strong>. Free Seminars are open to everyone automatically.</div>
+      <div id="stuAdminList" class="list"></div>
+    </section>
+  </main>
+</div>
+
+
+<!-- Public Physical Classes View (No Login Required) -->
+<section id="physical" class="phys-view hidden" aria-label="Physical Classes">
+  <div class="phys-topbar">
+    <button type="button" id="physBack" class="btn ghost sm">← Back</button>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="si">සිංහල</button>
+        <button data-lang="en">English</button>
+      </div>
+      <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode" title="Dark mode">🌙</button>
+    </div>
+  </div>
+
+  <div class="phys-hero">
+    <div class="phys-hero-left">
+      <div class="phys-badge">🏫 Physical Classes • 2027</div>
+      <img class="phys-sig" src="shyamali-text.png" alt="ශ්‍යාමලී පියන්ති" onerror="this.remove()">
+      <h2>Sipsara Institute Class Timetable</h2>
+      <p>A strong foundation for tomorrow — trusted guidance toward success!</p>
+    </div>
+    <div class="phys-teacher-card">
+      <img src="teacher.webp" alt="Shyamali Priyanthi Teacher" onerror="this.remove()">
+      <div>
+        <b>Teacher Shyamali Priyanthi</b>
+        <span>Scholarship Exam Answer Script Examiner</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="phys-sec-title">
+    <h3>🗓️ 2027 Class Timetable</h3>
+    <span class="start-pill">✨ Starting from early December</span>
+  </div>
+
+  <div class="tt-grid">
+    <article class="tt-card" style="--tc:var(--g3)">
+      <span class="tt-grade">Grade 3</span>
+      <div class="tt-day">Sunday</div>
+      <div class="tt-time">🕐 1.00 - 4.00 PM</div>
+    </article>
+    <article class="tt-card" style="--tc:var(--g4)">
+      <span class="tt-grade">Grade 4</span>
+      <div class="tt-day">Saturday</div>
+      <div class="tt-time">🕟 4.30 - 7.30 PM</div>
+    </article>
+    <article class="tt-card" style="--tc:var(--g5)">
+      <span class="tt-grade">Grade 5</span>
+      <div class="tt-day">Sunday</div>
+      <div class="tt-time">🕓 4.00 - 7.30 PM</div>
+    </article>
+    <article class="tt-card" style="--tc:var(--maths)">
+      <span class="tt-grade">Grade 4/5 Maths Problems</span>
+      <div class="tt-day">Saturday</div>
+      <div class="tt-time">🕒 3.00 - 4.30 PM</div>
+    </article>
+  </div>
+
+  <article class="inst-card">
+    <div class="inst-photo">
+      <img src="sipsaraR.png" alt="Sipsara Institute building on Galle Road" loading="lazy" onerror="this.parentElement.style.display='none'">
+    </div>
+    <div class="inst-body">
+      <div class="inst-head">
+        <img class="inst-logo" src="sipsara.jpg" alt="Sipsara Institute Logo" onerror="this.remove()">
+        <div>
+          <h3>Sipsara Institute</h3>
+          <div class="inst-rating">4.8 ★ (18 Google reviews)</div>
+        </div>
+      </div>
+      <ul class="inst-info">
+        <li><span>📍</span><span><strong>No. 336, A1 Galle Rd, Dehiwala-Mount Lavinia</strong> (Rathmalana)</span></li>
+        <li><span>📞</span><span>Institute Phone: <a href="tel:+94112735333">0112 735 333</a></span></li>
+        <li><span>📱</span><span>Teacher Office: <a href="tel:+94706392125">+94 70 639 2125</a></span></li>
+        <li><span>🕘</span><span>Open until 9:00 PM</span></li>
+      </ul>
+      <div class="inst-actions">
+        <a class="btn pri" href="https://www.google.com/maps/search/?api=1&query=Sipsara+Institute+336+Galle+Rd+Dehiwala-Mount+Lavinia" target="_blank" rel="noopener">📍 Google Maps Directions</a>
+        <a class="btn go" href="tel:+94112735333">📞 Call Institute</a>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- Footer (Always shown on Auth & App) -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="f-brand">
+        <span class="mark"><img class="mark-img" src="teacher.webp" alt="Shyamali Teacher" onerror="this.parentElement.textContent='SP'"></span>
+        <div><b>Shyamali Priyanthi Classes</b></div>
+      </div>
+      <div class="footer-sig"><img src="shyamali-text.png" alt="ශ්‍යාමලී පියන්ති" onerror="this.parentElement.style.display='none'"></div>
+      <p class="f-about">
+        A cheerful and safe online learning platform for Grade 3, Grade 4, and Grade 5 students—watch class recordings, Math Paper Discussion, and Free Seminars anytime, anywhere.
+      </p>
+    </div>
+
+    <div class="f-col">
+      <h4>Follow us on social media</h4>
+      <ul class="f-list">
+        <li>
+          <a class="f-item" href="https://www.youtube.com/@shyamaliteacher7491" target="_blank" rel="noopener">
+            <span class="f-ico yt">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+            </span>
+            <span>YouTube</span>
+          </a>
+        </li>
+        <li>
+          <a class="f-item" href="https://www.facebook.com/profile.php?id=61594135197141" target="_blank" rel="noopener">
+            <span class="f-ico fb">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.33-.04-1.56-.14-2.86-.14-2.72 0-4.64 1.66-4.64 4.7v2.8H7v4h3V22h4v-8.5Z"/></svg>
+            </span>
+            <span>Facebook</span>
+          </a>
+        </li>
+        <li>
+          <a class="f-item" href="tel:+94706392125">
+            <span class="f-ico ph">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
+            </span>
+            <span>+94 70 639 2125</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="f-col">
+      <h4>Design &amp; Development</h4>
+      <ul class="f-list">
+        <li class="f-item"><strong>Pavithra Sankalpa</strong></li>
+        <li>
+          <a class="f-item" href="mailto:pavithtasankalpass@gmail.com">
+            <span class="f-ico em">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
+            </span>
+            <span>pavithtasankalpass@gmail.com</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-copy">© 2026 Shyamali Priyanthi Classes</div>
+</footer>
+
+<!-- Video Player Modal -->
+<div id="modal" class="modal hidden">
+  <div class="mbox">
+    <div class="mhead">
+      <span id="mTitle">Class recording</span>
+      <button id="mClose" class="btn ghost sm">Close</button>
+    </div>
+    <iframe id="frame" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    <div id="mFoot" class="mfoot">
+      <span id="resumeStatus">Saved position: 0:00</span>
+      <div class="mfoot-group">
+        <label for="manualTime" style="font-weight:600">Save time (mm:ss):</label>
+        <input id="manualTime" type="text" placeholder="12:30" aria-label="Save time">
+        <button id="saveTimeBtn" class="btn pri sm" type="button">Save</button>
+        <button id="restartBtn" class="btn ghost sm" type="button">Start over</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Floating WhatsApp Help Button for Parents -->
+<a class="wa-btn" href="https://wa.me/94717494511?text=Hello%2C%20I%20need%20help%20with%20my%20child%27s%20LMS%20account." target="_blank" rel="noopener" aria-label="WhatsApp Help">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.95 11.95 0 0 0 5.83 1.49h.01c6.59 0 11.95-5.36 11.96-11.96a11.87 11.87 0 0 0-3.51-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.6-.24-.37a9.88 9.88 0 0 1-1.52-5.25c0-5.45 4.43-9.88 9.88-9.88a9.82 9.82 0 0 1 6.99 2.9 9.8 9.8 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48a8.96 8.96 0 0 1-1.65-2.05c-.17-.3-.02-.46.13-.6.13-.13.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.08 4.5.71.3 1.26.49 1.69.62.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+  <span>WhatsApp Help</span>
+</a>
+
+<button id="snowBtn" class="snowbtn" aria-label="Turn snow on or off" aria-pressed="true">❄</button>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script>
+/* Dark mode */
+function applyTheme(dark){
+  document.documentElement.classList.toggle("dark",dark);
+  document.querySelectorAll("[data-theme-toggle]").forEach(b=>b.textContent=dark?"☀️":"🌙");
+  try{localStorage.setItem("theme",dark?"dark":"light")}catch(e){}
+}
+let initDark=false;try{initDark=localStorage.getItem("theme")==="dark"}catch(e){}
+applyTheme(initDark);
+
+/* Adjustable Font Size (saved per device) */
+const FS_LIST=["sm","md","lg","xl"];
+function applyFontSize(sz){
+  if(!FS_LIST.includes(sz))sz="md";
+  FS_LIST.forEach(k=>document.documentElement.classList.remove("fs-"+k));
+  document.documentElement.classList.add("fs-"+sz);
+  document.querySelectorAll("[data-fs]").forEach(b=>b.classList.toggle("on",b.dataset.fs===sz));
+  try{localStorage.setItem("lms_fs",sz)}catch(e){}
+}
+let initFs="md";try{initFs=localStorage.getItem("lms_fs")||"md"}catch(e){}
+applyFontSize(initFs);
+document.addEventListener("click",e=>{
+  const fb=e.target.closest("[data-fs]");
+  if(fb)applyFontSize(fb.dataset.fs);
+});
+document.addEventListener("click",e=>{
+  if(e.target.closest("[data-theme-toggle]"))applyTheme(!document.documentElement.classList.contains("dark"));
+});
+
+/* Language: Sinhala (default) / English */
+var lang="si";try{lang=localStorage.getItem("lang")==="en"?"en":"si"}catch(e){}
+const LOC=()=>lang==="si"?"si-LK":undefined;
+const SI={
+"Loading…":"ටිකක් ඉන්න…","Class recordings":"පන්ති recordings","Login to watch class recordings":"පන්ති recordings නරඹන්න ඇතුල් වන්න",
+"Create your student account":"ඔබේ ශිෂ්‍ය ගිණුම හදන්න","Email":"ඊමේල්","Password":"මුරපදය","Login":"ඇතුල් වන්න","Log out":"ඉවත් වන්න",
+"Don't have an account?":"ගිණුමක් නැද්ද?","Create account":"ගිණුමක් හදන්න","Already have an account?":"දැනටමත් ගිණුමක් තියෙනවාද?",
+"Student's full name":"ශිෂ්‍යයාගේ සම්පූර්ණ නම","Grade":"ශ්‍රේණිය","Select your grade…":"ඔබේ ශ්‍රේණිය තෝරන්න…","your grade":"ඔබේ ශ්‍රේණිය",
+"Mobile number (WhatsApp)":"දුරකථන අංකය (WhatsApp)","Please enter a valid mobile number.":"කරුණාකර නිවැරදි දුරකථන අංකයක් ඇතුළත් කරන්න.",
+"Password (6 or more characters)":"මුරපදය (අකුරු 6ක් හෝ ඊට වැඩි)",
+"Select a class to watch":"නරඹන්න අවශ්‍ය පන්තිය තෝරන්න",
+"Menu":"මෙනුව",
+"Font size":"අකුරු ප්‍රමාණය",
+"Bookmarked":"සුරැකි පාඩම්",
+"⭐ Showing bookmarked lessons only":"⭐ සුරැකි පාඩම් පමණක් පෙන්වයි",
+"Show all ✕":"සියල්ල පෙන්වන්න ✕",
+"My Grade":"මගේ ශ්‍රේණිය",
+"Math Paper Discussion":"ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡාව",
+"Maths Seminar":"ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡාව",
+"Free Seminar":"Free Seminar",
+"You can watch Free Seminars right away. Grade and Math Paper Discussion recordings need approval.":"Free Seminar වහාම නරඹන්න පුළුවන්. ශ්‍රේණි සහ ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡාව සඳහා අනුමැතිය අවශ්‍යයි.",
+"Logging in…":"ඇතුල් වෙමින්…","Creating account…":"ගිණුම හදමින්…","Wrong email or password.":"ඊමේල් එක හෝ මුරපදය වැරදියි.",
+"Confirm your email first. Check your inbox for the link.":"මුලින්ම ඊමේල් එක confirm කරන්න. inbox එකේ link එක බලන්න.",
+"This email already has an account. Use Login.":"මේ ඊමේල් එකට දැනටමත් ගිණුමක් තියෙනවා. ඇතුල් වන්න.",
+"Password must be at least 6 characters.":"මුරපදයේ අකුරු 6ක් වත් තියෙන්න ඕනේ.","Please select your grade.":"කරුණාකර ඔබේ ශ්‍රේණිය තෝරන්න.",
+"Account created! Log in to watch Free Seminars or wait for approval.":"ගිණුම හැදුවා! Free Seminar නරඹන්න ඇතුල් වෙන්න, නැත්නම් අනුමැතිය එනකම් ඉන්න.",
+"Welcome":"සාදරයෙන් පිළිගනිමු","📚 My Grade":"📚 මගේ ශ්‍රේණිය","🧮 Math Paper Discussion":"🧮 ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡාව","🧮 Maths Seminar":"🧮 ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡාව","Free":"නොමිලේ",
+"Free Seminars are open to all students.":"Free Seminar සියලුම ශිෂ්‍යයන්ට විවෘතයි.",
+"Approval is required for Math Paper Discussion.":"ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡාව සඳහා අනුමැතිය අවශ්‍යයි.",
+"Approval is required for grade recordings.":"ශ්‍රේණි recordings සඳහා අනුමැතිය අවශ්‍යයි.",
+"Waiting for approval":"අනුමැතිය එනතුරු ඉන්න",
+"Check again":"නැවත බලන්න","No grade assigned yet":"ශ්‍රේණියක් තවම නැහැ","Your account is approved.":"ඔබේ ගිණුම අනුමත කරලා.",
+"Please ask your teacher to tick your grade. Once she does, your class recordings show up here.":"ඔබේ ශ්‍රේණිය tick කරන්න කියලා ටීචර්ට කියන්න. ඉන්පසු ඔබේ පන්ති recordings මෙතන පෙනෙයි.",
+"Recordings for Math Paper Discussion.":"ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡා recordings.","All grades":"සියලු ශ්‍රේණි","Loading recordings…":"Recordings load වෙමින්…",
+"No recordings yet":"Recordings තවම නැහැ","New recordings appear here after your teacher publishes them.":"ටීචර් publish කළාම අලුත් recordings මෙතන පෙනෙයි.",
+"No matching lessons":"ගැළපෙන පාඩම් නැහැ","Try a different search word or clear filters.":"වෙනත් වචනයක් සොයන්න හෝ filter ඉවත් කරන්න.",
+"Watch":"නරඹන්න","Resume":"ඉදිරියට බලන්න","Expired":"කල් ඉකුත්","expired":"කල් ඉකුත්","Class":"පන්තිය","Close":"වසන්න","Class recording":"පන්ති recording",
+"No video attached yet.":"video එකක් තවම අමුණලා නැහැ.","Teacher":"ටීචර්",
+"Drafts waiting":"බලා සිටින Drafts","Published":"Publish කළ","published":"publish කළා","Students":"ශිෂ්‍යයන්","Waiting approval":"අනුමැතිය බලා සිටින",
+"Refresh":"Refresh","Refreshed":"Refresh වුණා","All":"සියල්ල","Unassigned":"තෝරා නැත","Unnamed student":"නමක් නැති ශිෂ්‍යයා",
+"Publish":"Publish","Unpublish":"Unpublish","Delete":"මකන්න","Approve":"අනුමත කරන්න","Approved":"අනුමත","Remove approval":"අනුමැතිය ඉවත්",
+"Nothing here yet.":"මෙතන තවම කිසිවක් නැහැ.","No students yet. They can create their own account on the login page.":"ශිෂ්‍යයන් තවම නැහැ. ඔවුන්ට login පිටුවෙන් තමන්ගේ ගිණුම හදාගන්න පුළුවන්.",
+"Moved back to drafts":"Drafts වෙත ආපසු දැම්මා","Recording removed":"Recording එක ඉවත් කළා","Title updated":"මාතෘකාව යාවත්කාලීන කළා","Updated":"යාවත්කාලීන කළා",
+"Student approved!":"ශිෂ්‍යයා අනුමත කළා!","Approval removed":"අනුමැතිය ඉවත් කළා","Student added to grade":"ශිෂ්‍යයා ශ්‍රේණියට එකතු කළා",
+"Student removed from grade":"ශිෂ්‍යයා ශ්‍රේණියෙන් ඉවත් කළා","Remove this recording from the site list?":"මේ recording එක site list එකෙන් ඉවත් කරන්නද?",
+"⭐ Bookmarked":"⭐ සුරැකි පාඩම්","Save":"සුරකින්න","Start over":"මුල සිට","Save time (mm:ss):":"වේලාව සුරකින්න (mm:ss):",
+"WhatsApp Help":"WhatsApp උදව්","🏫 Physical Class":"🏫 භෞතික පන්ති","Location & 2027 timetable →":"ස්ථානය සහ 2027 කාලසටහන →","🏫 Physical •":"🏫 භෞතික පන්ති •","← Back":"← ආපසු","Lyrics by Shyamali Teacher":"පද රචනය: ශ්‍යාමලී ටීචර්","Samanala Renak Se Igilii":"සමනල රෑනක් සේ ඉගිළී","Performed by Marians":"ගායනය: Marians","▶ Listen":"▶ අහන්න","🏫 Physical Classes • 2027":"🏫 භෞතික පන්ති • 2027 වර්ෂය","Sipsara Institute Class Timetable":"සිප්සර ආයතනයේ පන්ති කාලසටහන","A strong foundation for tomorrow — trusted guidance toward success!":"හෙට දවසට ශක්තිමත් අත්තිවාරමක් — ජයග්‍රහණය කරා විශ්වාසනීය මගපෙන්වීමක්!","Teacher Shyamali Priyanthi":"පාඨශාලාචාරිණී ශ්‍යාමලී පියන්ති","Scholarship Exam Answer Script Examiner":"ශිෂ්‍යත්ව උත්තර පත්‍ර පරීක්ෂක","🗓️ 2027 Class Timetable":"🗓️ 2027 පන්ති කාලසටහන","✨ Starting from early December":"✨ ආරම්භය දෙසැම්බර් මුල සිට","Sunday":"ඉරිදා","Saturday":"සෙනසුරාදා","Grade 4/5 Maths Problems":"Grade 4/5 ගණිත ගැටලු","Institute Phone:":"ආයතනයේ දුරකථන:","Teacher Office:":"ටීචර්ගේ කාර්යාලය:","Open until 9:00 PM":"රාත්‍රී 9.00 දක්වා විවෘතයි","Google Maps Directions":"Google Maps මගපෙන්වීම","Call Institute":"ආයතනයට අමතන්න","Follow us on social media":"සමාජ මාධ්‍ය ඔස්සේ අප හා එක්වන්න","Design & Development":"නිර්මාණය සහ සංවර්ධනය",
+"Interactive Lab":"අන්තර්ක්‍රියාකාරී විද්‍යාගාරය","NEW":"අලුත්","Practical Lab":"ප්‍රායෝගික පරීක්ෂණාගාරය","🧪 Practical Lab":"🧪 ප්‍රායෝගික පරීක්ෂණාගාරය",
+"Grade 3, 4 & 5 simulations":"3, 4 සහ 5 ශ්‍රේණි ප්‍රායෝගික අත්හදාබැලීම්",
+"Grade 3 • 4 • 5 Practical Simulations":"3 • 4 • 5 ශ්‍රේණි ප්‍රායෝගික අත්හදාබැලීම්",
+"Try fun experiments and interactive simulations right in your browser!":"විනෝදජනක පරීක්ෂණ සහ අත්හදාබැලීම් දැන්ම ඔබේ බ්‍රව්සරයෙන්ම කරන්න!",
+"Open Practical Lab →":"පරීක්ෂණාගාරය විවෘත කරන්න →",
+"Position saved!":"වේලාව සුරැකුවා!","Added to bookmarks":"සුරැකි පාඩම් වලට එකතු කළා","Removed from bookmarks":"සුරැකි පාඩම් වලින් ඉවත් කළා",
+"Watch your missed classes, Math Paper Discussion, and Free Seminars anytime on your phone or laptop.":"මඟ හැරුණු පන්ති, ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡාව සහ Free Seminar ඕනෑම වෙලාවක ඔබේ දුරකථනයෙන් හෝ පරිගණකයෙන් නරඹන්න.",
+"A cheerful and safe online learning platform for Grade 3, Grade 4, and Grade 5 students—watch class recordings, Math Paper Discussion, and Free Seminars anytime, anywhere.":"3, 4 සහ 5 ශ්‍රේණිවල ශිෂ්‍යයන් සඳහා ආරක්ෂිත සහ සතුටුදායක Online ඉගෙනුම් අඩවිය—පන්ති recordings, ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡාව සහ Free Seminar ඕනෑම තැනක සිට නරඹන්න.",
+"Ask your teacher to tick Math Paper Discussion for your account.":"ඔබේ ගිණුමට ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡාව එකතු කරන්න කියලා ටීචර්ට කියන්න.",
+"Not enabled yet":"තවම සක්‍රිය කර නැත",
+"Added to Math Paper Discussion":"ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡාවට එකතු කළා",
+"Removed from Math Paper Discussion":"ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡාවෙන් ඉවත් කළා"
+};
+const PAT=[
+  [/^Hi (.+)$/,(m,n)=>"ආයුබෝවන් "+n],
+  [/^Recordings for (.+)$/,(m,c)=>c.split(/ and |, /).map(conv).join(" සහ ")+" recordings"],
+  [/^Grade (\d+)$/,(m,n)=>n+" ශ්‍රේණිය"],
+  [/^(\d+) days left$/,(m,n)=>"තව දින "+n+"ක්"],
+  [/^Expires today$/,"අද කල් ඉකුත් වේ"],
+  [/^Resume from (.+)$/,(m,t)=>t+" සිට බලන්න"],
+  [/^Saved position: (.+)$/,(m,t)=>"සුරැකි වේලාව: "+t]
+];
+function conv(v){
+  const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(v),k=m[2];if(!k)return v;
+  let o=SI[k];
+  if(o===undefined){o=k;for(const[r,f]of PAT)if(r.test(k)){o=k.replace(r,f);break}}
+  return m[1]+o.replace(/, (\d+) min$/,", විනාඩි $1")+m[3];
+}
+const O=new WeakMap();
+function doNode(n){if(O.has(n))return;const v=n.nodeValue,t=conv(v);if(t!==v){O.set(n,v);n.nodeValue=t}}
+function texts(r){const w=document.createTreeWalker(r,4),a=[];let n;while(n=w.nextNode())a.push(n);return a}
+function setLang(l){
+  lang=l;try{localStorage.setItem("lang",l)}catch(e){}
+  document.documentElement.lang=l;
+  document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));
+  const siEl=document.getElementById("stuSearch");
+  if(siEl)siEl.placeholder=l==="si"?"පාඩමේ නම, විෂය හෝ දිනය අනුව සොයන්න…":"Search by lesson title, subject or date…";
+  texts(document.body).forEach(n=>{if(l==="si")doNode(n);else if(O.has(n)){n.nodeValue=O.get(n);O.delete(n)}});
+  if(typeof me!=="undefined"&&me&&!document.getElementById("app").classList.contains("hidden"))me.role==="admin"?renderAdmin():renderStudent();
+}
+new MutationObserver(ms=>{if(lang!=="si")return;for(const m of ms)for(const n of m.addedNodes)n.nodeType===3?doNode(n):n.nodeType===1&&texts(n).forEach(doNode)}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-lang]");if(b)setLang(b.dataset.lang);
+  if(e.target.closest("[data-open-phys]")){show("physical");window.scrollTo({top:0,behavior:"smooth"});}
+  if(e.target.closest("#physBack")){show(user?"app":"auth");window.scrollTo({top:0,behavior:"smooth"});}
+});
+const _cf=window.confirm.bind(window);window.confirm=m=>_cf(lang==="si"?conv(m):m);
+setLang(lang);
+</script>
+
+<script>
+const SUPABASE_URL="https://pzjaaoomlfocsukmmlbm.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_-HlWM0FztPXAqkVdbhtD6w_k_F3VBpv";
+const BUNNY_LIBRARY_ID="845924";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let user=null,me=null,classes=[],recs=[],students=[],enrolls=[];
+let aF="all",sF="all",sTab="grade",searchQ="",onlyBm=false,activeVidId=null,tt;
+
+const show=n=>["load","auth","app","physical"].forEach(k=>$(k).classList.toggle("hidden",k!==n));
+const toast=(m,bad)=>{const e=$("toast");e.textContent=lang==="si"?conv(m):m;e.className="toast"+(bad?" bad":"");clearTimeout(tt);tt=setTimeout(()=>e.classList.add("hidden"),2800)};
+const tile=iso=>{if(!iso)return"<b>-</b>";const d=new Date(iso);return`<b>${d.getDate()}</b><span>${d.toLocaleString(LOC(),{month:"short"})}</span>`};
+const full=iso=>iso?new Date(iso).toLocaleDateString(LOC(),{weekday:"short",year:"numeric",month:"short",day:"numeric"}):"";
+const clsOf=id=>classes.find(c=>c.id===id)||null;
+const cname=id=>(clsOf(id)||{}).name||null;
+const col=id=>{
+  const c=clsOf(id);
+  if(!c)return"var(--mut)";
+  if(c.access_type==="free")return"var(--free)";
+  if(c.access_type==="approved_all")return"var(--maths)";
+  const n=+((/\d+/.exec(c.name||""))||[0])[0];
+  return n===3?"var(--g3)":n===4?"var(--g4)":n===5?"var(--g5)":"var(--purple)";
+};
+const thumbOf=id=>{
+  const c=clsOf(id);
+  if(!c)return null;
+  if(c.access_type==="free")return"seminar.jpeg";
+  if(c.access_type==="approved_all")return"math-paper-discussion.jpeg";
+  if(!c.access_type||c.access_type==="grade"){
+    const n=+((/\d+/.exec(c.name||""))||[0])[0];
+    return n===3?"grade-3.jpeg":n===4?"grade-4.jpeg":n===5?"grade-5.jpeg":null;
+  }
+  return null;
+};
+
+/* Bookmarks (per user, localStorage) */
+const bmKey=()=>`lms_bm_${user?user.id:"anon"}`;
+function getBms(){try{return JSON.parse(localStorage.getItem(bmKey())||"[]")}catch(e){return[]}}
+function toggleBm(recId){
+  let list=getBms();
+  const has=list.includes(recId);
+  list=has?list.filter(id=>id!==recId):[...list,recId];
+  try{localStorage.setItem(bmKey(),JSON.stringify(list))}catch(e){}
+  toast(has?"Removed from bookmarks":"Added to bookmarks");
+  renderStudent();
+}
+
+/* Playback Resume Position (per user + video, localStorage) */
+const posKey=vid=>`lms_pos_${user?user.id:"anon"}_${vid}`;
+function getPos(vid){try{const v=parseInt(localStorage.getItem(posKey(vid))||"0",10);return isNaN(v)?0:Math.max(0,v)}catch(e){return 0}}
+function setPos(vid,sec){try{sec>0?localStorage.setItem(posKey(vid),String(Math.floor(sec))):localStorage.removeItem(posKey(vid))}catch(e){}}
+function fmtTime(sec){
+  const s=Math.max(0,Math.floor(sec)),h=Math.floor(s/3600),m=Math.floor((s%3600)/60),r=s%60;
+  return h?`${h}:${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}`:`${m}:${String(r).padStart(2,"0")}`;
+}
+function parseTime(str){
+  const parts=String(str||"").trim().split(":").map(Number);
+  if(!parts.length||parts.some(n=>isNaN(n)||n<0))return null;
+  if(parts.length===1)return parts[0];
+  if(parts.length===2)return parts[0]*60+parts[1];
+  if(parts.length===3)return parts[0]*3600+parts[1]*60+parts[2];
+  return null;
+}
+
+/* Expiry Countdown */
+function expiryBadge(rec){
+  if(rec.status==="expired")return`<span class="exp-pill out">⏳ Expired</span>`;
+  if(!rec.expires_at)return"";
+  const days=Math.ceil((new Date(rec.expires_at).getTime()-Date.now())/86400000);
+  if(days<=0)return`<span class="exp-pill soon">⏳ Expires today</span>`;
+  const cls=days<=5?"exp-pill soon":"exp-pill";
+  return`<span class="${cls}">⏳ ${days} days left</span>`;
+}
+
+/* Listen for Bunny/Player.js time updates when available */
+window.addEventListener("message",e=>{
+  if(!activeVidId||!e.origin.includes("mediadelivery.net"))return;
+  try{
+    const d=typeof e.data==="string"?JSON.parse(e.data):e.data;
+    if(d&&d.event==="timeupdate"&&d.value&&typeof d.value.seconds==="number"){
+      setPos(activeVidId,d.value.seconds);
+      $("resumeStatus").textContent="Saved position: "+fmtTime(d.value.seconds);
+    }
+  }catch(_){}
+});
+
+function play(id,t,fromStart=false){
+  if(!id)return toast("No video attached yet.",true);
+  activeVidId=id;
+  const saved=fromStart?0:getPos(id);
+  $("mTitle").textContent=t||"Class recording";
+  $("resumeStatus").textContent="Saved position: "+fmtTime(saved);
+  $("manualTime").value=saved>0?fmtTime(saved):"";
+  const tParam=saved>5?`&t=${saved}`:"";
+  $("frame").src=`https://iframe.mediadelivery.net/embed/${BUNNY_LIBRARY_ID}/${encodeURIComponent(id)}?autoplay=false&preload=true&responsive=true${tParam}`;
+  $("modal").classList.remove("hidden");
+}
+function stop(){
+  $("modal").classList.add("hidden");
+  $("frame").src="";
+  activeVidId=null;
+  if(me&&me.role!=="admin")renderStudent();
+}
+$("mClose").onclick=stop;
+$("modal").onclick=e=>{if(e.target===$("modal"))stop()};
+document.onkeydown=e=>{if(e.key==="Escape")stop()};
+$("saveTimeBtn").onclick=()=>{
+  if(!activeVidId)return;
+  const sec=parseTime($("manualTime").value);
+  if(sec===null)return toast("Enter time like 12:30",true);
+  setPos(activeVidId,sec);
+  $("resumeStatus").textContent="Saved position: "+fmtTime(sec);
+  toast("Position saved!");
+};
+$("restartBtn").onclick=()=>{
+  if(!activeVidId)return;
+  setPos(activeVidId,0);
+  play(activeVidId,$("mTitle").textContent,true);
+};
+
+const fx=m=>/invalid login/i.test(m)?"Wrong email or password.":/not confirmed/i.test(m)?"Confirm your email first. Check your inbox for the link.":/already/i.test(m)?"This email already has an account. Use Login.":/at least/i.test(m)?"Password must be at least 6 characters.":m;
+const msg=(t,good)=>{const e=$("authMsg");e.textContent=t;e.className="msg"+(good?" good":"");e.classList.toggle("hidden",!t)};
+async function busy(b,label,fn){const o=b.textContent;b.disabled=true;b.textContent=label;try{await fn()}finally{b.disabled=false;b.textContent=o}}
+
+/* Sign in / Create account */
+$("auth").onclick=e=>{
+  const b=e.target.closest("[data-mode]");if(!b)return;
+  const up=b.dataset.mode==="up";
+  $("inForm").classList.toggle("hidden",up);
+  $("upForm").classList.toggle("hidden",!up);
+  $("authLead").textContent=up?"Create your student account":"Login to watch class recordings";
+  msg("");
+};
+$("inForm").onsubmit=e=>{e.preventDefault();busy($("inBtn"),"Logging in…",async()=>{msg("");
+  const{data,error}=await db.auth.signInWithPassword({email:$("inEmail").value.trim(),password:$("inPass").value});
+  if(error)return msg(fx(error.message));user=data.user;await load()})};
+$("upForm").onsubmit=e=>{e.preventDefault();busy($("upBtn"),"Creating account…",async()=>{msg("");
+  const name=$("upName").value.trim();
+  const grade=$("upGrade").value;
+  const phone=$("upPhone").value.trim();
+  const digits=phone.replace(/\D/g,"");
+  if(!grade)return msg("Please select your grade.");
+  if(digits.length<9)return msg("Please enter a valid mobile number.");
+  const{data,error}=await db.auth.signUp({
+    email:$("upEmail").value.trim(),
+    password:$("upPass").value,
+    options:{data:{full_name:name,grade,phone}}
+  });
+  if(error)return msg(fx(error.message));
+  if(data.user&&data.user.identities&&!data.user.identities.length)return msg("This email already has an account. Use Login.");
+  if(data.session){user=data.user;return load()}
+  msg("Account created! Log in to watch Free Seminars or wait for approval.",true)})};
+$("out").onclick=async()=>{await db.auth.signOut();user=null;me=null;$("inPass").value="";const mg=$("mobGreet");if(mg)mg.classList.add("hidden");show("auth")};
+
+async function load(){
+  show("load");
+  const{data:p,error}=await db.from("students").select("*").eq("id",user.id).maybeSingle();
+  if(error){toast("Could not load your profile: "+error.message,true);return show("auth")}
+  me=p||{email:user.email,role:"student",approved:false};
+  $("who").textContent=me.full_name||me.email||user.email;
+  const admin=me.role==="admin";
+  $("teacherTag").classList.toggle("hidden",!admin);
+  $("adminView").classList.toggle("hidden",!admin);
+  $("studentView").classList.toggle("hidden",admin);
+  const mg=$("mobGreet");if(mg)mg.classList.toggle("hidden",admin);
+  show("app");
+  admin?await loadAdmin():await loadStudent();
+}
+
+/* Student View */
+async function loadStudent(){
+  $("sList").innerHTML=`<div class="empty"><span class="ico">⏳</span><h3>Loading recordings…</h3></div>`;
+  const first=(me.full_name||"").split(" ")[0];
+  const hi=first?"Hi "+first:"Welcome";$("hello").textContent=hi;const mh=$("mobHello");if(mh)mh.textContent=hi;
+  const[c,r,en]=await Promise.all([
+    db.from("classes").select("*").order("name"),
+    db.from("recordings").select("*").order("recorded_at",{ascending:false}),
+    db.from("enrollments").select("class_id").eq("student_id",user.id)
+  ]);
+  classes=c.data||[];
+  recs=(r.data||[]).filter(x=>x.status!=="draft");
+  enrolls=en.data||[];
+  sF="all";
+  renderStudent();
+}
+
+function lessonCardsHtml(list){
+  if(!list.length){
+    return searchQ||onlyBm
+      ?`<div class="empty"><span class="ico">🔍</span><h3>No matching lessons</h3><p>Try a different search word or clear filters.</p></div>`
+      :`<div class="empty"><span class="ico">🎈</span><h3>No recordings yet</h3><p>New recordings appear here after your teacher publishes them.</p></div>`;
+  }
+  const bms=getBms();
+  return list.map(x=>{
+    const ex=x.status==="expired";
+    const saved=bms.includes(x.id);
+    const pos=getPos(x.bunny_video_id);
+    const cName=cname(x.class_id)||"Class";
+    const thumb=thumbOf(x.class_id);
+    const btnLabel=ex?"Expired":(pos>10?`Resume`:`Watch`);
+    return`
+      <article class="lcard" style="--cc:${col(x.class_id)}">
+        <div class="lthumb ${thumb?"has-img":""}" ${ex?"":`data-watch="${esc(x.bunny_video_id)}" data-t="${esc(x.title)}"`}>
+          ${thumb?`<img class="lthumb-img" src="${thumb}" alt="${esc(cName)}" loading="lazy" onerror="this.remove();this.parentElement.classList.remove('has-img')">`:""}
+          <span class="thumb-badge">${esc(cName)}</span>
+          <button type="button" class="bm-btn ${saved?"saved":""}" data-bm="${esc(x.id)}" aria-label="Bookmark">${saved?"★":"☆"}</button>
+          <div class="play-circle">${ex?"⏳":"▶"}</div>
+        </div>
+        <div class="lbody">
+          <h3>${esc(x.title)}</h3>
+          <div class="lmeta">
+            <span>📅 ${esc(full(x.recorded_at))}${x.duration_minutes?" • "+x.duration_minutes+" min":""}</span>
+          </div>
+          <div class="lmeta">
+            ${expiryBadge(x)}
+            ${!ex&&pos>10?`<span class="resume-pill">↺ Resume from ${fmtTime(pos)}</span>`:""}
+          </div>
+          <div class="lfoot">
+            ${ex
+              ?`<button class="btn" disabled>Expired</button>`
+              :`<button class="btn" data-watch="${esc(x.bunny_video_id)}" data-t="${esc(x.title)}">▶ ${btnLabel}</button>`
+            }
+          </div>
+        </div>
+      </article>`;
+  }).join("");
+}
+
+function renderStudent(){
+  document.querySelectorAll("[data-stab]").forEach(b=>b.classList.toggle("on",b.dataset.stab===sTab));
+  const sttBtn=$("stuTabsToggle"),sttCur=$("stuTabsCurrent");
+  if(sttBtn&&sttCur){
+    sttBtn.dataset.active=sTab;
+    const labels={grade:"📚 My Grade",maths:"🧮 Math Paper Discussion",free:"🎁 Free Seminar"};
+    const raw=labels[sTab]||labels.grade;
+    sttCur.textContent=lang==="si"?conv(raw):raw;
+  }
+  const bmBtn=$("bmFilterBtn"),bmBar=$("bmActiveBar");
+  bmBtn.classList.toggle("on",onlyBm);
+  bmBtn.setAttribute("aria-pressed",String(onlyBm));
+  const bmStar=bmBtn.querySelector(".bm-star");
+  if(bmStar)bmStar.textContent=onlyBm?"★":"☆";
+  if(bmBar)bmBar.classList.toggle("hidden",!onlyBm);
+  const ms=$("mobSub");if(ms)ms.textContent=$("stuSub").textContent;
+
+  const gradeClasses=classes.filter(c=>!c.access_type||c.access_type==="grade");
+  const mathsClasses=classes.filter(c=>c.access_type==="approved_all");
+  const freeClasses=classes.filter(c=>c.access_type==="free");
+  const bms=getBms();
+
+  const applyFilters=arr=>{
+    const q=searchQ.trim().toLowerCase();
+    return arr.filter(x=>{
+      if(onlyBm&&!bms.includes(x.id))return false;
+      if(!q)return true;
+      const hay=[x.title,cname(x.class_id)||"",full(x.recorded_at),(x.recorded_at||"").slice(0,10)].join(" ").toLowerCase();
+      return hay.includes(q);
+    });
+  };
+
+  if(sTab==="free"){
+    $("stuSub").textContent="Free Seminars are open to all students.";{const ms=$("mobSub");if(ms)ms.textContent=$("stuSub").textContent;}
+    $("sChips").innerHTML="";
+    $("sList").innerHTML=lessonCardsHtml(applyFilters(recs.filter(x=>freeClasses.some(c=>c.id===x.class_id))));
+    return;
+  }
+
+  if(!me.approved){
+    const label=sTab==="maths"?"Math Paper Discussion":(gradeClasses.length?gradeClasses.map(c=>c.name).join(", "):"your grade");
+    $("stuSub").textContent=sTab==="maths"?"Approval is required for Math Paper Discussion.":"Approval is required for grade recordings.";
+    $("sChips").innerHTML="";
+    $("sList").innerHTML=`<div class="empty"><span class="ico">🔒</span><h3>Waiting for approval</h3><p>Once your account is approved, recordings for <strong>${esc(label)}</strong> will appear here.</p><button id="recheck" class="btn pri">Check again</button></div>`;
+    return;
+  }
+
+  if(sTab==="maths"){
+    const hasMaths=mathsClasses.some(c=>enrolls.some(e=>e.class_id===c.id));
+    if(!hasMaths){
+      $("stuSub").textContent="Approval is required for Math Paper Discussion.";
+      $("sChips").innerHTML="";
+      $("sList").innerHTML=`<div class="empty"><span class="ico">🧮</span><h3>Not enabled yet</h3><p>Ask your teacher to tick Math Paper Discussion for your account.</p><button id="recheck" class="btn pri">Check again</button></div>`;
+      return;
+    }
+    $("stuSub").textContent="Recordings for Math Paper Discussion.";{const ms=$("mobSub");if(ms)ms.textContent=$("stuSub").textContent;}
+    $("sChips").innerHTML="";
+    $("sList").innerHTML=lessonCardsHtml(applyFilters(recs.filter(x=>mathsClasses.some(c=>c.id===x.class_id))));
+    return;
+  }
+
+  if(!gradeClasses.length){
+    $("stuSub").textContent="Your account is approved.";
+    $("sChips").innerHTML="";
+    $("sList").innerHTML=`<div class="empty"><span class="ico">🎒</span><h3>No grade assigned yet</h3><p>Please ask your teacher to tick your grade. Once she does, your class recordings show up here.</p><button id="recheck" class="btn pri">Check again</button></div>`;
+    return;
+  }
+
+  $("stuSub").textContent="Recordings for "+gradeClasses.map(c=>c.name).join(" and ");{const ms=$("mobSub");if(ms)ms.textContent=$("stuSub").textContent;}
+  const gradeRecs=recs.filter(x=>gradeClasses.some(c=>c.id===x.class_id));
+  $("sChips").innerHTML=gradeClasses.length>1
+    ?[["all","All grades"],...gradeClasses.map(c=>[c.id,c.name])].map(([id,n])=>`<button class="chip ${sF===id?"on":""}" data-f="${esc(id)}">${esc(n)}</button>`).join("")
+    :"";
+  $("sList").innerHTML=lessonCardsHtml(applyFilters(gradeRecs.filter(x=>sF==="all"||x.class_id===sF)));
+}
+
+$("stuTabs").onclick=e=>{
+  const b=e.target.closest("[data-stab]");
+  if(b){
+    sTab=b.dataset.stab;sF="all";
+    const wrap=$("stuTabsWrap"),tog=$("stuTabsToggle");
+    if(wrap&&tog){wrap.classList.remove("open");tog.setAttribute("aria-expanded","false")}
+    renderStudent();
+  }
+};
+const _stt=$("stuTabsToggle");
+if(_stt)_stt.onclick=()=>{
+  const wrap=$("stuTabsWrap"),open=wrap.classList.toggle("open");
+  _stt.setAttribute("aria-expanded",String(open));
+};
+const _nm=$("navMenuBtn"),_nw=$("navWho");
+if(_nm&&_nw){
+  _nm.onclick=()=>{
+    const open=_nw.classList.toggle("open");
+    _nm.setAttribute("aria-expanded",String(open));
+  };
+  _nw.addEventListener("click",e=>{
+    if(e.target.closest("a, [data-open-phys], #out")){
+      _nw.classList.remove("open");
+      _nm.setAttribute("aria-expanded","false");
+    }
+  });
+}
+$("sChips").onclick=e=>{const b=e.target.closest("[data-f]");if(b){sF=b.dataset.f;renderStudent()}};
+$("stuSearch").oninput=e=>{searchQ=e.target.value;renderStudent()};
+$("bmFilterBtn").onclick=()=>{onlyBm=!onlyBm;renderStudent()};
+const _bmb=$("bmActiveBar");if(_bmb)_bmb.onclick=()=>{onlyBm=false;renderStudent()};
+$("sList").onclick=e=>{
+  const bm=e.target.closest("[data-bm]");
+  if(bm){e.stopPropagation();return toggleBm(bm.dataset.bm)}
+  const w=e.target.closest("[data-watch]");
+  if(w)return play(w.dataset.watch,w.dataset.t);
+  if(e.target.closest("#recheck"))load();
+};
+
+/* Admin View */
+async function loadAdmin(){
+  const[c,r,s,n]=await Promise.all([
+    db.from("classes").select("*").order("name"),
+    db.from("recordings").select("*").order("recorded_at",{ascending:false}),
+    db.from("students").select("*").order("created_at",{ascending:false}),
+    db.from("enrollments").select("*")
+  ]);
+  classes=c.data||[];recs=r.data||[];students=s.data||[];enrolls=n.data||[];
+  renderAdmin();
+}
+function renderAdmin(){
+  const stu=students.filter(s=>s.role!=="admin"),pending=stu.filter(s=>!s.approved);
+  $("nDraft").textContent=recs.filter(r=>r.status==="draft").length;
+  $("nPub").textContent=recs.filter(r=>r.status==="published").length;
+  $("nStu").textContent=stu.length;
+  $("nNeed").textContent=pending.length;
+  $("needCard").classList.toggle("alert",pending.length>0);
+  renderRecs();renderStus(stu,pending);
+}
+function renderRecs(){
+  $("aChips").innerHTML=[["all","All"],["draft","Drafts"],["published","Published"],["unassigned","Unassigned"]]
+    .map(([k,n])=>`<button class="chip ${aF===k?"on":""}" data-f="${k}">${n}</button>`).join("");
+  const list=recs.filter(r=>aF==="all"||(aF==="unassigned"?!r.class_id:r.status===aF));
+  $("recList").innerHTML=list.length?list.map(x=>{
+    const pub=x.status==="published";
+    const opts=`<option value="">Unassigned</option>`+classes.map(c=>`<option value="${esc(c.id)}" ${c.id===x.class_id?"selected":""}>${esc(c.access_type==="approved_all"?"Math Paper Discussion":c.name)}</option>`).join("");
+    return`<article class="rec" style="--cc:${col(x.class_id)}">
+      <div class="tile">${tile(x.recorded_at)}</div>
+      <div>
+        <input class="ttl" data-rename="${esc(x.id)}" value="${esc(x.title)}" aria-label="Recording title">
+        <div class="meta">
+          <span class="st ${esc(x.status)}">${esc(x.status)}</span>
+          ${x.class_id?"":`<span class="st none">Unassigned</span>`}
+          ${expiryBadge(x)}
+          <span>${esc(full(x.recorded_at))}</span>
+        </div>
+      </div>
+      <div class="acts">
+        <select data-assign="${esc(x.id)}" aria-label="Grade or seminar">${opts}</select>
+        <button class="btn ghost sm" data-watch="${esc(x.bunny_video_id)}" data-t="${esc(x.title)}">Preview</button>
+        <button class="btn ${pub?"ghost":"go"} sm" data-toggle="${esc(x.id)}">${pub?"Unpublish":"Publish"}</button>
+        <button class="btn del sm" data-del="${esc(x.id)}">Delete</button>
+      </div>
+    </article>`;
+  }).join(""):`<div class="empty"><span class="ico">📭</span><h3>Nothing here yet.</h3></div>`;
+}
+function renderStus(stu,pending){
+  const gradeClasses=classes.filter(c=>!c.access_type||c.access_type==="grade");
+  const mathsClasses=classes.filter(c=>c.access_type==="approved_all");
+  const assignClasses=[...gradeClasses,...mathsClasses];
+  const sorted=[...pending,...stu.filter(s=>s.approved)];
+  $("stuAdminList").innerHTML=sorted.length?sorted.map(s=>{
+    const mine=enrolls.filter(e=>e.student_id===s.id);
+    const chips=assignClasses.map(c=>{
+      const on=mine.some(e=>e.class_id===c.id);
+      const isMaths=c.access_type==="approved_all";
+      const label=isMaths?"Math Paper Discussion":c.name;
+      return`<label class="chip ${isMaths?"maths-chip":""} ${on?"on":""}"><input type="checkbox" data-sid="${esc(s.id)}" data-cid="${esc(c.id)}" data-ismaths="${isMaths?"1":""}" ${on?"checked":""}>${esc(label)}</label>`;
+    }).join("");
+    const badge=s.approved?`<span class="st published">Approved</span>`:`<span class="st draft">Waiting approval</span>`;
+    const btn=s.approved
+      ?`<button class="btn ghost sm" data-approve="${esc(s.id)}" data-next="false">Remove approval</button>`
+      :`<button class="btn go sm" data-approve="${esc(s.id)}" data-next="true">Approve</button>`;
+    const phoneHtml=s.phone?` • <a href="tel:${esc(s.phone.replace(/\s+/g,""))}">${esc(s.phone)}</a>`:"";
+    return`<article class="srow ${s.approved?"":"pending"}">
+      <div><b>${esc(s.full_name||"Unnamed student")}</b> ${badge}<div class="meta">${esc(s.email)}${phoneHtml}</div></div>
+      <div class="s-actions"><div class="chips">${chips}</div>${btn}</div>
+    </article>`;
+  }).join(""):`<div class="empty"><span class="ico">👧</span><h3>No students yet.</h3><p>They can create their own account on the login page.</p></div>`;
+}
+const rec=id=>recs.find(r=>r.id===id);
+$("aChips").onclick=e=>{const b=e.target.closest("[data-f]");if(b){aF=b.dataset.f;renderRecs()}};
+$("recList").onclick=async e=>{
+  const w=e.target.closest("[data-watch]");if(w)return play(w.dataset.watch,w.dataset.t);
+  const t=e.target.closest("[data-toggle]");
+  if(t){const r=rec(t.dataset.toggle),next=r.status==="published"?"draft":"published";
+    const{error}=await db.from("recordings").update({status:next}).eq("id",r.id);if(error)return toast(error.message,true);
+    r.status=next;renderAdmin();return toast(next==="published"?"Published":"Moved back to drafts")}
+  const d=e.target.closest("[data-del]");
+  if(d&&confirm("Remove this recording from the site list?")){const{error}=await db.from("recordings").delete().eq("id",d.dataset.del);if(error)return toast(error.message,true);
+    recs=recs.filter(r=>r.id!==d.dataset.del);renderAdmin();toast("Recording removed")}
+};
+$("recList").onchange=async e=>{
+  const n=e.target.dataset.rename,a=e.target.dataset.assign;
+  if(n){const v=e.target.value.trim();if(!v)return;const{error}=await db.from("recordings").update({title:v}).eq("id",n);if(error)return toast(error.message,true);rec(n).title=v;toast("Title updated")}
+  if(a){const v=e.target.value||null;const{error}=await db.from("recordings").update({class_id:v}).eq("id",a);if(error)return toast(error.message,true);rec(a).class_id=v;renderAdmin();toast("Updated")}
+};
+$("stuAdminList").onclick=async e=>{
+  const b=e.target.closest("[data-approve]");if(!b)return;
+  const sid=b.dataset.approve,next=b.dataset.next==="true";
+  const{error}=await db.from("students").update({approved:next}).eq("id",sid);
+  if(error)return toast(error.message,true);
+  const s=students.find(x=>x.id===sid);if(s)s.approved=next;
+  renderAdmin();toast(next?"Student approved!":"Approval removed");
+};
+$("stuAdminList").onchange=async e=>{
+  const c=e.target;if(!c.dataset.sid)return;const sid=c.dataset.sid,cid=c.dataset.cid;
+  const isMaths=c.dataset.ismaths==="1";
+  if(c.checked){const{data,error}=await db.from("enrollments").insert({student_id:sid,class_id:cid}).select().single();
+    if(error){c.checked=false;return toast(error.message,true)}enrolls.push(data);toast(isMaths?"Added to Math Paper Discussion":"Student added to grade")}
+  else{const{error}=await db.from("enrollments").delete().eq("student_id",sid).eq("class_id",cid);
+    if(error){c.checked=true;return toast(error.message,true)}enrolls=enrolls.filter(x=>!(x.student_id===sid&&x.class_id===cid));toast(isMaths?"Removed from Math Paper Discussion":"Student removed from grade")}
+  renderAdmin();
+};
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));
+  $("recPanel").classList.toggle("hidden",b.dataset.tab!=="rec");
+  $("stuPanel").classList.toggle("hidden",b.dataset.tab!=="stu");
+});
+$("refresh").onclick=async()=>{await loadAdmin();toast("Refreshed")};
+
+(async()=>{const{data:{session}}=await db.auth.getSession();if(session&&session.user){user=session.user;load()}else show("auth")})();
+</script>
+<script>
+/* Seasonal snow: Nov 25 to Jan 10, with on/off toggle */
+(()=>{const d=new Date(),mo=d.getMonth(),dy=d.getDate(),btn=document.getElementById("snowBtn");
+if(!(mo===11||(mo===10&&dy>=25)||(mo===0&&dy<=10))||matchMedia("(prefers-reduced-motion: reduce)").matches){btn.remove();return}
+let on=true;try{on=localStorage.getItem("snow")!=="off"}catch(e){}
+const c=document.createElement("canvas");c.id="snow";document.body.appendChild(c);
+const x=c.getContext("2d");let w,h;const fit=()=>{w=c.width=innerWidth;h=c.height=innerHeight};fit();addEventListener("resize",fit);
+const f=[];for(let i=0;i<(innerWidth<640?42:85);i++)f.push({x:Math.random()*w,y:Math.random()*h,r:2+Math.random()*4,v:.5+Math.random()*1.2,p:Math.random()*6.28,g:Math.random()<.25});
+const paint=()=>{btn.setAttribute("aria-pressed",on);btn.classList.toggle("off",!on)};paint();
+btn.onclick=()=>{on=!on;paint();try{localStorage.setItem("snow",on?"on":"off")}catch(e){}};
+let t=0;(function tick(){x.clearRect(0,0,w,h);
+if(on){t+=.01;for(const s of f){s.y+=s.v;s.x+=Math.sin(t+s.p)*.6;if(s.y>h+8){s.y=-8;s.x=Math.random()*w}
+if(s.g){x.font=s.r*4+"px sans-serif";x.fillStyle="#8fb2ff";x.fillText("❄",s.x,s.y)}
+else{x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fillStyle="rgba(255,255,255,.9)";x.fill()}}}
+requestAnimationFrame(tick)})()})();
+</script>
+</body>
+</html>
