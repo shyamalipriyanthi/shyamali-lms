@@ -1139,75 +1139,210 @@ html.dark .song-kicker{color:var(--sun)}
 }
 
 
-/* Admin Short Recordings (< 5 min) */
-.st.short{background:#ffe6e6;color:#a02626}
-html.dark .st.short{background:#3a1d24;color:#ffb4b4}
-.chip.warn.on{background:var(--bad);border-color:var(--bad);color:#fff}
-.short-bar{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  background:#fff4f4;border:2px solid #fecaca;border-radius:16px;
-  padding:11px 16px;margin-bottom:12px;font-size:13.5px;color:#7f1d1d;font-weight:600;
+/* --- Updated Mobile-First Parent-Friendly Navigation & Admin --- */
+.stu-tabs-wrap{
+  margin-bottom:14px;
 }
-html.dark .short-bar{background:#331a20;border-color:#69303c;color:#ffd0d0}
-.stat.short-alert{background:#fff0f0;border-color:#fca5a5}
-html.dark .stat.short-alert{background:#361c22;border-color:#7f2938}
-
-
-/* Mobile slim 1-row navbar + collapsible menu (Option 1) */
-.mob-menu-btn{
+.stu-tabs-label{
   display:none;
-  width:42px;height:42px;border-radius:50%;
-  border:2px solid var(--line);
-  background:var(--lavender);color:var(--ink);
-  font-size:20px;font-weight:800;
-  align-items:center;justify-content:center;
-  cursor:pointer;flex:none;
-  transition:transform .15s,background .15s;
+  font-size:12.5px;
+  font-weight:800;
+  color:var(--mut);
+  text-transform:uppercase;
+  letter-spacing:.4px;
+  margin:0 0 8px 6px;
 }
-.mob-menu-btn:active{transform:scale(.94)}
-@media(max-width:760px){
-  .bar-wrap{padding:8px 10px 4px}
+.tabs .t .t-end{
+  margin-left:auto;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.tabs .t .t-check{
+  display:none;
+  font-size:13px;
+  opacity:.95;
+}
+.tabs .t.on .t-check{
+  display:inline;
+}
+
+/* Admin checkbox distinct accent for Math Paper Discussion */
+.chip.maths-chip{
+  border-color:color-mix(in srgb,var(--maths) 45%,var(--line));
+}
+.chip.maths-chip.on{
+  background:var(--maths);
+  border-color:var(--maths);
+  color:#fff;
+}
+.chip.maths-chip input{
+  accent-color:var(--maths);
+}
+
+/* Mobile-first polish for parents on phones */
+@media(max-width:640px){
+  body{font-size:15px}
+  .wrap{padding:14px 12px 104px}
+  .bar-wrap{padding:8px 10px 2px}
   .bar{
     border-radius:20px;
-    padding:7px 10px 10px 12px;
-    flex-wrap:wrap;
-    overflow:visible;
+    padding:8px 10px;
+    gap:8px;
   }
-  .bar::after{border-radius:0 0 20px 20px}
-  .brand{flex:1;min-width:0;gap:9px}
-  .brand .mark{width:38px;height:38px}
-  .brand small{display:none}
-  .nav-sig-wrap{height:40px;padding:0 6px}
-  .nav-sig{height:88px;margin:0 -26px}
-  .mob-menu-btn{display:inline-flex}
-  .bar .who{
-    display:none;
+  .brand{gap:8px}
+  .brand .mark{width:36px;height:36px;border-radius:12px}
+  .nav-sig-wrap{height:40px;padding:0 8px}
+  .nav-sig{height:92px;margin:0 -26px}
+  .brand small{font-size:11px}
+  .who{
     width:100%;
+    justify-content:space-between;
+    gap:6px;
+    padding-top:6px;
+    border-top:1px solid var(--line);
+  }
+  .who .phys-btn,.who .lab-nav-btn{
+    flex:1 1 auto;
+    padding:7px 10px;
+    font-size:12.5px;
+    white-space:nowrap;
+  }
+  .who-name{display:none}
+  .who #out{padding:6px 12px;font-size:12.5px}
+  .who .lang button{padding:4px 9px;font-size:12px}
+  .who .icon-btn{width:34px;height:34px;font-size:15px}
+
+  .welcome-banner{
+    padding:16px 14px;
+    border-radius:20px;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .welcome-banner::before{width:6px}
+  .welcome-text h2{font-size:22px}
+  .welcome-text .sub{font-size:14px}
+  .welcome-art{display:none}
+
+  .lab-banner{
+    padding:14px 14px;
+    border-radius:20px;
+    gap:12px;
+    margin-bottom:16px;
+  }
+  .lab-banner-ico{width:46px;height:46px;font-size:23px;border-radius:14px}
+  .lab-banner-copy h3{font-size:18px}
+  .lab-banner-copy p{font-size:13px}
+  .lab-banner-btn{width:100%;text-align:center;padding:10px 16px;font-size:14px}
+
+  /* Clear, big, full-width class selector buttons for parents */
+  .stu-tabs-wrap{
+    background:var(--card);
+    border:2px solid var(--line);
+    border-radius:22px;
+    padding:12px;
+    box-shadow:var(--shadow);
+    margin-bottom:14px;
+  }
+  .stu-tabs-label{display:block}
+  #stuTabs{
     flex-direction:column;
     align-items:stretch;
-    gap:10px;
-    margin-top:8px;
-    padding-top:12px;
-    border-top:1.5px solid var(--line);
+    gap:8px;
+    margin-bottom:0;
   }
-  .bar.menu-open .who{display:flex}
-  .bar .who .phys-btn,
-  .bar .who .lab-nav-btn,
-  .bar .who #out{
+  #stuTabs .t{
     width:100%;
+    min-height:50px;
+    padding:11px 16px;
+    border-radius:15px;
+    font-size:15.5px;
+    justify-content:flex-start;
+    text-align:left;
+    gap:10px;
+  }
+  #stuTabs .t:hover{transform:none}
+  #stuTabs .t.on{
+    transform:none;
+    box-shadow:0 4px 14px rgba(121,82,217,.22);
+  }
+  #stuTabs .dot{
+    font-size:11.5px;
+    padding:3px 9px;
+  }
+
+  /* Clean stacked search + bookmark bar */
+  .toolbar{
+    flex-direction:column;
+    align-items:stretch;
+    gap:9px;
+    margin-bottom:14px;
+  }
+  .search-box{
+    flex:none;
+    width:100%;
+  }
+  .search-box input{
+    font-size:16px;
+    min-height:48px;
+    padding:11px 14px 11px 42px;
+    border-radius:15px;
+  }
+  .search-box span{left:14px;font-size:16px}
+  #bmFilterBtn{
+    width:100%;
+    min-height:46px;
     justify-content:center;
-    padding:10px 14px;
+    font-size:15px;
+    border-radius:15px;
   }
-  .bar .who .mob-row{
-    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  #sChips{
+    width:100%;
+    justify-content:stretch;
   }
-  .bar .who .who-name{
-    max-width:none;text-align:center;font-size:14px;
+  #sChips .chip{
+    flex:1 1 auto;
+    justify-content:center;
+    min-height:42px;
   }
-  .wrap{padding:16px 14px 96px}
-}
-@media(min-width:761px){
-  .bar .who .mob-row{display:contents}
+
+  /* Bigger, easier-to-tap lesson cards */
+  .lesson-grid{
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+  .lcard{border-radius:20px}
+  .lbody{padding:14px 14px 15px}
+  .lbody h3{font-size:17px;line-height:1.35}
+  .lfoot .btn{min-height:48px;font-size:15.5px}
+  .bm-btn{width:40px;height:40px;font-size:20px}
+
+  /* Admin student checkboxes neatly arranged in 2x2 grid on phones */
+  .srow{padding:14px}
+  .s-actions{width:100%;flex-direction:column;align-items:stretch;gap:10px}
+  .s-actions .chips{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    width:100%;
+  }
+  .s-actions .chips .chip{
+    justify-content:flex-start;
+    padding:9px 11px;
+    font-size:13px;
+    border-radius:12px;
+  }
+  .s-actions .btn{width:100%;min-height:44px}
+
+  /* Keep floating buttons tidy and out of the way */
+  .wa-btn{right:14px;bottom:14px;width:52px;height:52px;padding:0;justify-content:center}
+  .snowbtn{left:14px;bottom:14px;width:44px;height:44px}
+
+  /* Video modal comfortable on phones */
+  .modal{padding:10px}
+  .mhead{padding:11px 13px;font-size:14.5px}
+  .mfoot{padding:10px 12px;gap:8px}
+  .mfoot-group{width:100%;justify-content:space-between}
 }
 
 </style>
@@ -1241,7 +1376,7 @@ html.dark .stat.short-alert{background:#361c22;border-color:#7f2938}
 
   <div class="auth-headline">
     <h1>Learn happily with <span>Shyamali Teacher</span></h1>
-    <p>Watch your missed classes, Maths Seminars, and Free Seminars anytime on your phone or laptop.</p>
+    <p>Watch your missed classes, Math Paper Discussion, and Free Seminars anytime on your phone or laptop.</p>
   </div>
 
   <div class="auth-grid">
@@ -1308,7 +1443,7 @@ html.dark .stat.short-alert{background:#361c22;border-color:#7f2938}
         <div class="fld"><label for="upEmail">Email</label><input id="upEmail" type="email" required autocomplete="email"></div>
         <div class="fld"><label for="upPass">Password (6 or more characters)</label><input id="upPass" type="password" minlength="6" required autocomplete="new-password"></div>
         <button id="upBtn" class="btn pri wide">Create account</button>
-        <p class="hint">You can watch Free Seminars right away. Grade and Maths Seminar recordings need approval.</p>
+        <p class="hint">You can watch Free Seminars right away. Grade and Math Paper Discussion recordings need approval.</p>
         <p class="swap">Already have an account? <button type="button" class="link" data-mode="in">Login</button></p>
       </form>
 
@@ -1335,21 +1470,16 @@ html.dark .stat.short-alert{background:#361c22;border-color:#7f2938}
           <small>Class recordings</small>
         </div>
       </div>
-      <button type="button" id="mobMenuBtn" class="mob-menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
-      <div class="who" id="navMenu">
+      <div class="who">
         <button type="button" class="btn phys-btn sm" data-open-phys>🏫 Physical • <span class="sipsara-red">SIPSARA</span></button>
         <a class="btn lab-nav-btn sm" href="https://shyamalipriyanthi.github.io/pratical-lab/" target="_blank" rel="noopener">🧪 Practical Lab</a>
-        <div class="mob-row">
-          <div class="lang" role="group" aria-label="Language">
-            <button data-lang="si">සිංහල</button>
-            <button data-lang="en">English</button>
-          </div>
-          <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode" title="Dark mode">🌙</button>
+        <div class="lang" role="group" aria-label="Language">
+          <button data-lang="si">සිංහල</button>
+          <button data-lang="en">English</button>
         </div>
-        <div class="mob-row">
-          <span id="teacherTag" class="st published hidden">Teacher</span>
-          <span id="who" class="who-name"></span>
-        </div>
+        <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode" title="Dark mode">🌙</button>
+        <span id="teacherTag" class="st published hidden">Teacher</span>
+        <span id="who" class="who-name"></span>
         <button id="out" class="btn ghost sm">Log out</button>
       </div>
     </header>
@@ -1388,10 +1518,13 @@ html.dark .stat.short-alert{background:#361c22;border-color:#7f2938}
       <span class="lab-banner-btn">Open Practical Lab →</span>
     </a>
 
-    <div class="tabs" id="stuTabs">
-      <button class="t on" data-stab="grade">📚 My Grade</button>
-      <button class="t" data-stab="maths">🧮 Maths Seminar</button>
-      <button class="t" data-stab="free">🎁 Free Seminar <span class="dot">Free</span></button>
+    <div class="stu-tabs-wrap">
+      <div class="stu-tabs-label">Select a class to watch</div>
+      <div class="tabs" id="stuTabs">
+        <button class="t on" data-stab="grade"><span>📚</span><span>My Grade</span><span class="t-end"><span class="t-check">✓</span></span></button>
+        <button class="t" data-stab="maths"><span>🧮</span><span>Math Paper Discussion</span><span class="t-end"><span class="t-check">✓</span></span></button>
+        <button class="t" data-stab="free"><span>🎁</span><span>Free Seminar</span><span class="t-end"><span class="dot">Free</span><span class="t-check">✓</span></span></button>
+      </div>
     </div>
 
     <div class="toolbar">
@@ -1413,7 +1546,6 @@ html.dark .stat.short-alert{background:#361c22;border-color:#7f2938}
       <div class="stat" style="--sc:var(--teal)"><b id="nPub">0</b><span>Published</span></div>
       <div class="stat" style="--sc:var(--sky)"><b id="nStu">0</b><span>Students</span></div>
       <div id="needCard" class="stat" style="--sc:var(--pink)"><b id="nNeed">0</b><span>Waiting approval</span></div>
-      <div id="shortCard" class="stat" style="--sc:var(--bad);cursor:pointer" title="Click to review short recordings"><b id="nShort">0</b><span>Short (&lt; 5 min)</span></div>
     </div>
 
     <div class="tabs">
@@ -1424,12 +1556,11 @@ html.dark .stat.short-alert{background:#361c22;border-color:#7f2938}
 
     <section id="recPanel">
       <div id="aChips" class="chips" style="margin-bottom:14px"></div>
-      <div id="shortBar" class="short-bar hidden"></div>
       <div id="recList" class="list"></div>
     </section>
 
     <section id="stuPanel" class="hidden">
-      <div class="note">Students pick their own grade when signing up. Click <strong>Approve</strong> to unlock their Grade recordings and <strong>Maths Seminar</strong>. Free Seminars are open to everyone automatically.</div>
+      <div class="note">Students pick their own grade when signing up. Click <strong>Approve</strong> to let them in, then tick their <strong>Grade</strong> and/or <strong>Math Paper Discussion</strong>. Free Seminars are open to everyone automatically.</div>
       <div id="stuAdminList" class="list"></div>
     </section>
   </main>
@@ -1529,7 +1660,7 @@ html.dark .stat.short-alert{background:#361c22;border-color:#7f2938}
       </div>
       <div class="footer-sig"><img src="shyamali-text.png" alt="ශ්‍යාමලී පියන්ති" onerror="this.parentElement.style.display='none'"></div>
       <p class="f-about">
-        A cheerful and safe online learning platform for Grade 3, Grade 4, and Grade 5 students—watch class recordings, Maths Seminars, and Free Seminars anytime, anywhere.
+        A cheerful and safe online learning platform for Grade 3, Grade 4, and Grade 5 students—watch class recordings, Math Paper Discussion, and Free Seminars anytime, anywhere.
       </p>
     </div>
 
@@ -1633,20 +1764,25 @@ const SI={
 "Student's full name":"ශිෂ්‍යයාගේ සම්පූර්ණ නම","Grade":"ශ්‍රේණිය","Select your grade…":"ඔබේ ශ්‍රේණිය තෝරන්න…","your grade":"ඔබේ ශ්‍රේණිය",
 "Mobile number (WhatsApp)":"දුරකථන අංකය (WhatsApp)","Please enter a valid mobile number.":"කරුණාකර නිවැරදි දුරකථන අංකයක් ඇතුළත් කරන්න.",
 "Password (6 or more characters)":"මුරපදය (අකුරු 6ක් හෝ ඊට වැඩි)",
-"You can watch Free Seminars right away. Grade and Maths Seminar recordings need approval.":"Free Seminar වහාම නරඹන්න පුළුවන්. ශ්‍රේණි සහ ගණිත Seminar recordings සඳහා අනුමැතිය අවශ්‍යයි.",
+"Select a class to watch":"නරඹන්න අවශ්‍ය පන්තිය තෝරන්න",
+"My Grade":"මගේ ශ්‍රේණිය",
+"Math Paper Discussion":"ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡාව",
+"Maths Seminar":"ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡාව",
+"Free Seminar":"Free Seminar",
+"You can watch Free Seminars right away. Grade and Math Paper Discussion recordings need approval.":"Free Seminar වහාම නරඹන්න පුළුවන්. ශ්‍රේණි සහ ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡාව සඳහා අනුමැතිය අවශ්‍යයි.",
 "Logging in…":"ඇතුල් වෙමින්…","Creating account…":"ගිණුම හදමින්…","Wrong email or password.":"ඊමේල් එක හෝ මුරපදය වැරදියි.",
 "Confirm your email first. Check your inbox for the link.":"මුලින්ම ඊමේල් එක confirm කරන්න. inbox එකේ link එක බලන්න.",
 "This email already has an account. Use Login.":"මේ ඊමේල් එකට දැනටමත් ගිණුමක් තියෙනවා. ඇතුල් වන්න.",
 "Password must be at least 6 characters.":"මුරපදයේ අකුරු 6ක් වත් තියෙන්න ඕනේ.","Please select your grade.":"කරුණාකර ඔබේ ශ්‍රේණිය තෝරන්න.",
 "Account created! Log in to watch Free Seminars or wait for approval.":"ගිණුම හැදුවා! Free Seminar නරඹන්න ඇතුල් වෙන්න, නැත්නම් අනුමැතිය එනකම් ඉන්න.",
-"Welcome":"සාදරයෙන් පිළිගනිමු","📚 My Grade":"📚 මගේ ශ්‍රේණිය","🧮 Maths Seminar":"🧮 ගණිත Seminar","Free":"නොමිලේ",
+"Welcome":"සාදරයෙන් පිළිගනිමු","📚 My Grade":"📚 මගේ ශ්‍රේණිය","🧮 Math Paper Discussion":"🧮 ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡාව","🧮 Maths Seminar":"🧮 ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡාව","Free":"නොමිලේ",
 "Free Seminars are open to all students.":"Free Seminar සියලුම ශිෂ්‍යයන්ට විවෘතයි.",
-"Approval is required for Maths Seminar.":"ගණිත Seminar සඳහා අනුමැතිය අවශ්‍යයි.",
+"Approval is required for Math Paper Discussion.":"ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡාව සඳහා අනුමැතිය අවශ්‍යයි.",
 "Approval is required for grade recordings.":"ශ්‍රේණි recordings සඳහා අනුමැතිය අවශ්‍යයි.",
 "Waiting for approval":"අනුමැතිය එනතුරු ඉන්න",
 "Check again":"නැවත බලන්න","No grade assigned yet":"ශ්‍රේණියක් තවම නැහැ","Your account is approved.":"ඔබේ ගිණුම අනුමත කරලා.",
 "Please ask your teacher to tick your grade. Once she does, your class recordings show up here.":"ඔබේ ශ්‍රේණිය tick කරන්න කියලා ටීචර්ට කියන්න. ඉන්පසු ඔබේ පන්ති recordings මෙතන පෙනෙයි.",
-"Recordings for Maths Seminar.":"ගණිත Seminar recordings.","All grades":"සියලු ශ්‍රේණි","Loading recordings…":"Recordings load වෙමින්…",
+"Recordings for Math Paper Discussion.":"ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡා recordings.","All grades":"සියලු ශ්‍රේණි","Loading recordings…":"Recordings load වෙමින්…",
 "No recordings yet":"Recordings තවම නැහැ","New recordings appear here after your teacher publishes them.":"ටීචර් publish කළාම අලුත් recordings මෙතන පෙනෙයි.",
 "No matching lessons":"ගැළපෙන පාඩම් නැහැ","Try a different search word or clear filters.":"වෙනත් වචනයක් සොයන්න හෝ filter ඉවත් කරන්න.",
 "Watch":"නරඹන්න","Resume":"ඉදිරියට බලන්න","Expired":"කල් ඉකුත්","expired":"කල් ඉකුත්","Class":"පන්තිය","Close":"වසන්න","Class recording":"පන්ති recording",
@@ -1665,10 +1801,13 @@ const SI={
 "Grade 3 • 4 • 5 Practical Simulations":"3 • 4 • 5 ශ්‍රේණි ප්‍රායෝගික අත්හදාබැලීම්",
 "Try fun experiments and interactive simulations right in your browser!":"විනෝදජනක පරීක්ෂණ සහ අත්හදාබැලීම් දැන්ම ඔබේ බ්‍රව්සරයෙන්ම කරන්න!",
 "Open Practical Lab →":"පරීක්ෂණාගාරය විවෘත කරන්න →",
-"Short (< 5 min)":"කෙටි (< විනාඩි 5)","Short recordings removed":"කෙටි recordings ඉවත් කළා","⚠️ These recordings are shorter than 5 minutes. Preview them first before deleting.":"⚠️ මේ recordings විනාඩි 5ට වඩා කෙටියි. මකන්න කලින් Preview කරලා බලන්න.",
 "Position saved!":"වේලාව සුරැකුවා!","Added to bookmarks":"සුරැකි පාඩම් වලට එකතු කළා","Removed from bookmarks":"සුරැකි පාඩම් වලින් ඉවත් කළා",
-"Watch your missed classes, Maths Seminars, and Free Seminars anytime on your phone or laptop.":"මඟ හැරුණු පන්ති, ගණිත Seminar සහ Free Seminar ඕනෑම වෙලාවක ඔබේ දුරකථනයෙන් හෝ පරිගණකයෙන් නරඹන්න.",
-"A cheerful and safe online learning platform for Grade 3, Grade 4, and Grade 5 students—watch class recordings, Maths Seminars, and Free Seminars anytime, anywhere.":"3, 4 සහ 5 ශ්‍රේණිවල ශිෂ්‍යයන් සඳහා ආරක්ෂිත සහ සතුටුදායක Online ඉගෙනුම් අඩවිය—පන්ති recordings, ගණිත Seminar සහ Free Seminar ඕනෑම තැනක සිට නරඹන්න."
+"Watch your missed classes, Math Paper Discussion, and Free Seminars anytime on your phone or laptop.":"මඟ හැරුණු පන්ති, ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡාව සහ Free Seminar ඕනෑම වෙලාවක ඔබේ දුරකථනයෙන් හෝ පරිගණකයෙන් නරඹන්න.",
+"A cheerful and safe online learning platform for Grade 3, Grade 4, and Grade 5 students—watch class recordings, Math Paper Discussion, and Free Seminars anytime, anywhere.":"3, 4 සහ 5 ශ්‍රේණිවල ශිෂ්‍යයන් සඳහා ආරක්ෂිත සහ සතුටුදායක Online ඉගෙනුම් අඩවිය—පන්ති recordings, ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡාව සහ Free Seminar ඕනෑම තැනක සිට නරඹන්න.",
+"Ask your teacher to tick Math Paper Discussion for your account.":"ඔබේ ගිණුමට ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡාව එකතු කරන්න කියලා ටීචර්ට කියන්න.",
+"Not enabled yet":"තවම සක්‍රිය කර නැත",
+"Added to Math Paper Discussion":"ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡාවට එකතු කළා",
+"Removed from Math Paper Discussion":"ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡාවෙන් ඉවත් කළා"
 };
 const PAT=[
   [/^Hi (.+)$/,(m,n)=>"ආයුබෝවන් "+n],
@@ -1702,16 +1841,6 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("[data-lang]");if(b)setLang(b.dataset.lang);
   if(e.target.closest("[data-open-phys]")){show("physical");window.scrollTo({top:0,behavior:"smooth"});}
   if(e.target.closest("#physBack")){show(user?"app":"auth");window.scrollTo({top:0,behavior:"smooth"});}
-  const bar=document.querySelector(".bar"),mb=document.getElementById("mobMenuBtn");
-  if(bar&&mb){
-    if(e.target.closest("#mobMenuBtn")){
-      const open=bar.classList.toggle("menu-open");
-      mb.setAttribute("aria-expanded",open);mb.textContent=open?"✕":"☰";
-    }else if(bar.classList.contains("menu-open")&&(!e.target.closest(".bar")||e.target.closest("[data-open-phys],#out,.lab-nav-btn"))){
-      bar.classList.remove("menu-open");
-      mb.setAttribute("aria-expanded","false");mb.textContent="☰";
-    }
-  }
 });
 const _cf=window.confirm.bind(window);window.confirm=m=>_cf(lang==="si"?conv(m):m);
 setLang(lang);
@@ -1744,9 +1873,14 @@ const col=id=>{
 };
 const thumbOf=id=>{
   const c=clsOf(id);
-  if(!c||(c.access_type&&c.access_type!=="grade"))return null;
-  const n=+((/\d+/.exec(c.name||""))||[0])[0];
-  return n===3?"grade-3.jpeg":n===4?"grade-4.jpeg":n===5?"grade-5.jpeg":null;
+  if(!c)return null;
+  if(c.access_type==="free")return"seminar.jpeg";
+  if(c.access_type==="approved_all")return"math-paper-discussion.jpeg";
+  if(!c.access_type||c.access_type==="grade"){
+    const n=+((/\d+/.exec(c.name||""))||[0])[0];
+    return n===3?"grade-3.jpeg":n===4?"grade-4.jpeg":n===5?"grade-5.jpeg":null;
+  }
+  return null;
 };
 
 /* Bookmarks (per user, localStorage) */
@@ -1887,12 +2021,14 @@ async function loadStudent(){
   $("sList").innerHTML=`<div class="empty"><span class="ico">⏳</span><h3>Loading recordings…</h3></div>`;
   const first=(me.full_name||"").split(" ")[0];
   $("hello").textContent=first?"Hi "+first:"Welcome";
-  const[c,r]=await Promise.all([
+  const[c,r,en]=await Promise.all([
     db.from("classes").select("*").order("name"),
-    db.from("recordings").select("*").order("recorded_at",{ascending:false})
+    db.from("recordings").select("*").order("recorded_at",{ascending:false}),
+    db.from("enrollments").select("class_id").eq("student_id",user.id)
   ]);
   classes=c.data||[];
   recs=(r.data||[]).filter(x=>x.status!=="draft");
+  enrolls=en.data||[];
   sF="all";
   renderStudent();
 }
@@ -1966,15 +2102,22 @@ function renderStudent(){
   }
 
   if(!me.approved){
-    const label=sTab==="maths"?"Maths Seminar":(gradeClasses.length?gradeClasses.map(c=>c.name).join(", "):"your grade");
-    $("stuSub").textContent=sTab==="maths"?"Approval is required for Maths Seminar.":"Approval is required for grade recordings.";
+    const label=sTab==="maths"?"Math Paper Discussion":(gradeClasses.length?gradeClasses.map(c=>c.name).join(", "):"your grade");
+    $("stuSub").textContent=sTab==="maths"?"Approval is required for Math Paper Discussion.":"Approval is required for grade recordings.";
     $("sChips").innerHTML="";
     $("sList").innerHTML=`<div class="empty"><span class="ico">🔒</span><h3>Waiting for approval</h3><p>Once your account is approved, recordings for <strong>${esc(label)}</strong> will appear here.</p><button id="recheck" class="btn pri">Check again</button></div>`;
     return;
   }
 
   if(sTab==="maths"){
-    $("stuSub").textContent="Recordings for Maths Seminar.";
+    const hasMaths=mathsClasses.some(c=>enrolls.some(e=>e.class_id===c.id));
+    if(!hasMaths){
+      $("stuSub").textContent="Approval is required for Math Paper Discussion.";
+      $("sChips").innerHTML="";
+      $("sList").innerHTML=`<div class="empty"><span class="ico">🧮</span><h3>Not enabled yet</h3><p>Ask your teacher to tick Math Paper Discussion for your account.</p><button id="recheck" class="btn pri">Check again</button></div>`;
+      return;
+    }
+    $("stuSub").textContent="Recordings for Math Paper Discussion.";
     $("sChips").innerHTML="";
     $("sList").innerHTML=lessonCardsHtml(applyFilters(recs.filter(x=>mathsClasses.some(c=>c.id===x.class_id))));
     return;
@@ -2018,43 +2161,22 @@ async function loadAdmin(){
   classes=c.data||[];recs=r.data||[];students=s.data||[];enrolls=n.data||[];
   renderAdmin();
 }
-const isShort=r=>r.duration_minutes!=null&&Number(r.duration_minutes)<5;
 function renderAdmin(){
   const stu=students.filter(s=>s.role!=="admin"),pending=stu.filter(s=>!s.approved);
-  const shortRecs=recs.filter(isShort);
   $("nDraft").textContent=recs.filter(r=>r.status==="draft").length;
   $("nPub").textContent=recs.filter(r=>r.status==="published").length;
   $("nStu").textContent=stu.length;
   $("nNeed").textContent=pending.length;
   $("needCard").classList.toggle("alert",pending.length>0);
-  $("nShort").textContent=shortRecs.length;
-  $("shortCard").classList.toggle("short-alert",shortRecs.length>0);
   renderRecs();renderStus(stu,pending);
 }
 function renderRecs(){
-  const shortCount=recs.filter(isShort).length;
-  $("aChips").innerHTML=[
-    ["all","All"],
-    ["draft","Drafts"],
-    ["published","Published"],
-    ["unassigned","Unassigned"],
-    ["short",shortCount?`Short (< 5 min) (${shortCount})`:"Short (< 5 min)"]
-  ].map(([k,n])=>`<button class="chip ${k==="short"?"warn":""} ${aF===k?"on":""}" data-f="${k}">${n}</button>`).join("");
-  const list=recs.filter(r=>aF==="all"||(aF==="unassigned"?!r.class_id:aF==="short"?isShort(r):r.status===aF));
-  const sb=$("shortBar");
-  if(aF==="short"&&list.length){
-    sb.classList.remove("hidden");
-    sb.innerHTML=`<span>⚠️ These recordings are shorter than 5 minutes. Preview them first before deleting.</span><button type="button" id="delAllShort" class="btn del sm">Delete all short (${list.length})</button>`;
-  }else{
-    sb.classList.add("hidden");
-    sb.innerHTML="";
-  }
+  $("aChips").innerHTML=[["all","All"],["draft","Drafts"],["published","Published"],["unassigned","Unassigned"]]
+    .map(([k,n])=>`<button class="chip ${aF===k?"on":""}" data-f="${k}">${n}</button>`).join("");
+  const list=recs.filter(r=>aF==="all"||(aF==="unassigned"?!r.class_id:r.status===aF));
   $("recList").innerHTML=list.length?list.map(x=>{
     const pub=x.status==="published";
-    const opts=`<option value="">Unassigned</option>`+classes.map(c=>`<option value="${esc(c.id)}" ${c.id===x.class_id?"selected":""}>${esc(c.name)}</option>`).join("");
-    const durBadge=x.duration_minutes!=null
-      ?(isShort(x)?`<span class="st short">⏱ Short: ${x.duration_minutes} min</span>`:`<span>⏱ ${x.duration_minutes} min</span>`)
-      :"";
+    const opts=`<option value="">Unassigned</option>`+classes.map(c=>`<option value="${esc(c.id)}" ${c.id===x.class_id?"selected":""}>${esc(c.access_type==="approved_all"?"Math Paper Discussion":c.name)}</option>`).join("");
     return`<article class="rec" style="--cc:${col(x.class_id)}">
       <div class="tile">${tile(x.recorded_at)}</div>
       <div>
@@ -2062,7 +2184,6 @@ function renderRecs(){
         <div class="meta">
           <span class="st ${esc(x.status)}">${esc(x.status)}</span>
           ${x.class_id?"":`<span class="st none">Unassigned</span>`}
-          ${durBadge}
           ${expiryBadge(x)}
           <span>${esc(full(x.recorded_at))}</span>
         </div>
@@ -2078,12 +2199,16 @@ function renderRecs(){
 }
 function renderStus(stu,pending){
   const gradeClasses=classes.filter(c=>!c.access_type||c.access_type==="grade");
+  const mathsClasses=classes.filter(c=>c.access_type==="approved_all");
+  const assignClasses=[...gradeClasses,...mathsClasses];
   const sorted=[...pending,...stu.filter(s=>s.approved)];
   $("stuAdminList").innerHTML=sorted.length?sorted.map(s=>{
     const mine=enrolls.filter(e=>e.student_id===s.id);
-    const chips=gradeClasses.map(c=>{
+    const chips=assignClasses.map(c=>{
       const on=mine.some(e=>e.class_id===c.id);
-      return`<label class="chip ${on?"on":""}"><input type="checkbox" data-sid="${esc(s.id)}" data-cid="${esc(c.id)}" ${on?"checked":""}>${esc(c.name)}</label>`;
+      const isMaths=c.access_type==="approved_all";
+      const label=isMaths?"Math Paper Discussion":c.name;
+      return`<label class="chip ${isMaths?"maths-chip":""} ${on?"on":""}"><input type="checkbox" data-sid="${esc(s.id)}" data-cid="${esc(c.id)}" data-ismaths="${isMaths?"1":""}" ${on?"checked":""}>${esc(label)}</label>`;
     }).join("");
     const badge=s.approved?`<span class="st published">Approved</span>`:`<span class="st draft">Waiting approval</span>`;
     const btn=s.approved
@@ -2123,10 +2248,11 @@ $("stuAdminList").onclick=async e=>{
 };
 $("stuAdminList").onchange=async e=>{
   const c=e.target;if(!c.dataset.sid)return;const sid=c.dataset.sid,cid=c.dataset.cid;
+  const isMaths=c.dataset.ismaths==="1";
   if(c.checked){const{data,error}=await db.from("enrollments").insert({student_id:sid,class_id:cid}).select().single();
-    if(error){c.checked=false;return toast(error.message,true)}enrolls.push(data);toast("Student added to grade")}
+    if(error){c.checked=false;return toast(error.message,true)}enrolls.push(data);toast(isMaths?"Added to Math Paper Discussion":"Student added to grade")}
   else{const{error}=await db.from("enrollments").delete().eq("student_id",sid).eq("class_id",cid);
-    if(error){c.checked=true;return toast(error.message,true)}enrolls=enrolls.filter(x=>!(x.student_id===sid&&x.class_id===cid));toast("Student removed from grade")}
+    if(error){c.checked=true;return toast(error.message,true)}enrolls=enrolls.filter(x=>!(x.student_id===sid&&x.class_id===cid));toast(isMaths?"Removed from Math Paper Discussion":"Student removed from grade")}
   renderAdmin();
 };
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
@@ -2135,21 +2261,6 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
   $("stuPanel").classList.toggle("hidden",b.dataset.tab!=="stu");
 });
 $("refresh").onclick=async()=>{await loadAdmin();toast("Refreshed")};
-$("shortCard").onclick=()=>{
-  document.querySelector('[data-tab="rec"]').click();
-  aF="short";renderRecs();
-};
-$("shortBar").onclick=async e=>{
-  if(!e.target.closest("#delAllShort"))return;
-  const targets=recs.filter(isShort);
-  if(!targets.length)return;
-  if(!confirm(`Remove all ${targets.length} short recordings from the site list?`))return;
-  const ids=targets.map(r=>r.id);
-  const{error}=await db.from("recordings").delete().in("id",ids);
-  if(error)return toast(error.message,true);
-  recs=recs.filter(r=>!ids.includes(r.id));
-  renderAdmin();toast("Short recordings removed");
-};
 
 (async()=>{const{data:{session}}=await db.auth.getSession();if(session&&session.user){user=session.user;load()}else show("auth")})();
 </script>
