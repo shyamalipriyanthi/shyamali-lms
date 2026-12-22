@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#7952D9">
-<title>Shyamali Priyanthi Classes</title>
+<title>Shyamali Priyanthi</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1907,6 +1907,133 @@ html.fs-xl{--fs:1.3}
   .search-row .search-box input{font-size:calc(16px * var(--fs, 1))!important}
 }
 
+
+/* --- Desktop Top Bar Overhaul + Subtle Playful Animations (Mobile & Desktop) --- */
+.who-group{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+@media(min-width:641px){
+  .bar{
+    border-radius:22px!important;
+    padding:12px 18px 14px!important;
+    flex-direction:column;
+    align-items:stretch;
+    gap:10px;
+    overflow:hidden;
+  }
+  .bar-main-row{
+    display:flex!important;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    width:100%;
+  }
+  .who{
+    display:flex!important;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px 14px;
+    width:100%;
+    padding-top:10px;
+    border-top:1.5px solid var(--line);
+  }
+  .who-links{flex:0 0 auto}
+  .who-prefs{flex:0 0 auto;gap:10px}
+  .who-account{
+    flex:0 0 auto;
+    margin-left:auto;
+    padding-left:12px;
+    border-left:1.5px solid var(--line);
+  }
+  .who-account .who-name{
+    max-width:140px;
+  }
+  .fs-ctrl{
+    min-width:148px;
+    padding:5px 10px 6px!important;
+  }
+  /* Subtle rainbow shimmer along the bottom edge of desktop navbar */
+  .bar::after{
+    background:linear-gradient(90deg,var(--purple),var(--pink),var(--sun),var(--teal),var(--sky),var(--purple));
+    background-size:220% 100%;
+    animation:navRainbow 9s linear infinite;
+  }
+}
+
+@media(max-width:640px){
+  .who-group{
+    flex-direction:column;
+    align-items:stretch;
+    width:100%;
+    gap:8px;
+  }
+  .who-account{
+    padding-top:4px;
+  }
+}
+
+/* Gentle floating background blobs */
+.b1{animation:blobFloatA 16s ease-in-out infinite}
+.b2{animation:blobFloatB 19s ease-in-out infinite}
+.b3{animation:blobFloatA 22s ease-in-out infinite reverse}
+.b4{animation:blobFloatB 17s ease-in-out infinite reverse}
+
+@keyframes blobFloatA{
+  0%,100%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(16px,-18px) scale(1.06)}
+}
+@keyframes blobFloatB{
+  0%,100%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(-18px,14px) scale(1.05)}
+}
+@keyframes navRainbow{
+  0%{background-position:0% 50%}
+  100%{background-position:220% 50%}
+}
+
+/* Smooth entrance animations for cards, banners, and rows */
+@keyframes cardRise{
+  from{opacity:0;transform:translateY(14px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.lcard,.rec,.srow,.stat,.tt-card{
+  animation:cardRise .38s cubic-bezier(.22,1,.36,1) both;
+}
+.lcard:nth-child(2),.rec:nth-child(2),.srow:nth-child(2),.tt-card:nth-child(2){animation-delay:40ms}
+.lcard:nth-child(3),.rec:nth-child(3),.srow:nth-child(3),.tt-card:nth-child(3){animation-delay:80ms}
+.lcard:nth-child(4),.rec:nth-child(4),.srow:nth-child(4),.tt-card:nth-child(4){animation-delay:120ms}
+.lcard:nth-child(5),.rec:nth-child(5),.srow:nth-child(5){animation-delay:155ms}
+.lcard:nth-child(6),.rec:nth-child(6),.srow:nth-child(6){animation-delay:185ms}
+
+.welcome-banner,.panel,.auth-headline{
+  animation:cardRise .45s cubic-bezier(.22,1,.36,1) both;
+}
+.song-card{
+  animation:cardRise .52s cubic-bezier(.22,1,.36,1) both;
+}
+.hero-teacher-big{
+  animation:cardRise .5s cubic-bezier(.22,1,.36,1) both;
+}
+
+/* Gentle breathing glow on WhatsApp Help button */
+.wa-btn{
+  animation:waPulse 3.2s ease-in-out infinite;
+}
+.wa-btn:hover{animation:none}
+@keyframes waPulse{
+  0%,100%{box-shadow:0 8px 22px rgba(37,211,102,.38)}
+  50%{box-shadow:0 8px 26px rgba(37,211,102,.55),0 0 0 7px rgba(37,211,102,.14)}
+}
+
+/* Modal pop-in animation */
+.modal:not(.hidden) .mbox{
+  animation:cardRise .28s cubic-bezier(.22,1,.36,1) both;
+}
+
 </style>
 </head>
 <body>
@@ -1967,7 +2094,7 @@ html.fs-xl{--fs:1.3}
       <a class="song-card" href="https://www.youtube.com/watch?v=YEJk5BIJcQY" target="_blank" rel="noopener">
         <div class="song-ico" aria-hidden="true">🎵</div>
         <div class="song-meta">
-          <div class="song-kicker">Lyrics by Shyamali Teacher</div>
+          <div class="song-kicker">Lyrics by Shyamali Priyanthi</div>
           <div class="song-title">Samanala Renak Se Igilii</div>
           <div class="song-artist">Performed by Marians</div>
         </div>
@@ -2040,27 +2167,33 @@ html.fs-xl{--fs:1.3}
         <span id="mobSub"></span>
       </div>
       <div class="who" id="navWho">
-        <button type="button" class="btn phys-btn sm" data-open-phys>🏫 Physical • <span class="sipsara-red">SIPSARA</span></button>
-        <a class="btn lab-nav-btn sm" href="https://shyamalipriyanthi.github.io/pratical-lab/" target="_blank" rel="noopener">🧪 Practical Lab</a>
-        <div class="lang" role="group" aria-label="Language">
-          <button data-lang="si">සිංහල</button>
-          <button data-lang="en">English</button>
+        <div class="who-group who-links">
+          <button type="button" class="btn phys-btn sm" data-open-phys>🏫 Physical • <span class="sipsara-red">SIPSARA</span></button>
+          <a class="btn lab-nav-btn sm" href="https://shyamalipriyanthi.github.io/pratical-lab/" target="_blank" rel="noopener">🧪 Practical Lab</a>
         </div>
-        <div class="fs-ctrl" role="group" aria-label="Font size">
-          <div class="fs-top">
-            <span class="fs-lbl">Font size</span>
-            <button type="button" id="fsReset" class="fs-val" title="Reset to 100%">100%</button>
+        <div class="who-group who-prefs">
+          <div class="lang" role="group" aria-label="Language">
+            <button data-lang="si">සිංහල</button>
+            <button data-lang="en">English</button>
           </div>
-          <div class="fs-slider-row">
-            <span class="fs-a fs-a-sm" aria-hidden="true">A</span>
-            <input id="fsRange" class="fs-range" type="range" min="0.70" max="1.35" step="0.05" value="1" aria-label="Adjust font size">
-            <span class="fs-a fs-a-lg" aria-hidden="true">A</span>
+          <div class="fs-ctrl" role="group" aria-label="Font size">
+            <div class="fs-top">
+              <span class="fs-lbl">Font size</span>
+              <button type="button" id="fsReset" class="fs-val" title="Reset to 100%">100%</button>
+            </div>
+            <div class="fs-slider-row">
+              <span class="fs-a fs-a-sm" aria-hidden="true">A</span>
+              <input id="fsRange" class="fs-range" type="range" min="0.70" max="1.35" step="0.05" value="1" aria-label="Adjust font size">
+              <span class="fs-a fs-a-lg" aria-hidden="true">A</span>
+            </div>
           </div>
+          <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode" title="Dark mode">🌙</button>
         </div>
-        <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode" title="Dark mode">🌙</button>
-        <span id="teacherTag" class="st published hidden">Teacher</span>
-        <span id="who" class="who-name"></span>
-        <button id="out" class="btn ghost sm">Log out</button>
+        <div class="who-group who-account">
+          <span id="teacherTag" class="st published hidden">Teacher</span>
+          <span id="who" class="who-name"></span>
+          <button id="out" class="btn ghost sm">Log out</button>
+        </div>
       </div>
     </header>
   </div>
@@ -2404,7 +2537,7 @@ const SI={
 "Student approved!":"ශිෂ්‍යයා අනුමත කළා!","Approval removed":"අනුමැතිය ඉවත් කළා","Student added to grade":"ශිෂ්‍යයා ශ්‍රේණියට එකතු කළා",
 "Student removed from grade":"ශිෂ්‍යයා ශ්‍රේණියෙන් ඉවත් කළා","Remove this recording from the site list?":"මේ recording එක site list එකෙන් ඉවත් කරන්නද?",
 "⭐ Bookmarked":"⭐ සුරැකි පාඩම්","Save":"සුරකින්න","Start over":"මුල සිට","Save time (mm:ss):":"වේලාව සුරකින්න (mm:ss):",
-"WhatsApp Help":"WhatsApp උදව්","🏫 Physical Class":"🏫 භෞතික පන්ති","Location & 2027 timetable →":"ස්ථානය සහ 2027 කාලසටහන →","🏫 Physical •":"🏫 භෞතික පන්ති •","← Back":"← ආපසු","Lyrics by Shyamali Teacher":"පද රචනය: ශ්‍යාමලී ටීචර්","Samanala Renak Se Igilii":"සමනල රෑනක් සේ ඉගිළී","Performed by Marians":"ගායනය: Marians","▶ Listen":"▶ අහන්න","🏫 Physical Classes • 2027":"🏫 භෞතික පන්ති • 2027 වර්ෂය","Sipsara Institute Class Timetable":"සිප්සර ආයතනයේ පන්ති කාලසටහන","A strong foundation for tomorrow — trusted guidance toward success!":"හෙට දවසට ශක්තිමත් අත්තිවාරමක් — ජයග්‍රහණය කරා විශ්වාසනීය මගපෙන්වීමක්!","Teacher Shyamali Priyanthi":"පාඨශාලාචාරිණී ශ්‍යාමලී පියන්ති","Scholarship Exam Answer Script Examiner":"ශිෂ්‍යත්ව උත්තර පත්‍ර පරීක්ෂක","🗓️ 2027 Class Timetable":"🗓️ 2027 පන්ති කාලසටහන","✨ Starting from early December":"✨ ආරම්භය දෙසැම්බර් මුල සිට","Sunday":"ඉරිදා","Saturday":"සෙනසුරාදා","Grade 4/5 Maths Problems":"Grade 4/5 ගණිත ගැටලු","Institute Phone:":"ආයතනයේ දුරකථන:","Teacher Office:":"ටීචර්ගේ කාර්යාලය:","Open until 9:00 PM":"රාත්‍රී 9.00 දක්වා විවෘතයි","Google Maps Directions":"Google Maps මගපෙන්වීම","Call Institute":"ආයතනයට අමතන්න","Follow us on social media":"සමාජ මාධ්‍ය ඔස්සේ අප හා එක්වන්න","Design & Development":"නිර්මාණය සහ සංවර්ධනය",
+"WhatsApp Help":"WhatsApp උදව්","🏫 Physical Class":"🏫 භෞතික පන්ති","Location & 2027 timetable →":"ස්ථානය සහ 2027 කාලසටහන →","🏫 Physical •":"🏫 භෞතික පන්ති •","← Back":"← ආපසු","Lyrics by Shyamali Priyanthi":"පද රචනය: ශ්‍යාමලී පියන්ති","Lyrics by Shyamali Teacher":"පද රචනය: ශ්‍යාමලී පියන්ති","Samanala Renak Se Igilii":"සමනල රෑනක් සේ ඉගිළී","Performed by Marians":"ගායනය: Marians","▶ Listen":"▶ අහන්න","🏫 Physical Classes • 2027":"🏫 භෞතික පන්ති • 2027 වර්ෂය","Sipsara Institute Class Timetable":"සිප්සර ආයතනයේ පන්ති කාලසටහන","A strong foundation for tomorrow — trusted guidance toward success!":"හෙට දවසට ශක්තිමත් අත්තිවාරමක් — ජයග්‍රහණය කරා විශ්වාසනීය මගපෙන්වීමක්!","Teacher Shyamali Priyanthi":"පාඨශාලාචාරිණී ශ්‍යාමලී පියන්ති","Scholarship Exam Answer Script Examiner":"ශිෂ්‍යත්ව උත්තර පත්‍ර පරීක්ෂක","🗓️ 2027 Class Timetable":"🗓️ 2027 පන්ති කාලසටහන","✨ Starting from early December":"✨ ආරම්භය දෙසැම්බර් මුල සිට","Sunday":"ඉරිදා","Saturday":"සෙනසුරාදා","Grade 4/5 Maths Problems":"Grade 4/5 ගණිත ගැටලු","Institute Phone:":"ආයතනයේ දුරකථන:","Teacher Office:":"ටීචර්ගේ කාර්යාලය:","Open until 9:00 PM":"රාත්‍රී 9.00 දක්වා විවෘතයි","Google Maps Directions":"Google Maps මගපෙන්වීම","Call Institute":"ආයතනයට අමතන්න","Follow us on social media":"සමාජ මාධ්‍ය ඔස්සේ අප හා එක්වන්න","Design & Development":"නිර්මාණය සහ සංවර්ධනය",
 "Interactive Lab":"අන්තර්ක්‍රියාකාරී විද්‍යාගාරය","NEW":"අලුත්","Practical Lab":"ප්‍රායෝගික පරීක්ෂණාගාරය","🧪 Practical Lab":"🧪 ප්‍රායෝගික පරීක්ෂණාගාරය",
 "Grade 3, 4 & 5 simulations":"3, 4 සහ 5 ශ්‍රේණි ප්‍රායෝගික අත්හදාබැලීම්",
 "Grade 3 • 4 • 5 Practical Simulations":"3 • 4 • 5 ශ්‍රේණි ප්‍රායෝගික අත්හදාබැලීම්",
