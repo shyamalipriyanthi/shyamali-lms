@@ -2034,6 +2034,90 @@ html.fs-xl{--fs:1.3}
   animation:cardRise .28s cubic-bezier(.22,1,.36,1) both;
 }
 
+
+/* --- Desktop Integrated Greeting + Admin Start/End Trim + Reg Date --- */
+/* Hide the separate big Welcome banner on desktop too so recordings appear right away */
+#studentView .welcome-banner{display:none!important}
+
+@media(min-width:641px){
+  .wrap{padding-top:16px}
+  .bar-main-row{
+    display:flex!important;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .mob-greet{
+    display:flex!important;
+    flex-direction:column;
+    align-items:flex-end;
+    text-align:right;
+    line-height:1.25;
+    margin-left:auto;
+  }
+  .mob-greet.hidden{display:none!important}
+  .mob-greet b{
+    font-family:"Bricolage Grotesque","Noto Sans Sinhala",sans-serif;
+    font-size:calc(19px * var(--fs, 1));
+    color:var(--deep);
+  }
+  html.dark .mob-greet b{color:var(--sun)}
+  .mob-greet span{
+    font-size:calc(13px * var(--fs, 1));
+    font-weight:600;
+    color:var(--mut);
+  }
+}
+
+@media(max-width:640px){
+  .bar-main-row{
+    flex-wrap:wrap!important;
+  }
+  .mob-greet{
+    order:3;
+    width:100%;
+    flex:0 0 100%;
+  }
+}
+
+/* Admin recording Start/End trim controls */
+.trim-row{
+  grid-column:1/-1;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:4px;
+  padding-top:10px;
+  border-top:1px dashed var(--line);
+  font-size:calc(12.5px * var(--fs, 1));
+}
+.trim-label{
+  font-weight:800;
+  color:var(--mut);
+  white-space:nowrap;
+}
+.trim-inp{
+  width:84px!important;
+  padding:5px 8px!important;
+  border-radius:10px!important;
+  font-size:calc(13px * var(--fs, 1))!important;
+  text-align:center;
+}
+.st.trim-badge{
+  background:#efe9ff;
+  color:var(--deep);
+}
+html.dark .st.trim-badge{
+  background:#342657;
+  color:#e4d9ff;
+}
+.reg-time{
+  color:var(--mut);
+  font-size:calc(12px * var(--fs, 1));
+  font-weight:600;
+}
+
 </style>
 </head>
 <body>
@@ -2160,11 +2244,11 @@ html.fs-xl{--fs:1.3}
             <small>Class recordings</small>
           </div>
         </div>
+        <div id="mobGreet" class="mob-greet hidden">
+          <b id="mobHello">Welcome</b>
+          <span id="mobSub"></span>
+        </div>
         <button type="button" id="navMenuBtn" class="btn ghost sm nav-menu-btn" aria-expanded="false" aria-controls="navWho" aria-label="Menu">☰ <span>Menu</span></button>
-      </div>
-      <div id="mobGreet" class="mob-greet hidden">
-        <b id="mobHello">Welcome</b>
-        <span id="mobSub"></span>
       </div>
       <div class="who" id="navWho">
         <div class="who-group who-links">
@@ -2332,7 +2416,7 @@ html.fs-xl{--fs:1.3}
       <div class="tt-time">🕓 4.00 - 7.30 PM</div>
     </article>
     <article class="tt-card" style="--tc:var(--maths)">
-      <span class="tt-grade">Grade 4/5 Maths Problems</span>
+      <span class="tt-grade">Grade 4/5 Math Paper Discussion</span>
       <div class="tt-day">Saturday</div>
       <div class="tt-time">🕒 3.00 - 4.30 PM</div>
     </article>
@@ -2537,7 +2621,7 @@ const SI={
 "Student approved!":"ශිෂ්‍යයා අනුමත කළා!","Approval removed":"අනුමැතිය ඉවත් කළා","Student added to grade":"ශිෂ්‍යයා ශ්‍රේණියට එකතු කළා",
 "Student removed from grade":"ශිෂ්‍යයා ශ්‍රේණියෙන් ඉවත් කළා","Remove this recording from the site list?":"මේ recording එක site list එකෙන් ඉවත් කරන්නද?",
 "⭐ Bookmarked":"⭐ සුරැකි පාඩම්","Save":"සුරකින්න","Start over":"මුල සිට","Save time (mm:ss):":"වේලාව සුරකින්න (mm:ss):",
-"WhatsApp Help":"WhatsApp උදව්","🏫 Physical Class":"🏫 භෞතික පන්ති","Location & 2027 timetable →":"ස්ථානය සහ 2027 කාලසටහන →","🏫 Physical •":"🏫 භෞතික පන්ති •","← Back":"← ආපසු","Lyrics by Shyamali Priyanthi":"පද රචනය: ශ්‍යාමලී පියන්ති","Lyrics by Shyamali Teacher":"පද රචනය: ශ්‍යාමලී පියන්ති","Samanala Renak Se Igilii":"සමනල රෑනක් සේ ඉගිළී","Performed by Marians":"ගායනය: Marians","▶ Listen":"▶ අහන්න","🏫 Physical Classes • 2027":"🏫 භෞතික පන්ති • 2027 වර්ෂය","Sipsara Institute Class Timetable":"සිප්සර ආයතනයේ පන්ති කාලසටහන","A strong foundation for tomorrow — trusted guidance toward success!":"හෙට දවසට ශක්තිමත් අත්තිවාරමක් — ජයග්‍රහණය කරා විශ්වාසනීය මගපෙන්වීමක්!","Teacher Shyamali Priyanthi":"පාඨශාලාචාරිණී ශ්‍යාමලී පියන්ති","Scholarship Exam Answer Script Examiner":"ශිෂ්‍යත්ව උත්තර පත්‍ර පරීක්ෂක","🗓️ 2027 Class Timetable":"🗓️ 2027 පන්ති කාලසටහන","✨ Starting from early December":"✨ ආරම්භය දෙසැම්බර් මුල සිට","Sunday":"ඉරිදා","Saturday":"සෙනසුරාදා","Grade 4/5 Maths Problems":"Grade 4/5 ගණිත ගැටලු","Institute Phone:":"ආයතනයේ දුරකථන:","Teacher Office:":"ටීචර්ගේ කාර්යාලය:","Open until 9:00 PM":"රාත්‍රී 9.00 දක්වා විවෘතයි","Google Maps Directions":"Google Maps මගපෙන්වීම","Call Institute":"ආයතනයට අමතන්න","Follow us on social media":"සමාජ මාධ්‍ය ඔස්සේ අප හා එක්වන්න","Design & Development":"නිර්මාණය සහ සංවර්ධනය",
+"WhatsApp Help":"WhatsApp උදව්","🏫 Physical Class":"🏫 භෞතික පන්ති","Location & 2027 timetable →":"ස්ථානය සහ 2027 කාලසටහන →","🏫 Physical •":"🏫 භෞතික පන්ති •","← Back":"← ආපසු","Lyrics by Shyamali Priyanthi":"පද රචනය: ශ්‍යාමලී පියන්ති","Lyrics by Shyamali Teacher":"පද රචනය: ශ්‍යාමලී පියන්ති","Samanala Renak Se Igilii":"සමනල රෑනක් සේ ඉගිළී","Performed by Marians":"ගායනය: Marians","▶ Listen":"▶ අහන්න","🏫 Physical Classes • 2027":"🏫 භෞතික පන්ති • 2027 වර්ෂය","Sipsara Institute Class Timetable":"සිප්සර ආයතනයේ පන්ති කාලසටහන","A strong foundation for tomorrow — trusted guidance toward success!":"හෙට දවසට ශක්තිමත් අත්තිවාරමක් — ජයග්‍රහණය කරා විශ්වාසනීය මගපෙන්වීමක්!","Teacher Shyamali Priyanthi":"පාඨශාලාචාරිණී ශ්‍යාමලී පියන්ති","Scholarship Exam Answer Script Examiner":"ශිෂ්‍යත්ව උත්තර පත්‍ර පරීක්ෂක","🗓️ 2027 Class Timetable":"🗓️ 2027 පන්ති කාලසටහන","✨ Starting from early December":"✨ ආරම්භය දෙසැම්බර් මුල සිට","Sunday":"ඉරිදා","Saturday":"සෙනසුරාදා","Grade 4/5 Math Paper Discussion":"Grade 4/5 ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡාව","Grade 4/5 Maths Problems":"Grade 4/5 ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡාව","Institute Phone:":"ආයතනයේ දුරකථන:","Teacher Office:":"ටීචර්ගේ කාර්යාලය:","Open until 9:00 PM":"රාත්‍රී 9.00 දක්වා විවෘතයි","Google Maps Directions":"Google Maps මගපෙන්වීම","Call Institute":"ආයතනයට අමතන්න","Follow us on social media":"සමාජ මාධ්‍ය ඔස්සේ අප හා එක්වන්න","Design & Development":"නිර්මාණය සහ සංවර්ධනය",
 "Interactive Lab":"අන්තර්ක්‍රියාකාරී විද්‍යාගාරය","NEW":"අලුත්","Practical Lab":"ප්‍රායෝගික පරීක්ෂණාගාරය","🧪 Practical Lab":"🧪 ප්‍රායෝගික පරීක්ෂණාගාරය",
 "Grade 3, 4 & 5 simulations":"3, 4 සහ 5 ශ්‍රේණි ප්‍රායෝගික අත්හදාබැලීම්",
 "Grade 3 • 4 • 5 Practical Simulations":"3 • 4 • 5 ශ්‍රේණි ප්‍රායෝගික අත්හදාබැලීම්",
@@ -2549,7 +2633,14 @@ const SI={
 "Ask your teacher to tick Math Paper Discussion for your account.":"ඔබේ ගිණුමට ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡාව එකතු කරන්න කියලා ටීචර්ට කියන්න.",
 "Not enabled yet":"තවම සක්‍රිය කර නැත",
 "Added to Math Paper Discussion":"ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡාවට එකතු කළා",
-"Removed from Math Paper Discussion":"ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡාවෙන් ඉවත් කළා"
+"Removed from Math Paper Discussion":"ගණිත ප්‍රශ්න පත්‍ර සාකච්ඡාවෙන් ඉවත් කළා",
+"Start (mm:ss)":"ආරම්භය (mm:ss)",
+"End (mm:ss)":"අවසානය (mm:ss)",
+"Save trim":"Trim සුරකින්න",
+"Trim saved!":"Trim සුරැකුවා!",
+"Trim cleared":"Trim ඉවත් කළා",
+"Reached end of lesson":"පාඩමේ අවසානයට ළඟා විය",
+"Registered":"ලියාපදිංචි වූයේ"
 };
 const PAT=[
   [/^Hi (.+)$/,(m,n)=>"ආයුබෝවන් "+n],
@@ -2598,7 +2689,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 let user=null,me=null,classes=[],recs=[],students=[],enrolls=[];
-let aF="all",sF="all",sTab="grade",searchQ="",onlyBm=false,activeVidId=null,tt;
+let aF="all",sF="all",sTab="grade",searchQ="",onlyBm=false,activeVidId=null,activeTrimStart=0,activeTrimEnd=null,activeIsAdmin=false,tt;
 
 const show=n=>["load","auth","app","physical"].forEach(k=>$(k).classList.toggle("hidden",k!==n));
 const toast=(m,bad)=>{const e=$("toast");e.textContent=lang==="si"?conv(m):m;e.className="toast"+(bad?" bad":"");clearTimeout(tt);tt=setTimeout(()=>e.classList.add("hidden"),2800)};
@@ -2671,20 +2762,33 @@ window.addEventListener("message",e=>{
   try{
     const d=typeof e.data==="string"?JSON.parse(e.data):e.data;
     if(d&&d.event==="timeupdate"&&d.value&&typeof d.value.seconds==="number"){
-      setPos(activeVidId,d.value.seconds);
-      $("resumeStatus").textContent="Saved position: "+fmtTime(d.value.seconds);
+      const sec=d.value.seconds;
+      if(!activeIsAdmin&&activeTrimEnd&&activeTrimEnd>activeTrimStart&&sec>=activeTrimEnd){
+        setPos(activeVidId,activeTrimStart||0);
+        stop();
+        toast("Reached end of lesson");
+        return;
+      }
+      setPos(activeVidId,sec);
+      $("resumeStatus").textContent="Saved position: "+fmtTime(sec);
     }
   }catch(_){}
 });
 
-function play(id,t,fromStart=false){
+function play(id,t,fromStart=false,trimStart=0,trimEnd=null){
   if(!id)return toast("No video attached yet.",true);
   activeVidId=id;
-  const saved=fromStart?0:getPos(id);
+  activeIsAdmin=!!(me&&me.role==="admin");
+  activeTrimStart=activeIsAdmin?0:(parseInt(trimStart,10)||0);
+  const endNum=trimEnd!==null&&trimEnd!==""?parseInt(trimEnd,10):null;
+  activeTrimEnd=activeIsAdmin?null:(endNum&&!isNaN(endNum)?endNum:null);
+  let saved=fromStart?activeTrimStart:getPos(id);
+  if(saved<activeTrimStart)saved=activeTrimStart;
+  if(activeTrimEnd&&saved>=activeTrimEnd)saved=activeTrimStart;
   $("mTitle").textContent=t||"Class recording";
   $("resumeStatus").textContent="Saved position: "+fmtTime(saved);
   $("manualTime").value=saved>0?fmtTime(saved):"";
-  const tParam=saved>5?`&t=${saved}`:"";
+  const tParam=saved>0?`&t=${saved}`:"";
   $("frame").src=`https://iframe.mediadelivery.net/embed/${BUNNY_LIBRARY_ID}/${encodeURIComponent(id)}?autoplay=false&preload=true&responsive=true${tParam}`;
   $("modal").classList.remove("hidden");
 }
@@ -2707,8 +2811,8 @@ $("saveTimeBtn").onclick=()=>{
 };
 $("restartBtn").onclick=()=>{
   if(!activeVidId)return;
-  setPos(activeVidId,0);
-  play(activeVidId,$("mTitle").textContent,true);
+  setPos(activeVidId,activeTrimStart||0);
+  play(activeVidId,$("mTitle").textContent,true,activeTrimStart,activeTrimEnd);
 };
 
 const fx=m=>/invalid login/i.test(m)?"Wrong email or password.":/not confirmed/i.test(m)?"Confirm your email first. Check your inbox for the link.":/already/i.test(m)?"This email already has an account. Use Login.":/at least/i.test(m)?"Password must be at least 6 characters.":m;
@@ -2811,7 +2915,7 @@ function lessonCardsHtml(list){
     const btnLabel=ex?"Expired":(pos>10?`Resume`:`Watch`);
     return`
       <article class="lcard" style="--cc:${col(x.class_id)}">
-        <div class="lthumb ${thumb?"has-img":""}" ${ex?"":`data-watch="${esc(x.bunny_video_id)}" data-t="${esc(x.title)}"`}>
+        <div class="lthumb ${thumb?"has-img":""}" ${ex?"":`data-watch="${esc(x.bunny_video_id)}" data-t="${esc(x.title)}" data-ts="${x.trim_start_sec||0}" data-te="${x.trim_end_sec??""}"`}>
           ${thumb?`<img class="lthumb-img" src="${thumb}" alt="${esc(cName)}" loading="lazy" onerror="this.remove();this.parentElement.classList.remove('has-img')">`:""}
           <span class="thumb-badge">${esc(cName)}</span>
           <button type="button" class="bm-btn ${saved?"saved":""}" data-bm="${esc(x.id)}" aria-label="Bookmark">${saved?"★":"☆"}</button>
@@ -2829,7 +2933,7 @@ function lessonCardsHtml(list){
           <div class="lfoot">
             ${ex
               ?`<button class="btn" disabled>Expired</button>`
-              :`<button class="btn" data-watch="${esc(x.bunny_video_id)}" data-t="${esc(x.title)}">▶ ${btnLabel}</button>`
+              :`<button class="btn" data-watch="${esc(x.bunny_video_id)}" data-t="${esc(x.title)}" data-ts="${x.trim_start_sec||0}" data-te="${x.trim_end_sec??""}">▶ ${btnLabel}</button>`
             }
           </div>
         </div>
@@ -2948,7 +3052,7 @@ $("sList").onclick=e=>{
   const bm=e.target.closest("[data-bm]");
   if(bm){e.stopPropagation();return toggleBm(bm.dataset.bm)}
   const w=e.target.closest("[data-watch]");
-  if(w)return play(w.dataset.watch,w.dataset.t);
+  if(w)return play(w.dataset.watch,w.dataset.t,false,w.dataset.ts,w.dataset.te);
   if(e.target.closest("#recheck"))load();
 };
 
@@ -2987,6 +3091,7 @@ function renderRecs(){
           <span class="st ${esc(x.status)}">${esc(x.status)}</span>
           ${x.class_id?"":`<span class="st none">Unassigned</span>`}
           ${expiryBadge(x)}
+          ${(x.trim_start_sec||x.trim_end_sec)?`<span class="st trim-badge">✂ ${fmtTime(x.trim_start_sec||0)} → ${x.trim_end_sec?fmtTime(x.trim_end_sec):"End"}</span>`:""}
           <span>${esc(full(x.recorded_at))}</span>
         </div>
       </div>
@@ -2995,6 +3100,13 @@ function renderRecs(){
         <button class="btn ghost sm" data-watch="${esc(x.bunny_video_id)}" data-t="${esc(x.title)}">Preview</button>
         <button class="btn ${pub?"ghost":"go"} sm" data-toggle="${esc(x.id)}">${pub?"Unpublish":"Publish"}</button>
         <button class="btn del sm" data-del="${esc(x.id)}">Delete</button>
+      </div>
+      <div class="trim-row">
+        <span class="trim-label">✂ Trim:</span>
+        <input class="trim-inp" type="text" data-trim-start="${esc(x.id)}" placeholder="0:00" value="${x.trim_start_sec?fmtTime(x.trim_start_sec):""}" aria-label="Start (mm:ss)">
+        <span>→</span>
+        <input class="trim-inp" type="text" data-trim-end="${esc(x.id)}" placeholder="End" value="${x.trim_end_sec?fmtTime(x.trim_end_sec):""}" aria-label="End (mm:ss)">
+        <button class="btn pri sm" type="button" data-save-trim="${esc(x.id)}">Save trim</button>
       </div>
     </article>`;
   }).join(""):`<div class="empty"><span class="ico">📭</span><h3>Nothing here yet.</h3></div>`;
@@ -3017,8 +3129,10 @@ function renderStus(stu,pending){
       ?`<button class="btn ghost sm" data-approve="${esc(s.id)}" data-next="false">Remove approval</button>`
       :`<button class="btn go sm" data-approve="${esc(s.id)}" data-next="true">Approve</button>`;
     const phoneHtml=s.phone?` • <a href="tel:${esc(s.phone.replace(/\s+/g,""))}">${esc(s.phone)}</a>`:"";
+    const regAt=s.created_at?new Date(s.created_at).toLocaleString(LOC(),{year:"numeric",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"";
+    const regHtml=regAt?`<div class="reg-time">🕒 <span>Registered</span>: ${esc(regAt)}</div>`:"";
     return`<article class="srow ${s.approved?"":"pending"}">
-      <div><b>${esc(s.full_name||"Unnamed student")}</b> ${badge}<div class="meta">${esc(s.email)}${phoneHtml}</div></div>
+      <div><b>${esc(s.full_name||"Unnamed student")}</b> ${badge}<div class="meta">${esc(s.email)}${phoneHtml}</div>${regHtml}</div>
       <div class="s-actions"><div class="chips">${chips}</div>${btn}</div>
     </article>`;
   }).join(""):`<div class="empty"><span class="ico">👧</span><h3>No students yet.</h3><p>They can create their own account on the login page.</p></div>`;
@@ -3031,6 +3145,24 @@ $("recList").onclick=async e=>{
   if(t){const r=rec(t.dataset.toggle),next=r.status==="published"?"draft":"published";
     const{error}=await db.from("recordings").update({status:next}).eq("id",r.id);if(error)return toast(error.message,true);
     r.status=next;renderAdmin();return toast(next==="published"?"Published":"Moved back to drafts")}
+  const stBtn=e.target.closest("[data-save-trim]");
+  if(stBtn){
+    const rid=stBtn.dataset.saveTrim;
+    const sInp=document.querySelector(`[data-trim-start="${rid}"]`);
+    const eInp=document.querySelector(`[data-trim-end="${rid}"]`);
+    const sRaw=(sInp?sInp.value:"").trim();
+    const eRaw=(eInp?eInp.value:"").trim();
+    const sVal=sRaw?parseTime(sRaw):0;
+    const eVal=eRaw?parseTime(eRaw):null;
+    if(sVal===null)return toast("Enter start time like 1:30",true);
+    if(eRaw&&eVal===null)return toast("Enter end time like 45:00",true);
+    if(eVal!==null&&eVal<=sVal)return toast("End time must be after start time",true);
+    const{error}=await db.from("recordings").update({trim_start_sec:sVal,trim_end_sec:eVal}).eq("id",rid);
+    if(error)return toast("Run the trim SQL first: "+error.message,true);
+    const r=rec(rid);if(r){r.trim_start_sec=sVal;r.trim_end_sec=eVal}
+    renderAdmin();
+    return toast((sVal||eVal)?"Trim saved!":"Trim cleared");
+  }
   const d=e.target.closest("[data-del]");
   if(d&&confirm("Remove this recording from the site list?")){const{error}=await db.from("recordings").delete().eq("id",d.dataset.del);if(error)return toast(error.message,true);
     recs=recs.filter(r=>r.id!==d.dataset.del);renderAdmin();toast("Recording removed")}
